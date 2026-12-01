@@ -962,7 +962,7 @@ private lemma f3Hat_symm {p : ℕ} (a c : ZMod p) :
   · simp [ha, hc]
   · by_cases hac : a = c <;> simp [ha, hc, hac, Ne.symm]
 
-private lemma g4Hat_sum_c_of_b_ne_zero {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+private lemma g4Hat_sum_c_of_b_ne_zero {p : ℕ} [NeZero p] (_hp : p.Prime) (hp3 : 3 ≤ p)
     (x b : ZMod p) (hb : b ≠ 0) :
     ∑ c : ZMod p, g4Hat p x b c = ((p : ℂ) / ((p : ℂ) - 1)) * f3Hat p x b := by
   have hpm1 : (p : ℂ) - 1 ≠ 0 := by
@@ -1066,7 +1066,7 @@ theorem g4Local_twisted_sum_u {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p
   rw [hsym, g4Local_twisted_sum_v hp hp3 a v ha, f3Hat_symm]
 
 /-- Helper: `∑_{x : ZMod p} \widehat{f}_{3,p}(x, b) = 0` for every `b ≠ 0`. -/
-private lemma f3Hat_sum_first_zero {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+private lemma f3Hat_sum_first_zero {p : ℕ} [NeZero p] (_hp : p.Prime) (hp3 : 3 ≤ p)
     (b : ZMod p) (hb : b ≠ 0) :
     ∑ x : ZMod p, f3Hat p x b = 0 := by
   have hpm1 : (p : ℂ) - 1 ≠ 0 := by

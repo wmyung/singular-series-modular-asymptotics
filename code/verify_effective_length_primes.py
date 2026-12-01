@@ -6,9 +6,18 @@ Reproducible verifier for:
 1. Exact 6-case 3D joint additive DFT of g_p(x1, x2, x3), Universal Factorization Identity,
    twisted Channel-2 factorization and shifted f3_hat Dirichlet-character expansion (p = 3, 5, 7, 11
    and composite d = 15), all-order Dirichlet-character expansion, and 15-term Pi_4 Mobius expansion.
-2. Exact 3D inclusion-exclusion kernel identity for E_2(2m) (truncated odd-prime product p <= 500),
-   numerical corroboration of Theorem 7.3 (Channel-2 modular sign reversal for M = 6, 10, 30 including
-   composite d = 15), and truncated-Euler (p <= 10,000) m=3 factorial cumulant check (h <= 84).
+1b. Numerical corroboration of Theorem 7.3 (Channel-2 modular sign reversal for M = 6, 10, 30
+   including composite d = 15).
+1c. Numerical consistency checks for Theorem 2.10 (Unconditional Extremal Primorial Growth &
+   Pointwise Unboundedness): functional equation tau(chi_bar)/(i*d)*L(0,chi) = (1/pi)*L(1,chi_bar)
+   for d in {3, 5, 15, 105} against independent log-series L(1,chi_bar), direct M = 210 sine-wave
+   product-measure expectation matching the character formula (using shared q <= 4000 Euler
+   truncation and independent log-series L(1,chi), with even-factor divisors d in {15, 21, 35}
+   vanishing to < 1e-14), finite single-prime p * E_{mu_p}[Delta_{2p}^*] values at p in {7, 23, 61}
+   for consistency with 2/pi, and finite-grid check of the AM-GM shifted reciprocal bound
+   (7 + 2*log(P_0))/P_0 (the uniform inequality itself is machine-checked in Lean 4).
+2. Exact 3D inclusion-exclusion kernel identity for E_2(2m) (truncated odd-prime product p <= 500)
+   and truncated-Euler (p <= 10,000) m=3 factorial cumulant check (h <= 84).
 3. Empirical real-prime verification at 10^10 and 10^11 (W2_1e10_cond_interior.csv,
    W3_1e11_cond_interior.csv): sign reversal of the h = 6k+2 vs h = 6k+4 modular shift
    from conditional mean (descriptive paired t = +15.1) to conditional variance excess
@@ -333,6 +342,193 @@ def verify_channel2_sign_reversal():
     )
 
 
+def verify_unboundedness_theorem():
+    print("\n=== [1c] Theorem 2.10 (Sine-Wave Measure & Extremal Primorial Growth) Check ===")
+
+    def make_primes(lim):
+        sieve = bytearray(lim + 1)
+        ps = []
+        for i in range(2, lim + 1):
+            if not sieve[i]:
+                ps.append(i)
+                if i * i <= lim:
+                    sieve[i * i :: i] = b"\x01" * ((lim - i * i) // i + 1)
+        return ps
+
+    ps_euler = make_primes(4000)
+
+    def prim_chars_odd_factors(pfactors):
+        # Enumerate all primitive characters mod d = prod(pfactors) as (chi_vals, is_odd, all_factors_odd)
+        per_p = []
+        for p in pfactors:
+            g = next(r for r in range(1, p) if len({pow(r, k, p) for k in range(p - 1)}) == p - 1)
+            dlog = {pow(g, k, p): k for k in range(p - 1)}
+            chars_p = []
+            for a in range(1, p - 1):
+                vals = [0j] * p
+                for x in range(1, p):
+                    vals[x] = cmath.exp(2j * math.pi * a * dlog[x] / (p - 1))
+                chars_p.append((vals, (a % 2 == 1)))
+            per_p.append((p, chars_p))
+        d = 1
+        for p in pfactors:
+            d *= p
+        # Cartesian product over prime factors
+        combos = [([1.0 + 0j] * d, True, True)]
+        for p, chars_p in per_p:
+            nxt = []
+            for base_vals, base_even_parity, base_all_odd in combos:
+                for vals_p, p_odd in chars_p:
+                    new_vals = [base_vals[x] * vals_p[x % p] for x in range(d)]
+                    # base_even_parity tracks whether product so far is even (True) or odd (False)
+                    new_even = (base_even_parity and not p_odd) or (not base_even_parity and p_odd)
+                    nxt.append((new_vals, new_even, base_all_odd and p_odd))
+            combos = nxt
+        return d, [(vals, not is_even, all_odd) for vals, is_even, all_odd in combos]
+
+    # (a) Verify functional equation tau(chi_bar)/(i*d)*L(0,chi) = (1/pi)*L(1,chi_bar)
+    #     for odd primitive characters mod d in {3, 5, 15, 105} against the independent
+    #     exact logarithmic formula L(1,chi_bar) = -(1/tau(chi)) sum chi(a) log(1 - e(a/d)).
+    for pfactors in ([3], [5], [3, 5], [3, 5, 7]):
+        d, chars = prim_chars_odd_factors(pfactors)
+        max_fe_err = 0.0
+        for chi, is_odd, _ in chars:
+            if not is_odd:
+                continue
+            L0 = -sum(a * chi[a] for a in range(1, d)) / d
+            tau_bar = sum(chi[t].conjugate() * cmath.exp(2j * math.pi * t / d) for t in range(1, d))
+            tau = sum(chi[t] * cmath.exp(2j * math.pi * t / d) for t in range(1, d))
+            # Check tau(chi)*tau(chi_bar) = -d
+            assert abs(tau * tau_bar + d) < 1e-10
+            # Independent exact L(1, chi_bar) = -(1/d) * sum_{a=1}^{d-1} tau_bar(a) -> wait:
+            # L(1, chi_bar) = -(1/d) sum_{a=1}^{d-1} chi_bar_hat(a) log(1 - e(a/d)) = (1/d) sum_{t=1}^{d-1} tau_bar * chi(t) * (-log(1 - e(t/d)))?
+            # Use exact Gauss expansion: chi_bar(n) = (1/tau(chi)) sum_{a=1}^{d-1} chi(a) e(an/d),
+            # so L(1, chi_bar) = -(1/tau(chi)) sum_{a=1}^{d-1} chi(a) log(1 - e(a/d))!
+            L1_bar_log = -(1.0 / tau) * sum(
+                chi[a] * cmath.log(1.0 - cmath.exp(2j * math.pi * a / d)) for a in range(1, d)
+            )
+            lhs = (tau_bar / (1j * d)) * L0
+            rhs = L1_bar_log / math.pi
+            max_fe_err = max(max_fe_err, abs(lhs - rhs))
+        assert max_fe_err < 1e-13, f"Functional equation mismatch at d={d}: {max_fe_err}"
+        print(f"  d={d:3d}: functional equation max_err={max_fe_err:.2e}")
+
+    # (b) Direct M = 210 product sine-wave measure expectation vs character formula
+    #     and exact vanishing of even-factor divisors d in {15, 21, 35}
+    M = 210
+    p_list = [3, 5, 7]
+    mu_210 = {}
+    for m in range(M // 2):
+        r = 2 * m
+        w = 1.0
+        for p in p_list:
+            mp = m % p
+            w *= (1.0 + math.sin(2.0 * math.pi * mp / p)) / p
+        mu_210[r] = w
+    assert abs(sum(mu_210.values()) - 1.0) < 1e-14
+
+    all_divs = [[3], [5], [7], [3, 5], [3, 7], [5, 7], [3, 5, 7]]
+    total_direct = 0.0
+    total_char_formula = 0.0
+    for pfactors in all_divs:
+        d, chars = prim_chars_odd_factors(pfactors)
+        omega_d = 1.0
+        for p in pfactors:
+            omega_d *= p / ((p - 1.0) ** 2 * (p - 2.0))
+        N_d = sum(d // p for p in pfactors)
+        # Direct sum over all 105 even residues r mod 210
+        delta_new_r = {2 * m: 0j for m in range(M // 2)}
+        char_expect = 0j
+        for chi, is_odd, all_odd in chars:
+            if not is_odd:
+                continue
+            L0 = -sum(a * chi[a] for a in range(1, d)) / d
+            tau_bar = sum(chi[t].conjugate() * cmath.exp(2j * math.pi * t / d) for t in range(1, d))
+            tau = sum(chi[t] * cmath.exp(2j * math.pi * t / d) for t in range(1, d))
+            # Independent exact logarithmic formulas for L(1, chi) and L(1, chi_bar)
+            L1_bar = -(1.0 / tau) * sum(
+                chi[a] * cmath.log(1.0 - cmath.exp(2j * math.pi * a / d)) for a in range(1, d)
+            )
+            L1 = -(1.0 / tau_bar) * sum(
+                chi[a].conjugate() * cmath.log(1.0 - cmath.exp(2j * math.pi * a / d)) for a in range(1, d)
+            )
+            A_d = 2.0 * chi[2 % d] - chi[2 % d] ** 2
+            for q in ps_euler[1:]:
+                if d % q == 0:
+                    continue
+                cq = chi[q % d]
+                A_d *= 1.0 - ((1.0 - cq) ** 2) / ((q - 1.0) ** 2)
+            coeff = 2.0 * omega_d * L0 * L1 * A_d
+            for m in range(M // 2):
+                r = 2 * m
+                delta_new_r[r] += coeff * chi[r % d].conjugate()
+            if all_odd:
+                k_pf = len(pfactors)
+                char_expect += (
+                    (2.0 * omega_d / (math.pi * (1j ** (k_pf - 1))))
+                    * chi[N_d % d]
+                    * L1_bar
+                    * L1
+                    * chi[2 % d].conjugate()
+                    * A_d
+                )
+        direct_expect = sum(mu_210[r] * delta_new_r[r].real for r in mu_210)
+        err = abs(direct_expect - char_expect.real)
+        assert err < 1e-13, f"M=210 sine expectation mismatch at d={d}: {err}"
+        if len(pfactors) % 2 == 0:
+            assert abs(direct_expect) < 1e-14, f"Even-factor divisor d={d} did not vanish: {direct_expect}"
+        total_direct += direct_expect
+        total_char_formula += char_expect.real
+    assert abs(total_direct - total_char_formula) < 1e-13
+    print(
+        f"  M=210 (q<=4000, independent log L(1)): E_mu[Delta_210^*]={total_direct:.10f}, "
+        f"char_formula={total_char_formula:.10f}, even-factor d in {{15,21,35}} vanish (<1e-14)"
+    )
+
+    # (c) Single-prime consistency check for p * E_{mu_p}[Delta_{2p}^*] vs 2/pi = 0.636620
+    target_2_over_pi = 2.0 / math.pi
+    single_vals = []
+    for p in [7, 23, 61]:
+        d, chars = prim_chars_odd_factors([p])
+        omega_p = p / ((p - 1.0) ** 2 * (p - 2.0))
+        acc = 0j
+        for chi, is_odd, _ in chars:
+            if not is_odd:
+                continue
+            tau_bar = sum(chi[t].conjugate() * cmath.exp(2j * math.pi * t / p) for t in range(1, p))
+            tau = sum(chi[t] * cmath.exp(2j * math.pi * t / p) for t in range(1, p))
+            L1_bar = -(1.0 / tau) * sum(
+                chi[a] * cmath.log(1.0 - cmath.exp(2j * math.pi * a / p)) for a in range(1, p)
+            )
+            L1 = -(1.0 / tau_bar) * sum(
+                chi[a].conjugate() * cmath.log(1.0 - cmath.exp(2j * math.pi * a / p)) for a in range(1, p)
+            )
+            A_p = 2.0 * chi[2 % p] - chi[2 % p] ** 2
+            for q in ps_euler[1:]:
+                if q == p:
+                    continue
+                cq = chi[q % p]
+                A_p *= 1.0 - ((1.0 - cq) ** 2) / ((q - 1.0) ** 2)
+            acc += (2.0 * omega_p / math.pi) * L1_bar * L1 * chi[2 % p].conjugate() * A_p
+        single_vals.append((p, p * acc.real))
+    assert abs(single_vals[-1][1] - target_2_over_pi) < 0.02
+    print(
+        "  Single-prime p*E_{mu_p}[Delta_{2p}^*] (q<=4000): "
+        + ", ".join(f"p={p}: {v:.4f}" for p, v in single_vals)
+        + f" (asymptotic coeff 2/pi={target_2_over_pi:.4f})"
+    )
+
+    # (d) Finite-grid consistency check of AM-GM shifted reciprocal bound <= (7 + 2*log(P0))/P0
+    max_ratio = 0.0
+    for P0 in [2, 5, 17, 50, 200]:
+        bound = (7.0 + 2.0 * math.log(P0)) / P0
+        for t0 in [-10.5, 0.0, P0 - 0.3, float(P0), P0 + 0.5, 2.5 * P0, 10.0 * P0]:
+            s_val = sum(1.0 / (n * max(1.0, abs(n - t0))) for n in range(P0, 40 * P0 + 1))
+            assert s_val <= bound, f"AM-GM bound violated at P0={P0}, t0={t0}: {s_val} > {bound}"
+            max_ratio = max(max_ratio, s_val / bound)
+    print(f"  Finite-grid AM-GM shifted reciprocal check <= (7+2*log(P0))/P0: PASS (max ratio={max_ratio:.4f})")
+
+
 def verify_kernel_and_third_cumulant():
     print("\n=== [2] Exact 3D Inclusion-Exclusion Kernel Identity & m=3 Cumulant Check ===")
     # Use truncated odd-prime Euler product (p <= 500) to verify the exact finite algebraic
@@ -626,6 +822,7 @@ def main():
     results_dir = pos_args[0] if pos_args else os.path.join(os.path.dirname(__file__), "results_scale")
     verify_exact_algebra()
     verify_channel2_sign_reversal()
+    verify_unboundedness_theorem()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")

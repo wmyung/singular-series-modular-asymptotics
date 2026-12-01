@@ -70,9 +70,9 @@ the pointwise cumulant cancellation $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m = \bino
 &\qquad = \binom{m}{2} - \binom{m+1}{2}(\gamma + \log(2\pi)) + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}\bigl(X^{-1/2+\varepsilon}\bigr).
 \end{align*}
 
-For $M = 30$, the sole non-additive cross-prime interaction is governed by $\Q(\sqrt{-15})$ ($h(-15) = 2$), with amplitude $c_{15} = \frac{5\pi}{8\sqrt{15}} \prod_{q \ge 7,\, (\frac{-15}{q})=-1}(1 - 4/(q-1)^2) \in [0.411748, 0.411765]$. Using $60$-digit directed-rounding interval arithmetic, we certify the cross-prime rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$), and modulo $30$. We also prove a Parseval $L^2$ variance identity for $\Delta_M^*$, Riesz and truncated-Euler formulas for $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and local identities for $\Sigma_{m+2}(h)$.
+For $M = 30$, the sole cross-prime interaction is governed by $\Q(\sqrt{-15})$ ($h(-15) = 2$), with amplitude $c_{15} = \frac{5\pi}{8\sqrt{15}} \prod_{q \ge 7,\, (\frac{-15}{q})=-1}(1 - 4/(q-1)^2) \in [0.411748, 0.411765]$. Using $60$-digit directed-rounding interval arithmetic, we certify the rank inversions modulo $10$, $14$, and $30$. We also prove a Parseval $L^2$ variance identity for $\Delta_M^*$, Riesz and truncated-Euler formulas for $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and local identities for $\Sigma_{m+2}(h)$. Moreover, via a sine-wave product measure $\mu_p(2m) = p^{-1}(1 + \sin(2\pi m/p))$, CRT Gauss-sum factorization, the functional equation of $L(s,\chi)$, and martingale consistency, we prove unconditionally $\max_r \Delta_{P_k}^*(r) = -\min_r \Delta_{P_k}^*(r) \ge (\frac{2}{\pi} - o(1))\log\log p_k \to +\infty$ along primorials $P_k = \prod_{p \le p_k} p$, deducing unconditionally $\limsup_{2 \mid h} R(h) = +\infty$ and $\liminf_{2 \mid h} R(h) = -\infty$ for $R(h) := \Sigma_3(h) - h + \log h + \gamma + \log(2\pi)$.
 
-Third, to probe $D_2(h) - R_2(h) = 2\Sigma_4(h) - \Sigma_3(h)^2 - R_2(h)$ beyond $O_\varepsilon(h^{1/2+\varepsilon})$, we establish unconditionally an all-order Dirichlet-character expansion of $f_{m+2,p}$, the exact $6$-case $3\mathrm{D}$ joint additive DFT and $15$-term $\Pi_4$ M\"obius expansion of $g_p$, the Universal Factorization Identity $\sum_{b \bmod p}\widehat{g}_p(a,b,c) = \frac{p}{p-1}\widehat{f}_p(a,c)$, twisted Channel-$2$ factorization and shifted character-expansion laws, exact marginals $M_{1,p}, M_{2,p}, M_{3,p}$, and a finite $3\mathrm{D}$ inclusion--exclusion identity for $E_2(2m)$ (all machine-checked in Lean~4), with planar spectral vanishing of the truncated kernel. Combining these with de la Bret\`eche's (2026) $R_3(h)$ asymptotic, Mellin analysis, and the large sieve proves unconditionally that the three single-pole Laplace channels sum to $2(\log(1/s))^2/s + O(\log(1/s)(\log\log(1/s))^{12}/s)$ and yields an $L^2$ bound for the $1\mathrm{D}$ pair-sum remainder. Moreover, independently of de la Bret\`eche (2026), we prove unconditionally for every even $M \ge 2$ and even $r \pmod M$ the exact Channel-$2$ sign-reversal law $\mathcal{C}_2(s; M, r) = \frac{1}{2}(\log(1/s))^2/s + (c_2 - \Delta_M^*(r))\log(1/s)/s + O_M(1/s)$, with prime-power invariance, vanishing of all even $O(\log(1/s)/s)$ shifts, and certified reversed rankings modulo $10$, $14$, and $30$. Guided by this structure, we conjecture a Universal Effective-Length Law for conditional cumulants (predicting a sign reversal from $+\Delta_M^*(r)$ to $-\Delta_M^*(r)\log h$ at $m=2$ and a second flip at $m=3$) and corroborate it up to $h = 14{,}578$ and in prime gaps at $10^{10}$ ($t = -11.2$, $r = 0.9364$), $10^{11}$ ($t = -7.9$, $r = 0.9036$), and up to $1.003 \times 10^{12}$.
+Third, to probe $D_2(h) - R_2(h) = 2\Sigma_4(h) - \Sigma_3(h)^2 - R_2(h)$ beyond $O_\varepsilon(h^{1/2+\varepsilon})$, we establish unconditionally an all-order Dirichlet-character expansion of $f_{m+2,p}$, the exact $6$-case $3\mathrm{D}$ joint additive DFT and $15$-term $\Pi_4$ M\"obius expansion of $g_p$, the Universal Factorization Identity $\sum_{b \bmod p}\widehat{g}_p(a,b,c) = \frac{p}{p-1}\widehat{f}_p(a,c)$, twisted Channel-$2$ factorization and shifted character-expansion laws, exact marginals, and a finite $3\mathrm{D}$ inclusion--exclusion identity for $E_2(2m)$ (whose finite algebraic cores are machine-checked in Lean~4, with the inclusion--exclusion identity proved under an abstract symmetry hypothesis), with planar spectral vanishing of the truncated kernel. Combining these with de la Bret\`eche's (2026) $R_3(h)$ asymptotic, Mellin analysis, and the large sieve proves unconditionally that the three single-pole Laplace channels sum to $2(\log(1/s))^2/s + O(\log(1/s)(\log\log(1/s))^{12}/s)$ and yields an $L^2$ bound for the $1\mathrm{D}$ pair-sum remainder. Independently of de la Bret\`eche (2026), we prove unconditionally for all even $M \ge 2$ and even $r \pmod M$ the Channel-$2$ sign-reversal law $\mathcal{C}_2(s; M, r) = \frac{1}{2}(\log(1/s))^2/s + (c_2 - \Delta_M^*(r))\log(1/s)/s + O_M(1/s)$, with prime-power invariance, vanishing of even $O(\log(1/s)/s)$ shifts, certified reversed rankings modulo $10$, $14$, and $30$, and primorial divergence. We conjecture a Universal Effective-Length Law for conditional cumulants and corroborate it up to $h = 14{,}578$ and in primes at $10^{10}$ ($t = -11.2$, $r = 0.9364$), $10^{11}$ ($t = -7.9$, $r = 0.9036$), and up to $1.003 \times 10^{12}$.
 \end{abstract}
 
 \maketitle
@@ -118,12 +118,13 @@ The primary purpose of this paper is to prove unconditional asymptotic formulas 
 linking the endpoint-fixed singular series average $A_3(h)/\Ssig_2(h)$ directly to the Lemke Oliver--Soundararajan bias function \eqref{eq:Ckq_def}, and generalizing it unconditionally to arbitrary even composite moduli $M \ge 2$;
 \item proves unconditionally for \emph{all} $m \ge 2$ ($k = m + 2 \ge 4$) (Theorem~\ref{thm:sigma4}) the pointwise reduction $m!\,\Sigma_{m+2}(h) = m\,h^{m-1}\,\Sigma_3(h) - (m-1)h^m + \binom{m}{2}h^{m-2}R_2(h) + O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$, the exact pointwise cancellation $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m = \binom{m}{2}h^{m-2}R_2(h) + O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ showing zero $O(h^{m-1})$ modular bias at every order $m \ge 2$, and the unconditional residue-class asymptotic with bias $m\,\Delta_M^*(r)$ for every $m \ge 1$;
 \item proves rigorously, via end-to-end $60$-digit directed-rounding interval arithmetic on the strictly nonzero Euler tail, the counterintuitive cross-prime modular rank inversions ($2 > 6 > 0 > 4 > 8$ modulo $10$, $6 > 2 > 4 > 0 > 10 > 12 > 8$ modulo $14$, and the full $15$-class ordering modulo $30$ driven by $\Q(\sqrt{-15})$ of class number $h(-15) = 2$); and
-\item establishes exact structural identities (Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}) for the Parseval $L^2$ variance of $\Delta_M^*$, the truncated-Euler and Riesz representations of $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and the complete closed-form $m$-dimensional Fourier transform of $f_{m+2,p}(j_1,\dots,j_m;h)$ for all $m \ge 1$; and
+\item establishes exact structural identities (Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}) for the Parseval $L^2$ variance of $\Delta_M^*$, the truncated-Euler and Riesz representations of $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and the complete closed-form $m$-dimensional Fourier transform of $f_{m+2,p}(j_1,\dots,j_m;h)$ for all $m \ge 1$;
+\item proves unconditionally (Theorem~\ref{thm:unbounded}) that extremal modular biases diverge along primorials $P_k = \prod_{p \le p_k} p$ at rate $\max_r \Delta_{P_k}^*(r) = -\min_r \Delta_{P_k}^*(r) \ge (\frac{2}{\pi} - o(1))\log\log p_k \to +\infty$ via a single-prime sine-wave product probability measure, CRT Gauss-sum factorization, the functional equation of $L(s,\chi)$, and martingale consistency, deducing unconditionally the two-sided pointwise unboundedness $\limsup_{2 \mid h} R(h) = +\infty$ and $\liminf_{2 \mid h} R(h) = -\infty$ of $R(h) := \Sigma_3(h) - h + \log h - \CMS$ as well as primorial divergence of the Channel-$2$ secondary oscillation; and
 \item develops the exact four-point $3\mathrm{D}$ harmonic theory for the secondary fluctuation $D_2(h) - R_2(h)$ (Theorems~\ref{thm:fourpoint_harmonic}--\ref{thm:channel2_sign_reversal}): an all-order Dirichlet-character expansion, the exact $6$-case $3\mathrm{D}$ joint additive DFT and $15$-term $\Pi_4$ M\"obius expansion of $g_p$, the Universal Factorization Identity, exact closed-form marginals, a finite $3\mathrm{D}$ inclusion--exclusion kernel identity, the unconditional $3$-channel global Laplace singularity $\bigl(\frac{3}{4}+\frac{3}{4}+\frac{1}{2}\bigr)(\log(1/s))^2/s = 2(\log(1/s))^2/s$, an unconditional $L^2$ bound for the $1\mathrm{D}$ pair-sum remainder, and---completely independently of de la Bret\`eche \cite{delaBreteche2026}---the unconditional Channel-$2$ modular sign-reversal asymptotic $\mathcal{C}_2(s; M, r) = \frac{1}{2}(\log(1/s))^2/s + (c_2 - \Delta_M^*(r))\log(1/s)/s + O_M(1/s)$ for every even modulus $M \ge 2$ and every even residue $r \pmod M$ (with certified reversed cross-prime rank inversions modulo $10$, $14$, and $30$ on Channel~$2$), motivating a conjectured Universal Effective-Length Law for conditional cumulants (Conjecture~\ref{conj:eff_length}) corroborated numerically up to $h = 14{,}578$ and in actual primes at $10^{10}$ and $10^{11}$.
 \end{enumerate}
 
 \begin{remark}[Epistemic scope]
-Theorems~\ref{thm:local}--\ref{thm:sigma4}, Corollaries~\ref{cor:global}--\ref{cor:certified}, Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, and Theorems~\ref{thm:fourpoint_harmonic}--\ref{thm:channel2_sign_reversal} are \emph{unconditional} statements about the arithmetic functions $\Sigma_k(h)$ ($k \ge 3$), $g_p$, $K_{\mathrm{odd}}$, $\mathcal{C}_i$, and $\Delta_M^*(r)$ (with Theorem~\ref{thm:fourpoint_harmonic}, the finite inclusion--exclusion identity \eqref{eq:ie_kernel} of Theorem~\ref{thm:kernel_and_channels}(1), and the twisted algebraic core Theorem~\ref{thm:channel2_sign_reversal}(1) additionally machine-checked in Lean~4). In contrast, the pointwise lower-order behavior of $R(h) := \Sigma_3(h) - h + \log h - \CMS$ (including unconditional unboundedness along primorials; Section~\ref{sec:numerics}) and the full Effective-Length Law for conditional cumulants (Conjecture~\ref{conj:eff_length}, whose remaining barriers on Channels~$\mathcal{C}_1, \mathcal{C}_3$ and the genuinely $3\mathrm{D}$ zero-pole remainder $\mathcal{R}_0(s)$ lie beyond de la Bret\`eche's \cite{delaBreteche2026} $O(h\log h(\log\log h)^{12})$ error term for unconditioned $R_3(h)$) remain open, and the bridge to actual lag-$k$ prime gap counts $H_k(I;h)/\Ssig_2(h)$ and real-prime variance excesses in Sections~\ref{sec:fourpoint} and~\ref{sec:empirical} is conditional on the Hardy--Littlewood $k$-tuple heuristic and on the models specified there. Our literature discussion reflects direct inspection of the cited primary sources \cite{Gallagher1976,Goldston1990,FriedlanderGoldston1995,OdlyzkoRubinsteinWolf1999,MontgomerySoundararajan2004,FengWu2012,GoldstonLedoan2013,GoldstonLedoan2015,LOS2016,Holt2016,FunkhouserGoldstonLedoan2018,LOS2020,Leung2024a,Leung2024b,BloomKuperberg2025,Kuperberg2025a,Kuperberg2025b,delaBreteche2026,Freiberg2026} (supplemented by arXiv and Google Scholar searches through November 2026) and does not purport to certify exhaustively every uncited work. Appendix~\ref{app:ai} records AI assistance, provenance, and verification status.
+Theorems~\ref{thm:local}--\ref{thm:sigma4}, Corollaries~\ref{cor:global}--\ref{cor:certified}, Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, Theorem~\ref{thm:unbounded}, and Theorems~\ref{thm:fourpoint_harmonic}--\ref{thm:channel2_sign_reversal} are \emph{unconditional} statements about the arithmetic functions $\Sigma_k(h)$ ($k \ge 3$), $g_p$, $K_{\mathrm{odd}}$, $\mathcal{C}_i$, and $\Delta_M^*(r)$ (with Theorem~\ref{thm:fourpoint_harmonic}, the finite inclusion--exclusion identity \eqref{eq:ie_kernel} of Theorem~\ref{thm:kernel_and_channels}(1) under an abstract symmetry hypothesis, the twisted algebraic core Theorem~\ref{thm:channel2_sign_reversal}(1), and eight direct finite/elementary ingredients plus one abstract martingale monotonicity lemma for Theorem~\ref{thm:unbounded} additionally machine-checked in Lean~4). In contrast, sharpening the pointwise upper bound on $\Sigma_3(h) - h$ to extract $-\log h$ pointwise, determining the exact extremal rate of the specific residue $\Delta_{P_k}^*(2)$ (conjecturally $\sim e^\gamma \log p_k$; Section~\ref{sec:numerics}), and establishing the full Effective-Length Law for conditional cumulants (Conjecture~\ref{conj:eff_length}, whose remaining barriers on Channels~$\mathcal{C}_1, \mathcal{C}_3$ and the genuinely $3\mathrm{D}$ zero-pole remainder $\mathcal{R}_0(s)$ lie beyond de la Bret\`eche's \cite{delaBreteche2026} $O(h\log h(\log\log h)^{12})$ error term for unconditioned $R_3(h)$) remain open, and the bridge to actual lag-$k$ prime gap counts $H_k(I;h)/\Ssig_2(h)$ and real-prime variance excesses in Sections~\ref{sec:fourpoint} and~\ref{sec:empirical} is conditional on the Hardy--Littlewood $k$-tuple heuristic and on the models specified there. Our literature discussion reflects direct inspection of the cited primary sources \cite{Gallagher1976,Goldston1990,FriedlanderGoldston1995,OdlyzkoRubinsteinWolf1999,MontgomerySoundararajan2004,FengWu2012,GoldstonLedoan2013,GoldstonLedoan2015,LOS2016,Holt2016,FunkhouserGoldstonLedoan2018,LOS2020,Leung2024a,Leung2024b,BloomKuperberg2025,Kuperberg2025a,Kuperberg2025b,delaBreteche2026,Freiberg2026} (supplemented by arXiv and Google Scholar searches through November 2026) and does not purport to certify exhaustively every uncited work. Appendix~\ref{app:ai} records AI assistance, provenance, and verification status.
 \end{remark}
 
 \section{Statement of Main Results}
@@ -335,6 +336,50 @@ is given identically (independent of $m$ once $t$ and $A$ are fixed) by
 \end{equation}
 \end{enumerate}
 \end{proposition}
+
+\begin{theorem}[Unconditional extremal primorial growth of $\Delta_{P_k}^*$ and pointwise unboundedness of $R(h)$]\label{thm:unbounded}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Exact single-prime sine-wave projection)} For every odd prime $p \ge 3$, define the probability measure $\mu_p$ on the $p$ even residues $r \equiv 2m \pmod{2p}$ ($0 \le m \le p - 1$) by
+\begin{equation}\label{eq:sine_measure_def}
+\mu_p(2m) := \frac{1}{p}\!\left(1 + \sin\!\left(\frac{2\pi m}{p}\right)\right) > 0.
+\end{equation}
+Then for every non-principal Dirichlet character $\chi \bmod p$,
+\begin{equation}\label{eq:sine_char_expect}
+\E_{\mu_p}[\overline{\chi}] := \sum_{m=0}^{p-1} \mu_p(2m)\,\overline{\chi}(2m)
+= \begin{cases}
+0, & \chi(-1) = +1, \\[1.5mm]
+\dfrac{\overline{\chi}(2)\,\tau(\overline{\chi})}{i p}, & \chi(-1) = -1,
+\end{cases}
+\end{equation}
+where $\tau(\overline{\chi}) := \sum_{t=1}^{p-1}\overline{\chi}(t)\,e(t/p)$ is the Gauss sum. Moreover, unconditionally as $p \to \infty$,
+\begin{equation}\label{eq:single_prime_expect}
+\E_{\mu_p}[\Delta_{2p}^*] := \sum_{m=0}^{p-1} \mu_p(2m)\,\Delta_{2p}^*(2m)
+= \frac{2p}{\pi(p-1)(p-2)} + O\!\left(\frac{(\log p)^2}{p^{13/12}}\right)
+= \frac{2}{\pi p} + O\!\left(\frac{(\log p)^2}{p^{13/12}}\right).
+\end{equation}
+
+\item \emph{(Unconditional extremal primorial growth)} Let $P_k := \prod_{p \le p_k} p$ denote the $k$-th primorial ($k \ge 2$). Then unconditionally as $k \to \infty$,
+\begin{equation}\label{eq:primorial_unbounded}
+\max_{\substack{0 \le r < P_k \\ 2 \mid r}} \Delta_{P_k}^*(r)
+= -\min_{\substack{0 \le r < P_k \\ 2 \mid r}} \Delta_{P_k}^*(r)
+\ge \left(\frac{2}{\pi} - o(1)\right)\log\log p_k
+= \left(\frac{2}{\pi} - o(1)\right)\log\log\log P_k \longrightarrow +\infty.
+\end{equation}
+Consequently, by Theorem~\ref{thm:channel2_sign_reversal}(2), the normalized secondary Channel-$2$ modular oscillation also diverges unconditionally along primorials:
+\begin{equation}\label{eq:channel2_unbounded}
+\max_{\substack{0 \le r < P_k \\ 2 \mid r}} \lim_{s \to 0^+}\frac{s}{\log(1/s)}\bigl(\mathcal{C}_2(s; P_k, r) - \mathcal{C}_2(s)\bigr)
+\ge \left(\frac{2}{\pi} - o(1)\right)\log\log p_k \longrightarrow +\infty.
+\end{equation}
+
+\item \emph{(Unconditional pointwise unboundedness of $R(h)$)} Setting $R(h) := \Sigma_3(h) - h + \log h - \CMS$, one has unconditionally
+\begin{equation}\label{eq:R_unbounded}
+\limsup_{\substack{h \to \infty \\ 2 \mid h}} R(h) = +\infty
+\qquad\text{and}\qquad
+\liminf_{\substack{h \to \infty \\ 2 \mid h}} R(h) = -\infty.
+\end{equation}
+\end{enumerate}
+\end{theorem}
 
 \section{Proof of Theorem~\ref{thm:local}}\label{sec:proof_local}
 
@@ -1577,6 +1622,274 @@ $10^{11}$ ($25.3525$) & $+1.258 \pm 0.083$ ($t = +15.1$) & $-7.069 \pm 0.896$ ($
 \end{tabular}
 \end{table}
 
+\section{Proof of Theorem~\ref{thm:unbounded}}\label{sec:proof_unbounded}
+
+The key obstacle to proving unboundedness of $\Delta_{P_k}^*(r)$ directly via $L^2$ norms or fixed-residue evaluation is that $\Var(\Delta_{P_k}^*)$ remains uniformly bounded in $k$ (by Proposition~\ref{prop:parseval}), while evaluating at the specific residue $r = 2$ couples the $e = 1$ peak to an unbounded dilation tail over $(e, P_k) = 1$. Instead, we construct an explicit product probability measure $\mu$ supported on a sparse prime band $[P_0, X] \subset [3, p_k]$ whose single-prime marginals are smooth sine waves \eqref{eq:sine_measure_def}. The sine-wave weight annihilates every even character factor identically, forces every surviving composite divisor to have an odd number of prime factors, collapses CRT Gauss-sum products into a single multiplier $\chi(N_d)$ against the functional equation of $L(s, \chi)$, and allows every composite interaction ($m \ge 3$ prime factors) to be bounded uniformly by elementary character orthogonality, P\'olya--Vinogradov truncation, and a uniform AM--GM shifted reciprocal bound. Eight direct finite/elementary ingredients and one abstract martingale monotonicity lemma (\texttt{martingale\_max\_mono}) for this proof are additionally machine-checked in Lean~4 in \texttt{SingularSeries/Unboundedness.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unbounded}]
+\textbf{Step 1 (Single-prime sine-wave projection and functional equation).}
+Let $p \ge 3$ be an odd prime. For every $m \in \{0, 1, \dots, p - 1\}$, since $4m$ is even and $3p$ is odd, we have $4m \not\equiv 3p \pmod{4p}$, so $\frac{2\pi m}{p} \not\equiv -\frac{\pi}{2} \pmod{2\pi}$ and hence $\sin(2\pi m/p) > -1$, giving $\mu_p(2m) > 0$. Writing $\sin(2\pi m/p) = \frac{1}{2i}(e(m/p) - e(-m/p))$ and summing over $m \bmod p$ yields $\sum_{m=0}^{p-1}\mu_p(2m) = 1$ (nonnegativity $\mu_p(2m) \ge 0$ and normalization are machine-checked in Lean~4 by \texttt{sineMeasure\_nonneg} and \texttt{sineMeasure\_sum\_eq\_one}).
+
+For any non-principal character $\chi \bmod p$, using $\overline{\chi}(2m) = \overline{\chi}(2)\overline{\chi}(m)$ and $\sum_{m \bmod p}\overline{\chi}(m) = 0$,
+\begin{align*}
+\E_{\mu_p}[\overline{\chi}]
+&= \frac{\overline{\chi}(2)}{2ip}\sum_{m \bmod p}\overline{\chi}(m)\Bigl(e\!\left(\frac{m}{p}\right) - e\!\left(-\frac{m}{p}\right)\Bigr) \\
+&= \frac{\overline{\chi}(2)\bigl(1 - \overline{\chi}(-1)\bigr)}{2ip}\,\tau(\overline{\chi}),
+\end{align*}
+upon substituting $m \mapsto -m$ in the second term. This vanishes identically when $\chi(-1) = +1$ and equals $\frac{\overline{\chi}(2)\tau(\overline{\chi})}{ip}$ when $\chi(-1) = -1$, proving \eqref{eq:sine_char_expect} (machine-checked by \texttt{sineMeasure\_\allowbreak expect\_\allowbreak char\_\allowbreak even} and \texttt{sineMeasure\_\allowbreak expect\_\allowbreak char\_\allowbreak odd}).
+
+Next, for any odd squarefree integer $d \ge 3$ and any primitive odd character $\chi \bmod d$, recall the functional equation linking $L(0, \chi)$ and $L(1, \overline{\chi})$ (compare \cite[Chapter~10]{MontgomeryVaughan2007}). Writing $L(0,\chi) = -\sum_{a=1}^{d-1}(\frac{a}{d} - \frac{1}{2})\chi(a)$ and expanding $\frac{a}{d} - \frac{1}{2} = -\frac{1}{\pi}\sum_{n=1}^{\infty}\frac{\sin(2\pi n a/d)}{n}$ for $1 \le a \le d - 1$, oddness of $\chi$ gives
+\[
+\sum_{a=1}^{d-1}\chi(a)\sin\!\left(\frac{2\pi n a}{d}\right)
+= \frac{1}{i}\sum_{a=1}^{d-1}\chi(a)\,e\!\left(\frac{n a}{d}\right)
+= \frac{1}{i}\,\overline{\chi}(n)\,\tau(\chi),
+\]
+whence $L(0,\chi) = \frac{\tau(\chi)}{i\pi}L(1,\overline{\chi})$. Multiplying by $\frac{\tau(\overline{\chi})}{id}$ and using $\tau(\chi)\tau(\overline{\chi}) = \chi(-1)d = -d$ yields
+\begin{equation}\label{eq:odd_fe}
+\frac{\tau(\overline{\chi})}{i d}\, L(0, \chi) = \frac{1}{\pi}\, L(1, \overline{\chi}).
+\end{equation}
+
+\textbf{Step 2 (Uniform Dirichlet-series representation of $\overline{\chi}(2)A_{d,\chi}$ and P\'olya--Vinogradov truncation).}
+Let $d \ge 3$ be any odd squarefree integer and $\chi \bmod d$ be any primitive character. Since $\gcd(2, d) = 1$, we have $|\chi(2)| = 1$ and hence
+\[
+\overline{\chi}(2)\bigl(2\chi(2) - \chi(2)^2\bigr) = 2 - \chi(2)
+\]
+(machine-checked by \texttt{unboundedness\_two\_factor\_cancel}). For each odd prime $q \nmid d$, noting $1 - (q-1)^{-2} = \frac{q(q-2)}{(q-1)^2} > 0$, we factor
+\[
+1 - \frac{(1 - \chi(q))^2}{(q-1)^2}
+= 1 - \frac{1}{(q-1)^2} + \frac{2\chi(q) - \chi(q)^2}{(q-1)^2}
+= \left(1 - \frac{1}{(q-1)^2}\right)\!\left(1 + \frac{2\chi(q) - \chi(q)^2}{q(q-2)}\right).
+\]
+Expanding \eqref{eq:Adchi_def} as an absolutely convergent Dirichlet series therefore gives
+\begin{equation}\label{eq:ad_series}
+\overline{\chi}(2)\, A_{d,\chi} = \sum_{r = 1}^{\infty} a_d(r)\,\chi(r),
+\end{equation}
+where $a_d(r) = C_{2,d}\,\tilde{a}_d(r)$ with $C_{2,d} := 2\prod_{q \ge 3,\, q \nmid d}(1 - (q-1)^{-2}) \in (0, 2]$ and $\tilde{a}_d$ multiplicative, supported on integers $r \ge 1$ with $(r, d) = 1$, $v_2(r) \le 1$, and $v_q(r) \le 2$ for odd $q \nmid d$, defined on prime powers by $\tilde{a}_d(2) = -\frac{1}{2}$, $\tilde{a}_d(q) = \frac{2}{q(q-2)}$, and $\tilde{a}_d(q^2) = -\frac{1}{q(q-2)}$. Consequently, uniformly in all odd squarefree $d \ge 3$,
+\begin{equation}\label{eq:C0_unif}
+\sum_{r=1}^{\infty} |a_d(r)|\, r^{1/3}
+\le 2\left(1 + \frac{2^{1/3}}{2}\right) \prod_{q \ge 3}\left(1 + \frac{2q^{1/3} + q^{2/3}}{q(q-2)}\right) =: C_0 < \infty,
+\end{equation}
+since $q^{2/3}/(q(q-2)) \sim q^{-4/3}$ is summable over primes. From \eqref{eq:C0_unif} we read off three bounds valid uniformly for all odd squarefree $d \ge 3$ and primitive $\chi \bmod d$:
+\begin{align}
+|A_{d,\chi}| = |\overline{\chi}(2)A_{d,\chi}| &\le \sum_{r=1}^{\infty}|a_d(r)| \le C_0, \label{eq:Ad_unif}\\
+\left|\overline{\chi}(2)A_{d,\chi} - \sum_{1 \le r \le K_1} a_d(r)\,\chi(r)\right| &\le \sum_{r > K_1}|a_d(r)| \le C_0\, K_1^{-1/3} \qquad (K_1 \ge 1), \label{eq:Ad_trunc}\\
+\sum_{\substack{n, r \ge 1 \\ nr = m_1}} \frac{|a_d(r)|}{n}
+= \frac{1}{m_1}\sum_{r \mid m_1} r\,|a_d(r)|
+&\le \frac{m_1^{2/3}}{m_1}\sum_{r \mid m_1} r^{1/3}\,|a_d(r)|
+\le \frac{C_0}{m_1^{1/3}} \qquad (m_1 \ge 1). \label{eq:nr_divisor_free}
+\end{align}
+By the P\'olya--Vinogradov inequality \cite[Theorem~9.18]{MontgomeryVaughan2007}, $\sup_{t \ge 1}\bigl|\sum_{1 \le n \le t}\chi(n)\bigr| \ll \sqrt{d}\log d$ uniformly in all primitive $\chi \bmod d$ ($d \ge 3$). Abel summation therefore gives, for every $Z \ge 1$,
+\begin{equation}\label{eq:PV_trunc}
+\left|L(1,\chi) - \sum_{1 \le n \le Z}\frac{\chi(n)}{n}\right| \ll \frac{\sqrt{d}\log d}{Z},
+\qquad |L(1,\chi)| \ll \log d,
+\qquad \left|\sum_{1 \le n \le Z}\frac{\chi(n)}{n}\right| \ll \log d \quad (Z \le d),
+\end{equation}
+and identically with $\overline{\chi}$ in place of $\chi$.
+
+\textbf{Step 3 (Proof of Part~(1)).}
+For an odd prime $p \ge 3$, applying \eqref{eq:sine_char_expect} and \eqref{eq:odd_fe} to $\Delta_{2p}^*(r)$ from \eqref{eq:DeltaM_def} yields
+\begin{equation}\label{eq:single_prime_char}
+\E_{\mu_p}[\Delta_{2p}^*]
+= \frac{2\omega(p)}{\pi} \sum_{\substack{\chi \bmod p \\ \chi \text{ odd}}} L(1,\overline{\chi})\, L(1,\chi)\,\overline{\chi}(2) A_{p,\chi}.
+\end{equation}
+Truncate $L(1,\overline{\chi})$ at $Y := p^{2/3}$, $L(1,\chi)$ at $X_1 := p^{2/3}$, and $\overline{\chi}(2)A_{p,\chi}$ at $K_1 := p^{1/4}$. By \eqref{eq:Ad_unif}, \eqref{eq:Ad_trunc}, and \eqref{eq:PV_trunc}, replacing the product $L(1,\overline{\chi})L(1,\chi)\overline{\chi}(2)A_{p,\chi}$ by its three-fold truncation incurs an error $\ll (\log p)^2(p^{-1/6} + p^{-1/6} + p^{-1/12}) \ll (\log p)^2 p^{-1/12}$ per character; summing over the $(p-1)/2$ odd characters and multiplying by $\frac{2\omega(p)}{\pi} = \frac{2p}{\pi(p-1)^2(p-2)}$ contributes total truncation error $O((\log p)^2 / p^{13/12})$.
+
+For the truncated sum, odd-character orthogonality modulo $p$ states that for $p \nmid m_1 m_2$,
+\[
+\sum_{\substack{\chi \bmod p \\ \chi \text{ odd}}} \overline{\chi}(m_2)\,\chi(m_1)
+= \frac{p - 1}{2}\bigl(\1_{m_2 \equiv m_1 \pmod p} - \1_{m_2 \equiv -m_1 \pmod p}\bigr).
+\]
+Since $1 \le m_2 \le p^{2/3} < p$ and $1 \le nr \le p^{2/3 + 1/4} = p^{11/12} < p$, the congruence $m_2 \equiv nr \pmod p$ holds if and only if $m_2 = nr$, while $m_2 \equiv -nr \pmod p$ holds if and only if $m_2 + nr = p$. Thus
+\begin{equation}\label{eq:single_prime_split}
+\E_{\mu_p}[\Delta_{2p}^*]
+= \frac{p}{\pi(p-1)(p-2)}\bigl(D(p) - A(p)\bigr) + O\!\left(\frac{(\log p)^2}{p^{13/12}}\right),
+\end{equation}
+where
+\[
+D(p) := \sum_{\substack{n \le p^{2/3},\; r \le p^{1/4} \\ nr \le p^{2/3},\; p \nmid nr}} \frac{a_p(r)}{n^2 r},
+\qquad
+A(p) := \sum_{\substack{m_2 \le p^{2/3},\; n \le p^{2/3},\; r \le p^{1/4} \\ m_2 + nr = p,\; p \nmid m_2 nr}} \frac{a_p(r)}{m_2 n}.
+\]
+In $D(p)$, extending the sum to all $n \ge 1$ with $p \nmid n$ and all $r \ge 1$ (note $p \nmid r$ automatically on the support of $a_p$) introduces an error bounded by the union of $\{r > p^{1/4}\}$ and $\{r \le p^{1/4},\, n > p^{2/3}/r\}$:
+\[
+\sum_{n \ge 1}\frac{1}{n^2}\sum_{r > p^{1/4}}\frac{|a_p(r)|}{r}
++ \sum_{r \le p^{1/4}}\frac{|a_p(r)|}{r}\sum_{n > p^{2/3}/r}\frac{1}{n^2}
+\ll \frac{C_0}{p^{1/3}} + \sum_{r \ge 1}\frac{|a_p(r)|}{r}\cdot \frac{r}{p^{2/3}}
+\ll \frac{1}{p^{1/3}}.
+\]
+On the other hand, the completed product evaluates \emph{identically} to $2$: by the local odd-prime collapse identity
+\[
+1 - \frac{1}{(q-1)^2} + \frac{2}{q(q-1)^2} - \frac{1}{q^2(q-1)^2} = 1 - \frac{1}{q^2}
+\]
+(machine-checked by \texttt{unboundedness\_euler\_factor\_collapse}), every odd prime $q \neq p$ cancels against $\zeta(2)(1 - p^{-2}) = \frac{4}{3}\prod_{q \ge 3,\, q \neq p}(1 - q^{-2})^{-1}$, leaving
+\[
+\left(\sum_{\substack{n \ge 1 \\ p \nmid n}} \frac{1}{n^2}\right)\!\left(\sum_{r=1}^{\infty}\frac{a_p(r)}{r}\right)
+= \left(\frac{4}{3}\prod_{\substack{q \ge 3 \\ q \neq p}}\left(1 - \frac{1}{q^2}\right)^{-1}\right)\!\left(\left(2 - \frac{1}{2}\right)\prod_{\substack{q \ge 3 \\ q \neq p}}\left(1 - \frac{1}{q^2}\right)\right)
+= \frac{4}{3}\cdot\frac{3}{2} = 2.
+\]
+Hence $D(p) = 2 + O(p^{-1/3})$. For the anti-diagonal $A(p)$, when $p \ge 11$ every term has $m_1 := nr = p - m_2 \ge p - p^{2/3} \ge p/2$; applying \eqref{eq:nr_divisor_free} gives
+\[
+|A(p)| \le \sum_{1 \le m_2 \le p^{2/3}} \frac{1}{m_2}\sum_{nr = p - m_2}\frac{|a_p(r)|}{n}
+\le \sum_{1 \le m_2 \le p^{2/3}} \frac{1}{m_2}\cdot \frac{C_0}{(p/2)^{1/3}}
+\ll \frac{\log p}{p^{1/3}}.
+\]
+Substituting $D(p) = 2 + O(p^{-1/3})$ and $A(p) = O((\log p)/p^{1/3})$ into \eqref{eq:single_prime_split} proves \eqref{eq:single_prime_expect}.
+
+\textbf{Step 4 (Parameter selection and product measure for Part~(2)).}
+Let $k$ be sufficiently large, and set
+\[
+L := \log\log p_k - 2\log\log\log p_k, \qquad P_0 := \bigl\lceil e^{25 L}\bigr\rceil, \qquad K_0 := \bigl\lceil 10 e (L + 1)\bigr\rceil.
+\]
+Then $\log P_0 = 25 L + O(1)$ and $\log\log P_0 = \log\log\log p_k + \log 25 + o(1)$. By Mertens' theorem $\sum_{p \le y} 1/p = \log\log y + B_1 + O(1/\log y)$, for all sufficiently large $k$ we have
+\[
+\sum_{P_0 \le p \le p_k} \frac{1}{p} = \log\log p_k - \log\log\log p_k + O(1) > L,
+\]
+so there exists a minimal prime $X \le p_k$ such that $S := \sum_{P_0 \le p \le X} \frac{1}{p} \ge L$. By minimality of $X$, $L \le S \le L + 1/P_0 = L + o(1)$, and Mertens' theorem gives $\log\log X - \log\log P_0 = S + O(1/\log P_0) \le L + \frac{1}{2}$ for large $k$, whence
+\begin{equation}\label{eq:logX_bound}
+\log X \le e^{L + 1/2}\log P_0 \le 2 e^L \log P_0 \le 52\, L\, e^L.
+\end{equation}
+Ensure $k$ is large enough that $P_0 \ge 7$ and $P_0/(2K_0) \ge 1$. Define the even squarefree divisor
+\[
+M_L := 2 \prod_{P_0 \le p \le X} p \;\bigm|\; P_k,
+\]
+and equip the even residues modulo $M_L$ with the CRT product measure $\mu := \bigotimes_{P_0 \le p \le X} \mu_p$, given by $\mu(r) := \prod_{P_0 \le p \le X}\mu_p(r \bmod 2p)$. Write $M_{L,\mathrm{odd}} := \prod_{P_0 \le p \le X} p$; decomposing \eqref{eq:DeltaM_def} by conductor $d \mid M_{L,\mathrm{odd}}$ ($d > 1$),
+\begin{equation}\label{eq:Delta_ML_split}
+\Delta_{M_L}^*(r) = \sum_{\substack{d \mid M_{L,\mathrm{odd}} \\ d > 1}} \Delta_{\mathrm{new}, d}^*(r),
+\qquad
+\Delta_{\mathrm{new}, d}^*(r) := 2\omega(d)\sum_{\substack{\chi \bmod d \\ \chi \text{ primitive, odd}}} \overline{\chi}(r)\, L(0,\chi)\, L(1,\chi)\, A_{d,\chi}.
+\end{equation}
+For any squarefree $d = p_1 \cdots p_m \mid M_{L,\mathrm{odd}}$ (writing $m := \#\{p : p \mid d\} \ge 1$) and any primitive $\chi = \prod_{j=1}^m \chi_j \bmod d$ (with each $\chi_j \bmod p_j$ non-principal), CRT independence under $\mu$ gives $\E_\mu[\overline{\chi}] = \prod_{j=1}^m \E_{\mu_{p_j}}[\overline{\chi_j}]$. By \eqref{eq:sine_char_expect}, $\E_\mu[\overline{\chi}] = 0$ whenever at least one factor $\chi_j$ is even. Thus only characters with \emph{all} $\chi_j$ odd survive, for which $\chi(-1) = \prod_{j=1}^m \chi_j(-1) = (-1)^m$. We now evaluate $\sum_{d} \E_\mu[\Delta_{\mathrm{new}, d}^*]$ across four disjoint regimes of $m$.
+
+\textbf{Step 5 (Four regimes for $d \mid M_{L,\mathrm{odd}}$, $d > 1$).}
+\emph{Regime~(i): $m$ even.} Every $\chi = \prod_{j=1}^m \chi_j$ with all $\chi_j$ odd satisfies $\chi(-1) = (-1)^m = +1$ and is therefore even, so it does not appear in $\Delta_{\mathrm{new}, d}^*$. Hence $\E_\mu[\Delta_{\mathrm{new}, d}^*] = 0$ identically whenever $m$ is even.
+
+\emph{Regime~(ii): $m = 1$.} Summing \eqref{eq:single_prime_expect} over all primes $p \in [P_0, X]$ gives
+\begin{equation}\label{eq:regime_m1}
+\sum_{P_0 \le p \le X} \E_\mu[\Delta_{\mathrm{new}, p}^*]
+= \frac{2}{\pi}\sum_{P_0 \le p \le X}\frac{1}{p} + O\!\left(\sum_{p \ge P_0}\frac{(\log p)^2}{p^{13/12}}\right)
+= \frac{2}{\pi} L + O\!\left(\frac{(\log P_0)^2}{P_0^{1/12}}\right)
+= \frac{2}{\pi} L + o(1).
+\end{equation}
+
+\emph{Regime~(iii): $m > K_0$ odd.} For every odd $m$ and every primitive odd $\chi = \prod_{j=1}^m \chi_j \bmod d$ with all $\chi_j$ odd, \eqref{eq:sine_char_expect} and $|\tau(\overline{\chi_j})| = \sqrt{p_j}$ yield $|\E_\mu[\overline{\chi}]| = d^{-1/2}$. Using $|A_{d,\chi}| \le C_0$ from \eqref{eq:Ad_unif} and $|L(0,\chi)| = \frac{\sqrt{d}}{\pi}|L(1,\chi)|$ from \eqref{eq:odd_fe},
+\[
+\bigl|\E_\mu[\Delta_{\mathrm{new}, d}^*]\bigr|
+\le \frac{2 C_0}{\pi}\,\omega(d) \sum_{\substack{\chi \bmod d \\ \chi \text{ prim., odd}}} |L(1,\chi)|^2.
+\]
+To avoid any $\log d$ loss, apply \eqref{eq:odd_fe} and Parseval's identity on $(\Z/d\Z)^\times$ to $L(0,\chi) = -\sum_{(a,d)=1}(\frac{a}{d} - \frac{1}{2})\chi(a)$ (summed over $1 \le a < d$):
+\begin{align*}
+\sum_{\substack{\chi \bmod d \\ \chi \text{ prim., odd}}} |L(1,\chi)|^2
+&= \frac{\pi^2}{d}\sum_{\substack{\chi \bmod d \\ \chi \text{ prim., odd}}} |L(0,\chi)|^2
+\le \frac{\pi^2}{d}\,\varphi(d) \sum_{a=1}^{d-1}\left(\frac{a}{d} - \frac{1}{2}\right)^2 \\
+&= \frac{\pi^2}{d}\,\varphi(d)\,\frac{(d-1)(d-2)}{12 d}
+< \frac{\pi^2}{12}\,\varphi(d),
+\end{align*}
+where $\sum_{a=1}^{d-1}(a/d - \frac{1}{2})^2 = (d-1)(d-2)/(12d)$ is machine-checked in Lean~4 by \texttt{bernoulli\_\allowbreak B1\_\allowbreak sum\_\allowbreak sq}. Since every prime $p \mid d$ satisfies $p \ge P_0 \ge 7$, we have $p^2 - 6p + 4 > 0$, i.e.\ $\frac{p}{(p-1)(p-2)} \le \frac{2}{p}$, and hence
+\begin{equation}\label{eq:omega_phi_bound}
+\omega(d)\,\varphi(d) = \prod_{p \mid d}\frac{p}{(p-1)(p-2)} \le \frac{2^m}{d}.
+\end{equation}
+Therefore $|\E_\mu[\Delta_{\mathrm{new}, d}^*]| \le \frac{\pi C_0}{6}\frac{2^m}{d}$. Summing over all $d$ with $m$ prime factors in $[P_0, X]$ via the elementary bounds $\sum_{\#\{p\mid d\}=m} d^{-1} \le S^m / m! \le (L+1)^m / m!$ and $m! \ge (m/e)^m$ yields, for every $m > K_0 = \lceil 10 e (L + 1)\rceil$,
+\[
+\sum_{\substack{d \mid M_{L,\mathrm{odd}} \\ \#\{p\mid d\} = m}} \bigl|\E_\mu[\Delta_{\mathrm{new}, d}^*]\bigr|
+\le \frac{\pi C_0}{6}\left(\frac{2 e (L + 1)}{m}\right)^m
+\le \frac{\pi C_0}{6}\, 5^{-m},
+\]
+and summing over all odd $m > K_0$ gives total Regime~(iii) contribution $\le \frac{\pi C_0}{24}\, 5^{-K_0} = o(1)$.
+
+\emph{Regime~(iv): $3 \le m \le K_0$ odd.} Let $d = p_1 \cdots p_m$ ($P_0 \le p_1 < \dots < p_m \le X$) with $3 \le m \le K_0$ odd, and define
+\[
+N_d := \sum_{j=1}^{m} \frac{d}{p_j}.
+\]
+Clearly $\gcd(N_d, d) = 1$, because $N_d \equiv d/p_j \not\equiv 0 \pmod{p_j}$ for each $j$. For any primitive $\chi = \prod_{j=1}^m \chi_j \bmod d$ with all $\chi_j$ odd, parametrizing $t \bmod d$ by $(t_1, \dots, t_m) \in \prod_{j=1}^m (\Z/p_j\Z)$ via $t \equiv \sum_{j=1}^m t_j (d/p_j) \pmod d$ gives $t \equiv t_j (d/p_j) \equiv t_j N_d \pmod{p_j}$ (so $\overline{\chi_j}(t_j) = \chi_j(N_d)\overline{\chi_j}(t)$) and $e(t/d) = \prod_{j=1}^m e(t_j/p_j)$, whence
+\[
+\prod_{j=1}^m \tau(\overline{\chi_j})
+= \sum_{t_1, \dots, t_m}\left(\prod_{j=1}^m \overline{\chi_j}(t_j)\, e\!\left(\frac{t_j}{p_j}\right)\right)
+= \chi(N_d) \sum_{t \bmod d}\overline{\chi}(t)\, e\!\left(\frac{t}{d}\right)
+= \chi(N_d)\,\tau(\overline{\chi}).
+\]
+Combining this with \eqref{eq:sine_char_expect} and \eqref{eq:odd_fe} gives
+\begin{equation}\label{eq:composite_expect_exact}
+\E_\mu[\Delta_{\mathrm{new}, d}^*]
+= \frac{2\omega(d)}{\pi\, i^{m-1}} \sum_{\substack{\chi = \prod_{j=1}^m \chi_j \\ \text{all } \chi_j \text{ odd}}} \chi(N_d)\, L(1,\overline{\chi})\, L(1,\chi)\,\overline{\chi}(2) A_{d,\chi}.
+\end{equation}
+Truncate $L(1,\overline{\chi})$ at $Y := d^{2/3}$, $L(1,\chi)$ at $X_1 := d^{2/3}$, and $\overline{\chi}(2)A_{d,\chi}$ at $K_1 := d^{1/4}$. By \eqref{eq:Ad_unif}, \eqref{eq:Ad_trunc}, and \eqref{eq:PV_trunc}, the truncation error per character is $\ll (\log d)^2 d^{-1/12}$. Since there are $\prod_{j=1}^m \frac{p_j - 1}{2} = \frac{\varphi(d)}{2^m}$ characters in \eqref{eq:composite_expect_exact} and $\omega(d)\frac{\varphi(d)}{2^m} \le \frac{1}{d}$ by \eqref{eq:omega_phi_bound}, the total truncation error for $d$ is $\ll (\log d)^2 d^{-13/12}$. By \eqref{eq:logX_bound}, $\log d \le m\log X \le 52 K_0 L e^L \ll L^2 e^L$, while $d^{1/12} \ge P_0^{m/12} \ge P_0^{1/4} \ge e^{6.25 L}$ (since $m \ge 3$), and $\sum_{d \mid M_{L,\mathrm{odd}}} d^{-1} = \prod_{P_0 \le p \le X}(1 + 1/p) \le e^S \le e^{L+1}$. Hence the truncation error summed over all $d$ in Regime~(iv) is
+\[
+\ll L^4 e^{2L}\cdot e^{-6.25 L}\cdot e^{L+1} = O\!\left(L^4 e^{-3.25 L}\right) = o(1).
+\]
+
+For the truncated sum in \eqref{eq:composite_expect_exact}, multiplying odd-character orthogonality over $j = 1, \dots, m$ yields, for $(m_1 m_2, d) = 1$,
+\[
+\sum_{\substack{\chi = \prod_{j=1}^m \chi_j \\ \text{all } \chi_j \text{ odd}}} \overline{\chi}(m_2)\,\chi(m_1 N_d)
+= \frac{\varphi(d)}{2^m}\sum_{\boldsymbol{\epsilon} \in \{\pm 1\}^m} \left(\prod_{j=1}^m \epsilon_j\right) \1_{m_2 \equiv m_1 N_{\boldsymbol{\epsilon}} \pmod d},
+\]
+where
+\[
+N_{\boldsymbol{\epsilon}} := \sum_{j=1}^{m} \epsilon_j\,\frac{d}{p_j} \in \Z.
+\]
+Indeed, $N_{\boldsymbol{\epsilon}} \equiv \epsilon_j (d/p_j) \equiv \epsilon_j N_d \pmod{p_j}$ for every $j$, so by CRT $m_2 \equiv \epsilon_j m_1 N_d \pmod{p_j}$ for all $j$ if and only if $m_2 \equiv m_1 N_{\boldsymbol{\epsilon}} \pmod d$. In particular, $\gcd(N_{\boldsymbol{\epsilon}}, d) = 1$, $1 \le |N_{\boldsymbol{\epsilon}}| \le \sum_{j=1}^m d/p_j \le \frac{m\, d}{P_0} \le \frac{K_0\, d}{P_0}$. Using $\frac{2\omega(d)}{\pi}\cdot\frac{\varphi(d)}{2^m} \le \frac{2}{\pi d}$ from \eqref{eq:omega_phi_bound} (and noting that tuples with $(m_1 m_2, d) > 1$ vanish on the left-hand side because $\chi(n) = 0$ or $\overline{\chi}(m_2) = 0$, while contributing nonnegatively to $S_A, S_B$), the truncated sum for $d$ is bounded in absolute value by $\frac{2}{\pi d}\sum_{\boldsymbol{\epsilon} \in \{\pm 1\}^m}(S_A(d, \boldsymbol{\epsilon}) + S_B(d, \boldsymbol{\epsilon}))$, where we split $m_1 := nr \le d^{11/12}$ into Range~(A) ($1 \le m_1 \le \frac{P_0}{2 K_0}$) and Range~(B) ($\frac{P_0}{2 K_0} < m_1 \le d^{11/12}$):
+\[
+S_{A/B}(d, \boldsymbol{\epsilon}) := \sum_{\substack{1 \le m_2 \le d^{2/3} \\ n \le d^{2/3},\; r \le d^{1/4} \\ m_1 = nr \text{ in Range (A)/(B)} \\ m_2 \equiv m_1 N_{\boldsymbol{\epsilon}} \pmod d}} \frac{|a_d(r)|}{m_2\, n}.
+\]
+
+\emph{Bound for Range~(B).} Fix $d$, $\boldsymbol{\epsilon}$, and $m_2 \in [1, d^{2/3}]$. Because $\gcd(N_{\boldsymbol{\epsilon}}, d) = 1$ and $1 \le m_1 \le d^{11/12} < d$, the congruence $m_1 N_{\boldsymbol{\epsilon}} \equiv m_2 \pmod d$ admits \emph{at most one} integer solution $m_1$ in Range~(B). Applying \eqref{eq:nr_divisor_free} gives $\sum_{nr = m_1}|a_d(r)|/n \le C_0 m_1^{-1/3} \le C_0 (2K_0/P_0)^{1/3}$, so
+\[
+S_B(d, \boldsymbol{\epsilon}) \le C_0\left(\frac{2K_0}{P_0}\right)^{1/3}\sum_{1 \le m_2 \le d^{2/3}}\frac{1}{m_2}
+\ll \left(\frac{K_0}{P_0}\right)^{1/3}\log d.
+\]
+Summing $\frac{2}{\pi d}\cdot 2^m S_B(d, \boldsymbol{\epsilon})$ over all $d$ in Regime~(iv) and using $\sum_{d \mid M_{L,\mathrm{odd}}} 2^{\#\{p \mid d\}}/d = \prod_{P_0 \le p \le X}(1 + 2/p) \le e^{2S} \le e^{2L+2}$, $(K_0/P_0)^{1/3} \ll L^{1/3} e^{-25L/3}$, and $\log d \ll L^2 e^L$ yields
+\[
+\text{Total Range~(B)} \ll L^{1/3} e^{-25L/3}\cdot L^2 e^L \cdot e^{2L} = O\!\left(L^{7/3} e^{-16L/3}\right) = o(1).
+\]
+
+\emph{Bound for Range~(A).} In Range~(A), $|m_1 N_{\boldsymbol{\epsilon}}| \le \frac{P_0}{2K_0}\cdot \frac{K_0 d}{P_0} = \frac{d}{2}$; since $d$ is odd, $|m_1 N_{\boldsymbol{\epsilon}}| \le \frac{d-1}{2}$. Moreover, since $d \ge P_0^3 \ge 7^3$, we have $d^{2/3} < \frac{d-1}{2}$. Consequently:
+\begin{itemize}
+\item if $N_{\boldsymbol{\epsilon}} < 0$, then $m_1 N_{\boldsymbol{\epsilon}} \in [-\frac{d-1}{2}, -1]$, whose unique representative in $[1, d-1]$ lies in $[\frac{d+1}{2}, d-1]$ and cannot equal $m_2 \le d^{2/3}$; hence $S_A(d, \boldsymbol{\epsilon}) = 0$;
+\item if $N_{\boldsymbol{\epsilon}} > 0$, then $1 \le m_1 N_{\boldsymbol{\epsilon}} \le \frac{d-1}{2}$, so $m_2 \equiv m_1 N_{\boldsymbol{\epsilon}} \pmod d$ forces exact equality $m_2 = m_1 N_{\boldsymbol{\epsilon}} = n r N_{\boldsymbol{\epsilon}}$, giving
+\[
+S_A(d, \boldsymbol{\epsilon}) \le \sum_{n, r \ge 1}\frac{|a_d(r)|}{n^2 r N_{\boldsymbol{\epsilon}}} \le \frac{\zeta(2)\, C_0}{|N_{\boldsymbol{\epsilon}}|}.
+\]
+\end{itemize}
+To sum $\frac{2}{\pi d}\sum_{\boldsymbol{\epsilon}} S_A(d, \boldsymbol{\epsilon})$ over all $d = p_1 \cdots p_m$ ($P_0 \le p_1 < \dots < p_m \le X$, $3 \le m \le K_0$), factor $d = d' p_m$ with $d' := p_1 \cdots p_{m-1} > 1$ (since $m - 1 \ge 2$) and write $\boldsymbol{\epsilon} = (\boldsymbol{\epsilon}', \epsilon_m)$ with $\boldsymbol{\epsilon}' \in \{\pm 1\}^{m-1}$. Then
+\[
+N_{\boldsymbol{\epsilon}} = N'_{\boldsymbol{\epsilon}'}\, p_m + \epsilon_m d',
+\qquad N'_{\boldsymbol{\epsilon}'} := \sum_{j=1}^{m-1} \epsilon_j \frac{d'}{p_j}.
+\]
+Since $d' > 1$ and $N'_{\boldsymbol{\epsilon}'} \equiv \epsilon_j (d'/p_j) \not\equiv 0 \pmod{p_j}$ for all $1 \le j \le m - 1$, we have $\gcd(N'_{\boldsymbol{\epsilon}'}, d') = 1$ and hence $|N'_{\boldsymbol{\epsilon}'}| \ge 1$. Together with $|N_{\boldsymbol{\epsilon}}| \ge 1$ (from $\gcd(N_{\boldsymbol{\epsilon}}, d) = 1$), setting $t_0 := -\epsilon_m d' / N'_{\boldsymbol{\epsilon}'} \in \R$ gives $|N_{\boldsymbol{\epsilon}}| = |N'_{\boldsymbol{\epsilon}'}|\cdot |p_m - t_0| \ge \max(1, |p_m - t_0|)$.
+
+We claim that uniformly for every integer $P_0 \ge 2$, every $M \ge P_0$, and every $t_0 \in \R$,
+\begin{equation}\label{eq:amgm_shifted}
+\sum_{n = P_0}^{M} \frac{1}{n\,\max(1, |n - t_0|)} \le \frac{7 + 2\log P_0}{P_0}.
+\end{equation}
+Indeed (machine-checked in Lean~4 by \texttt{am\_gm\_\allowbreak reciprocal\_\allowbreak shifted\_\allowbreak bound}), split $n \in [P_0, M]$ into the near range $|n - t_0| < P_0$ and the far range $|n - t_0| \ge P_0$:
+\begin{itemize}
+\item For $|n - t_0| < P_0$, bound $1/n \le 1/P_0$ and partition $(-P_0, P_0)$ into the $P_0$ pairs of unit intervals $[r, r+1)$ and $(-r-1, -r]$ ($0 \le r \le P_0 - 1$), each containing at most two integers $n$ (one on each side of $t_0$) with $\max(1, |n - t_0|) \ge \max(1, r)$, contributing at most $\frac{2}{P_0}\bigl(1 + \sum_{r=1}^{P_0 - 1}\frac{1}{r}\bigr) \le \frac{2}{P_0}(2 + \log P_0) = \frac{4 + 2\log P_0}{P_0}$.
+\item For $|n - t_0| \ge P_0$, AM--GM gives $\frac{1}{n|n - t_0|} \le \frac{1}{2 n^2} + \frac{1}{2(n - t_0)^2}$; here $\sum_{n \ge P_0} n^{-2} \le \frac{1}{P_0 - 1} \le \frac{2}{P_0}$ and $\sum_{|n - t_0| \ge P_0} (n - t_0)^{-2} \le 2\sum_{r \ge P_0} r^{-2} \le \frac{4}{P_0}$, contributing at most $\frac{1}{2}\cdot\frac{2}{P_0} + \frac{1}{2}\cdot\frac{4}{P_0} = \frac{3}{P_0}$.
+\end{itemize}
+Adding the two ranges proves \eqref{eq:amgm_shifted}. Fixing $d'$, $\boldsymbol{\epsilon}'$, and $\epsilon_m$ and summing over $p_m \in (p_{m-1}, X]$ via \eqref{eq:amgm_shifted}, then summing over $\epsilon_m \in \{\pm 1\}$ and all $d' \mid M_{L,\mathrm{odd}}$ and $\boldsymbol{\epsilon}'$, yields
+\[
+\text{Total Range~(A)}
+\le \frac{4\zeta(2) C_0}{\pi}\cdot \frac{7 + 2\log P_0}{P_0}\sum_{d' \mid M_{L,\mathrm{odd}}} \frac{2^{\#\{p \mid d'\}}}{d'}
+\ll \frac{L}{e^{25 L}}\cdot e^{2L + 2}
+= O\!\left(L\, e^{-23 L}\right) = o(1).
+\]
+
+\textbf{Step 6 (Martingale monotonicity, Channel-$2$ transfer, and Part~(3)).}
+Combining Regimes~(i)--(iv) in \eqref{eq:Delta_ML_split} proves $\E_\mu[\Delta_{M_L}^*] = \frac{2}{\pi} L + o(1)$. Because $\mu$ is a probability measure on the even residues modulo $M_L$, there exists an even residue $r_L \pmod{M_L}$ with $\Delta_{M_L}^*(r_L) \ge \E_\mu[\Delta_{M_L}^*] = \frac{2}{\pi} L + o(1)$. Since $M_L \mid P_k$ are both even, Martingale Consistency (Corollary~\ref{cor:symmetry}(3); abstract maximum monotonicity machine-checked by \texttt{martingale\_max\_mono}) expresses $\Delta_{M_L}^*(r_L)$ as the arithmetic mean of $\Delta_{P_k}^*(r')$ over the fiber $\{r' \bmod P_k : r' \equiv r_L \pmod{M_L}\}$, yielding
+\begin{align*}
+\max_{\substack{0 \le r' < P_k \\ 2 \mid r'}} \Delta_{P_k}^*(r')
+&\ge \Delta_{M_L}^*(r_L)
+\ge \frac{2}{\pi}\bigl(\log\log p_k - 2\log\log\log p_k\bigr) + o(1) \\
+&= \left(\frac{2}{\pi} - O\!\left(\frac{\log\log\log p_k}{\log\log p_k}\right)\right)\log\log p_k.
+\end{align*}
+By odd antisymmetry (Corollary~\ref{cor:symmetry}(1)), $\min_r \Delta_{P_k}^*(r) = -\max_r \Delta_{P_k}^*(r)$, and Chebyshev's bound $\log P_k = \vartheta(p_k) \asymp p_k$ gives $\log\log\log P_k = \log\log p_k + O(1/\log p_k) = (1 + o(1))\log\log p_k$, establishing \eqref{eq:primorial_unbounded}. Equation \eqref{eq:channel2_unbounded} follows immediately from \eqref{eq:primorial_unbounded} and Corollary~\ref{cor:symmetry}(1), because Theorem~\ref{thm:channel2_sign_reversal}(2) gives $\lim_{s \to 0^+}\frac{s}{\log(1/s)}(\mathcal{C}_2(s; P_k, r) - \mathcal{C}_2(s)) = -\Delta_{P_k}^*(r)$ for every even $r \pmod{P_k}$, so $\max_r (-\Delta_{P_k}^*(r)) = \max_r \Delta_{P_k}^*(r)$.
+
+Finally, to prove Part~(3), let $B > 0$ be arbitrary. By \eqref{eq:primorial_unbounded}, choose $k$ large enough that there exist even residues $r_+, r_- \pmod{P_k}$ with $\Delta_{P_k}^*(r_+) > B + 1$ and $\Delta_{P_k}^*(r_-) < -(B + 1)$. If $R(h) \le B$ held for all sufficiently large $h \equiv r_+ \pmod{P_k}$, then the Ces\`aro average
+\[
+\frac{1}{N(X; P_k, r_+)} \sum_{\substack{2 \le h \le X \\ h \equiv r_+ \pmod{P_k}}} R(h)
+\]
+would have $\limsup_{X \to \infty} \le B$, contradicting Theorem~\ref{thm:main} (which gives limit $\Delta_{P_k}^*(r_+) > B + 1$). Thus $R(h) > B$ for infinitely many even $h$, proving $\limsup_{2 \mid h} R(h) = +\infty$. The identical argument on $(P_k, r_-)$ proves $\liminf_{2 \mid h} R(h) = -\infty$.
+\end{proof}
+
 \section{Numerical Verification and Open Problems}\label{sec:numerics}
 
 \subsection{Verification of Theorem~\ref{thm:main} up to \texorpdfstring{$h \le 200{,}000$}{h <= 200,000}}
@@ -1618,9 +1931,9 @@ Across dyadic scales $X \in \{2\times 10^3, 5\times 10^3, 10^4, 2\times 10^4, 5\
 Evaluating Proposition~\ref{prop:parseval} numerically (Euler products truncated at the first $4{,}000$ primes) and comparing against the finite-window empirical variance of $R(h)$ on $h \in [6{,}000, 12{,}000]$ ($\mathrm{std} \approx 0.8701$, $\Var \approx 0.7571$) gives:
 $M = 6$: $0.2613$ ($34.5\%$); $M = 30$: $0.4835$ ($63.9\%$, with $d = 15$ alone contributing $0.0904$); $M = 210$: $0.6368$ ($84.1\%$); $M = 2310$: $0.6812$ ($90.0\%$); $M = 2310$ plus single primes $p \in \{13,17,19,23,29\}$: $0.7091$ ($93.7\%$). In the computed cases $p \in \{7, 11\}$, the composite $d = 3p$ divisor carries more than double the variance of prime $d = p$ alone ($d = 21$: $0.0916$ vs.\ $d = 7$: $0.0424$; $d = 33$: $0.0248$ vs.\ $d = 11$: $0.0115$), illustrating a structural mechanism: multiplying $\chi_3 \pmod 3$ by the \emph{even} non-principal characters modulo $p$ (which vanish at $d = p$ since $L(0,\chi_{\mathrm{even}}) = 0$) activates them into surviving primitive odd characters modulo $3p$.
 
-\subsection{Primorial extremal growth}
+\subsection{Primorial extremal growth and verification of Theorem~\ref{thm:unbounded}}
 
-Evaluating the Riesz representation of Proposition~\ref{prop:riesz_diff} at $Y = 4 \times 10^6$ for primorials $P_k = \prod_{p \le p_k} p$ ($p_k = 3,5,7,11,13,17$, where $P_k < Y$) yields $\Delta_{P_k}^*(2) \approx 0.6261, 1.5812, 2.2436, 2.6941, 3.0996, 3.4228$, closely tracking $W_{P_k}(2) = P_k/\varphi(P_k) - 2 \sim e^\gamma \log p_k$ with a nearly constant offset $\Delta_{P_k}^*(2) - W_{P_k}(2) \approx -0.114 \text{ to } -0.118$ for $p_k \in \{11,13,17\}$. By Theorem~\ref{thm:main}, proving $\lim_{k\to\infty}\Delta_{P_k}^*(2) = +\infty$ would unconditionally imply pointwise unboundedness $\limsup_{h\to\infty} R(h) = +\infty$ (and $\liminf_{h\to\infty} R(h) = -\infty$), while determining the exact extremal rate relative to $\log\log h$ requires control uniform in $k$ and remains open.
+Evaluating the Riesz representation of Proposition~\ref{prop:riesz_diff} at $Y = 4 \times 10^6$ for primorials $P_k = \prod_{p \le p_k} p$ ($p_k = 3,5,7,11,13,17$, where $P_k < Y$) yields $\Delta_{P_k}^*(2) \approx 0.6261, 1.5812, 2.2436, 2.6941, 3.0996, 3.4228$, closely tracking $W_{P_k}(2) = P_k/\varphi(P_k) - 2 \sim e^\gamma \log p_k$ with a nearly constant offset $\Delta_{P_k}^*(2) - W_{P_k}(2) \approx -0.114 \text{ to } -0.118$ for $p_k \in \{11,13,17\}$. Theorem~\ref{thm:unbounded} now settles unconditionally the extremal primorial unboundedness $\max_r \Delta_{P_k}^*(r) = -\min_r \Delta_{P_k}^*(r) \ge (\frac{2}{\pi} - o(1))\log\log p_k \to +\infty$ and the two-sided pointwise unboundedness $\limsup_{2 \mid h} R(h) = +\infty$, $\liminf_{2 \mid h} R(h) = -\infty$. Moreover, \texttt{verify\_\allowbreak effective\_\allowbreak length\_\allowbreak primes.py} performs finite numerical consistency checks for Theorem~\ref{thm:unbounded}: the functional equation \eqref{eq:odd_fe} agrees with the independent logarithmic formula for $L(1, \overline{\chi})$ to $\le 1.11 \times 10^{-15}$ for $d \in \{3, 5, 15, 105\}$; using a shared Euler truncation $q \le 4{,}000$ and independent log-series $L(1, \chi)$, direct summation of $\mu(r)\Delta_{210}^*(r)$ over all $105$ even residues modulo $210$ matches the character formula \eqref{eq:composite_expect_exact} to $< 10^{-13}$ (with the even-factor divisors $d \in \{15, 21, 35\}$ vanishing to $< 10^{-14}$); finite evaluations of $p\,\E_{\mu_p}[\Delta_{2p}^*]$ ($q \le 4{,}000$) yield $0.8134$ at $p = 7$, $0.6189$ at $p = 23$, and $0.6453$ at $p = 61$ (consistent with the asymptotic coefficient $2/\pi \approx 0.6366$, with secondary anti-diagonal differences visible at finite $p$); and the AM--GM bound \eqref{eq:amgm_shifted} holds across a finite grid of $(P_0, t_0)$ test pairs (maximum ratio $0.4106 \le 1$; the uniform inequality itself is machine-checked in Lean~4). Pinning down the \emph{specific} residue $r = 2$ and upgrading $\log\log p_k$ to the conjectured $e^\gamma \log p_k$ rate remains open (Open Problem~1 below).
 
 \subsection{Verification of Theorem~\ref{thm:sigma4} for \texorpdfstring{$m = 2, 3$}{m = 2, 3} (\texorpdfstring{$k = 4, 5$}{k = 4, 5}) and open problems}
 
@@ -1632,13 +1945,13 @@ For $m = 3$ ($k = 5$), Theorem~\ref{thm:sigma4}(3) proves the unconditional resi
 \item on $h \in [150, 360]$, the centered residue-class shifts track $3\Delta_M^*(r)$ across $M = 6$ ($+1.663$, $+0.025$, $-1.688$ vs.\ $+1.878$, $0$, $-1.878$), $M = 10$ ($+1.410 > +0.471 > -0.055 > -0.473 > -1.350$ vs.\ $+1.630$, $+0.554$, $0$, $-0.554$, $-1.630$, reproducing the exact $2 > 6 > 0 > 4 > 8$ inversion), and $M = 14$ ($6 > 2 > 4 > 0$ with $+0.867 > +0.379 > +0.313 > +0.114$ vs.\ $+0.940$, $+0.542$, $+0.398$, $0$).
 \end{itemize}
 
-With the residue-class asymptotics of $\Sigma_{m+2}(h)$ now settled unconditionally for every fixed $m \ge 1$, two natural open problems remain:
+With the residue-class asymptotics of $\Sigma_{m+2}(h)$ (Theorems~\ref{thm:main} and~\ref{thm:sigma4}) and the unconditional extremal primorial growth and two-sided pointwise unboundedness of $R(h)$ (Theorem~\ref{thm:unbounded}) now settled, two genuinely open analytic problems remain:
 \begin{enumerate}
-\item \emph{(Pointwise behavior of $\Sigma_3(h)$ and primorial unboundedness)} Sharpen \eqref{eq:pointwise_sigma3} to extract $-\log h$ pointwise (which, unlike the $1\mathrm{D}$ sum $\sum_{d < h}\Ssig_2(d)$ treated in \cite{FriedlanderGoldston1995}, requires pointwise cancellation in the $2\mathrm{D}$ shifted divisor sawtooth sum over coprime $d_1, d_2 < h$), and prove unconditionally that $\lim_{k\to\infty}\Delta_{P_k}^*(2) = +\infty$, which would imply $\limsup_{h\to\infty} R(h) = +\infty$ and $\liminf_{h\to\infty} R(h) = -\infty$ (Corollary~\ref{cor:certified}(4) and Theorem~\ref{thm:main} already yield the unconditional bound $\limsup_{h\to\infty} R(h) \ge \Delta_{30}^*(2) > 1.581$). For any fixed even squarefree $M \ge 2$, combining Proposition~\ref{prop:riesz_diff}(2) with the local identity $(1-(q-1)^{-2})(1 + \chi(q)/(q-2)) = q(q-2+\chi(q))/(q-1)^2 = (1-\chi(q)/q)^{-1}(1-(1-\chi(q))^2/(q-1)^2)$ for odd $q \ge 3$ (factoring each non-principal Euler product as $L(s,\chi)$ times a factor converging absolutely at $s = 1$, and taking $s \to 1^+$) yields the exact primorial dilation formula
+\item \emph{(Pointwise $-\log h$ in $\Sigma_3(h)$ and sharp primorial rate at $r = 2$)} Sharpen \eqref{eq:pointwise_sigma3} to extract $-\log h$ pointwise: for coprime positive integers $n, d_2$ with $n \nmid h$ and $d_2 \nmid h$, the exact reciprocity identity $\#\{1 \le j < h : n \mid j,\; d_2 \mid (h - j)\} = \frac{h}{n d_2} - \widetilde{\psi}_1(h\overline{n}/d_2) - \widetilde{\psi}_1(h\overline{d_2}/n)$ (where $\widetilde{\psi}_1(x) := \{x\} - \frac{1}{2}$ for $x \notin \Z$, $\widetilde{\psi}_1(0) = 0$) reduces pointwise extraction of $-\log h$ beyond \cite{FriedlanderGoldston1995} to a $2\mathrm{D}$ shifted-divisor Kloosterman reciprocity barrier. Independently, while Theorem~\ref{thm:unbounded} proves $\max_r \Delta_{P_k}^*(r) \ge (\frac{2}{\pi} - o(1))\log\log p_k \to +\infty$ and $\limsup_{2 \mid h} R(h) = +\infty$, $\liminf_{2 \mid h} R(h) = -\infty$ unconditionally, pinning down the \emph{specific} residue $r = 2$ and upgrading $\log\log p_k$ to the conjectured rate $\Delta_{P_k}^*(2) \sim e^\gamma \log p_k$ remains open. For any fixed even squarefree $M \ge 2$, combining Proposition~\ref{prop:riesz_diff}(2) with the local identity $(1-(q-1)^{-2})(1 + \chi(q)/(q-2)) = q(q-2+\chi(q))/(q-1)^2 = (1-\chi(q)/q)^{-1}(1-(1-\chi(q))^2/(q-1)^2)$ for odd $q \ge 3$ (factoring each non-principal Euler product as $L(s,\chi)$ times a factor converging absolutely at $s = 1$, and taking $s \to 1^+$) yields the exact primorial dilation formula
 \[
 \Delta_M^*(r) = \prod_{q \nmid M}\left(1 - \frac{1}{(q-1)^2}\right) \cdot \lim_{s \to 1^+} \sum_{\substack{e \ge 1 \\ (e,M)=1}} \frac{\mu^2(e)}{e^{s-1}\prod_{q \mid e}(q-2)}\, W_M(e^{-1}r \bmod M).
 \]
-This exposes the $e = 1$ peak $\sim W_{P_k}(2) \sim e^\gamma \log p_k$ alongside the $e > 1$ dilation tail; controlling that tail uniformly in $k$ faces a structural barrier beyond standard $L^2$ Parseval or character-wise $L(1,\chi)$ bounds, since $\Var(\Delta_{P_k}^*)$ is uniformly bounded in $k$ (by Proposition~\ref{prop:parseval}, as $\omega(d)^2 \ll_\varepsilon d^{-4+\varepsilon}$ while $|L(0,\chi)| = \frac{\sqrt{d}}{\pi}|L(1,\overline{\chi})|$, $|L(1,\chi)| \ll \log d$, and $|A_{d,\chi}| \ll 1$ make the $d$-th term $O_\varepsilon(d^{-2+\varepsilon})$) whereas conductors $d \mid P_k$ reach $e^{p_k}$ against an Euler tail starting at $q > p_k \approx \log P_k$.
+This exposes the $e = 1$ peak $\sim W_{P_k}(2) \sim e^\gamma \log p_k$ alongside the $e > 1$ dilation tail; controlling that tail uniformly in $k$ at fixed $r = 2$ remains beyond both $L^2$ Parseval bounds and the sine-wave product measure of Theorem~\ref{thm:unbounded}.
 \item \emph{(Secondary asymptotics for $m \ge 2$ and Conjecture~\ref{conj:eff_length})} Promote the unconditional Channel-$2$ modular sign-reversal law (Theorem~\ref{thm:channel2_sign_reversal}) and the $3$-channel Laplace singularity (Theorem~\ref{thm:kernel_and_channels}) to the full Universal Effective-Length Law (Conjecture~\ref{conj:eff_length}) for $D_2(h) - R_2(h)$ and higher centered moments $C_r^*(h)$ ($r \ge 3$) beyond Theorem~\ref{thm:sigma4}(2)'s $O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ bound; as isolated in Remark~\ref{rem:barrier}, this requires both controlling the genuinely $3\mathrm{D}$ zero-pole modes of $K_{\mathrm{odd}}$ beyond triangle-inequality bounds and sharpening de la Bret\`eche's \cite{delaBreteche2026} $O(h\log h(\log\log h)^{12})$ error term on $R_3(h)$ (and its twisted $3$-point analogues on Channels~$\mathcal{C}_1, \mathcal{C}_3$) to $o(h\log h)$, paralleling \cite{BloomKuperberg2025,Kuperberg2025b,delaBreteche2026}.
 \end{enumerate}
 
@@ -1664,9 +1977,9 @@ Theorem~\ref{thm:main} and Corollary~\ref{cor:certified} thus provide the rigoro
 \appendix
 \section{AI Assistance, Provenance, and Verification}\label{app:ai}
 
-In accordance with emerging mathematical-publishing standards (compare \cite[Appendix]{Freiberg2026}), we record the use of generative AI tools in preparing this work. Large-language-model coding and mathematical-reasoning agents (Google Antigravity / Gemini, with independent read-only audits by OpenAI Codex CLI and Anthropic Claude Opus) were used interactively under the author's direction to design and execute the segmented-sieve prime-gap experiments, develop and organize the proofs of Theorems~\ref{thm:local}--\ref{thm:sigma4}, Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, and Theorems~\ref{thm:fourpoint_harmonic}--\ref{thm:channel2_sign_reversal}, write the C verification programs (\texttt{verify\_\allowbreak sigma3\_\allowbreak theorem.c}, \texttt{explore\_\allowbreak sigma4\_\allowbreak and\_\allowbreak extremal.c}, \texttt{verify\_\allowbreak sigma5\_\allowbreak theorem.c}, and \texttt{probe\_\allowbreak d2\_\allowbreak exact.c}), the $60$-digit directed-rounding interval certifier (\texttt{certify\_\allowbreak corollary23.py}), and the four-point/real-prime verifier (\texttt{verify\_\allowbreak effective\_\allowbreak length\_\allowbreak primes.py}), conduct literature cross-checks against local arXiv source files, and draft the \LaTeX{} exposition.
+In accordance with emerging mathematical-publishing standards (compare \cite[Appendix]{Freiberg2026}), we record the use of generative AI tools in preparing this work. Large-language-model coding and mathematical-reasoning agents (Google Antigravity / Gemini, with independent read-only audits by OpenAI Codex CLI and Anthropic Claude Opus) were used interactively under the author's direction to design and execute the segmented-sieve prime-gap experiments, develop and organize the proofs of Theorems~\ref{thm:local}--\ref{thm:sigma4}, Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, Theorem~\ref{thm:unbounded}, and Theorems~\ref{thm:fourpoint_harmonic}--\ref{thm:channel2_sign_reversal}, write the C verification programs (\texttt{verify\_\allowbreak sigma3\_\allowbreak theorem.c}, \texttt{explore\_\allowbreak sigma4\_\allowbreak and\_\allowbreak extremal.c}, \texttt{verify\_\allowbreak sigma5\_\allowbreak theorem.c}, and \texttt{probe\_\allowbreak d2\_\allowbreak exact.c}), the $60$-digit directed-rounding interval certifier (\texttt{certify\_\allowbreak corollary23.py}), and the four-point/unboundedness/real-prime verifier (\texttt{verify\_\allowbreak effective\_\allowbreak length\_\allowbreak primes.py}), conduct literature cross-checks against local arXiv source files, and draft the \LaTeX{} exposition.
 
-Multiple independent read-only automated audits were performed on the proofs, the interval certifier, numerical logs, and bibliographic entries, catching and resolving subtle defects (including uniform divisor bounds in Regime~A, exact zero handling at $q=3$ for $(\frac{\cdot}{7})$, exact sign-bit negation via \texttt{Decimal.\allowbreak copy\_negate()} in Python's \texttt{decimal} module, and exact separation of unconditional theorems from conjectural and empirical statements). In addition, the companion Lean~4 (\texttt{v4.20.0}, Mathlib) package \texttt{lean/SingularSeries/} provides a partial machine-checked, \texttt{sorry}-free formalization (63 exported \texttt{theorem} declarations across six modules, verified by \texttt{lake build} and \texttt{\#print axioms} to depend only on standard Lean axioms). Specifically, it proves unconditionally: Theorem~\ref{thm:local}(1)--(2) (covering $p = 2$ with even $h$ and all odd primes $p \ge 3$, including the exact 2D joint DFT \eqref{eq:fhat_p}), the concrete $E_{\mathrm{joint}}(h;P)$ and $W_{\mathrm{joint}}(h;P)$ mirror identities of Theorem~\ref{thm:local}(3) under the nonemptiness hypothesis on admissible starting residues, Proposition~\ref{prop:sigma4_local}(1)--(3) (including $p=2$ in part~(1)), Lemma~\ref{lem:mertens}(2), eq.~\eqref{eq:two_elem}, the full prime-factor induction proof of Montgomery--Vaughan's Lemma~\ref{lem:MV}, the local Euler and Bernoulli identities used in Proposition~\ref{prop:riesz_diff}(2) and Theorem~\ref{thm:sigma4}, the analytic tail inequalities and $q=3$ vanishing used in Corollary~\ref{cor:certified}, and the four-point harmonic suite of Theorem~\ref{thm:fourpoint_harmonic}(1)--(5), the finite $3\mathrm{D}$ inclusion--exclusion identity \eqref{eq:ie_kernel} of Theorem~\ref{thm:kernel_and_channels}(1) (under the abstract symmetry hypothesis on $F_{3,\mathrm{odd}}$), and the twisted Channel-$2$ factorization, double-sum vanishing, and shifted character-expansion laws of Theorem~\ref{thm:channel2_sign_reversal}(1) (all 20 theorems in \texttt{SingularSeries/FourPointDFT.lean}); it also provides abstract finite-sum templates for Corollary~\ref{cor:symmetry}(1),~(3) and Proposition~\ref{prop:parseval}, conditional strict-ordering checks from the externally certified interval enclosures of Corollary~\ref{cor:certified}, and conditional algebraic/finite-average assembly and binomial-remainder lemmas for Theorem~\ref{thm:sigma4}(2)--(3) ($m \ge 2$). The remaining parts of the paper---including the CRT nonemptiness of admissible starts and the link $\Sigma_{3,P} = \frac{P}{\varphi(P)} E_{\mathrm{joint}}$, the concrete definition and analytic properties of $\Delta_M^*(r)$, infinite Euler-product and Mellin--Perron contour arguments in Theorems~\ref{thm:main}, \ref{thm:kernel_and_channels}(2)--(3), and~\ref{thm:channel2_sign_reversal}(2)--(3), the global $Q$-truncated planar vanishing of $\widehat{K}_Q$ in Theorem~\ref{thm:kernel_and_channels}(1), the external 60-digit interval certification of Corollary~\ref{cor:certified}, and the analytic pointwise and active-mode bounds of Theorem~\ref{thm:sigma4}---remain proved by classical analytic and computational arguments in the present manuscript. Nevertheless, automated audits and partial formalization are not a substitute for human mathematical refereeing; the human author assumes sole responsibility for all mathematical claims, citations, and code in this manuscript and welcomes independent line-by-line scrutiny. All manuscript sources, C/Python verification and interval-certification scripts, and the Lean~4 formalization are publicly archived at \url{https://github.com/wmyung/singular-series-modular-asymptotics}.
+Multiple independent read-only automated audits were performed on the proofs, the interval certifier, numerical logs, and bibliographic entries, catching and resolving subtle defects (including uniform divisor bounds in Regime~A, exact zero handling at $q=3$ for $(\frac{\cdot}{7})$, exact sign-bit negation via \texttt{Decimal.\allowbreak copy\_negate()} in Python's \texttt{decimal} module, and exact separation of unconditional theorems from conjectural and empirical statements). In addition, the companion Lean~4 (\texttt{v4.20.0}, Mathlib) package \texttt{lean/SingularSeries/} provides a partial machine-checked, \texttt{sorry}-free formalization (72 exported \texttt{theorem} declarations across seven modules, verified by \texttt{lake build} and \texttt{\#print axioms} to depend only on standard Lean axioms). Specifically, it proves unconditionally: Theorem~\ref{thm:local}(1)--(2) (covering $p = 2$ with even $h$ and all odd primes $p \ge 3$, including the exact 2D joint DFT \eqref{eq:fhat_p}), the concrete $E_{\mathrm{joint}}(h;P)$ and $W_{\mathrm{joint}}(h;P)$ mirror identities of Theorem~\ref{thm:local}(3) under the nonemptiness hypothesis on admissible starting residues, Proposition~\ref{prop:sigma4_local}(1)--(3) (including $p=2$ in part~(1)), Lemma~\ref{lem:mertens}(2), eq.~\eqref{eq:two_elem}, the full prime-factor induction proof of Montgomery--Vaughan's Lemma~\ref{lem:MV}, the local Euler and Bernoulli identities used in Proposition~\ref{prop:riesz_diff}(2) and Theorem~\ref{thm:sigma4}, the analytic tail inequalities and $q=3$ vanishing used in Corollary~\ref{cor:certified}, the four-point harmonic suite of Theorem~\ref{thm:fourpoint_harmonic}(1)--(5), the finite $3\mathrm{D}$ inclusion--exclusion identity \eqref{eq:ie_kernel} of Theorem~\ref{thm:kernel_and_channels}(1) (under the abstract symmetry hypothesis on $F_{3,\mathrm{odd}}$), and the twisted Channel-$2$ factorization, double-sum vanishing, and shifted character-expansion laws of Theorem~\ref{thm:channel2_sign_reversal}(1) (all 20 theorems in \texttt{SingularSeries/FourPointDFT.lean}), and eight finite/analytic ingredients of Theorem~\ref{thm:unbounded} in \texttt{SingularSeries/Unboundedness.lean} (nonnegativity, normalization, even-character vanishing, and odd-character Gauss-sum projection of $\mu_p$, the exact $B_1$ variance identity $\sum_{a=1}^{d-1}(a/d-1/2)^2 = (d-1)(d-2)/(12d)$, the $q=2$ factor cancellation and odd-prime Euler collapse to $1 - q^{-2}$, and the uniform AM--GM shifted reciprocal bound \eqref{eq:amgm_shifted}); it also provides abstract finite-sum templates for Corollary~\ref{cor:symmetry}(1),~(3), Proposition~\ref{prop:parseval}, and martingale maximum monotonicity (\texttt{martingale\_max\_mono}) for Theorem~\ref{thm:unbounded}(2), conditional strict-ordering checks from the externally certified interval enclosures of Corollary~\ref{cor:certified}, and conditional algebraic/finite-average assembly and binomial-remainder lemmas for Theorem~\ref{thm:sigma4}(2)--(3) ($m \ge 2$). The remaining parts of the paper---including the CRT nonemptiness of admissible starts and the link $\Sigma_{3,P} = \frac{P}{\varphi(P)} E_{\mathrm{joint}}$, the concrete definition and analytic properties of $\Delta_M^*(r)$, infinite Euler-product, Mellin--Perron, P\'olya--Vinogradov, functional-equation, and Mertens arguments in Theorems~\ref{thm:main}, \ref{thm:unbounded}, \ref{thm:kernel_and_channels}(2)--(3), and~\ref{thm:channel2_sign_reversal}(2)--(3), the global $Q$-truncated planar vanishing of $\widehat{K}_Q$ in Theorem~\ref{thm:kernel_and_channels}(1), the external 60-digit interval certification of Corollary~\ref{cor:certified}, and the analytic pointwise and active-mode bounds of Theorem~\ref{thm:sigma4}---remain proved by classical analytic and computational arguments in the present manuscript. Nevertheless, automated audits and partial formalization are not a substitute for human mathematical refereeing; the human author assumes sole responsibility for all mathematical claims, citations, and code in this manuscript and welcomes independent line-by-line scrutiny. All manuscript sources, C/Python verification and interval-certification scripts, and the Lean~4 formalization are publicly archived at \url{https://github.com/wmyung/singular-series-modular-asymptotics}.
 
 \begin{thebibliography}{99}
 

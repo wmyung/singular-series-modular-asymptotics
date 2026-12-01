@@ -82,3 +82,14 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.g4Local_marginal_x2
 #print axioms SingularSeries.g4Local_mobius_pi4
 #print axioms SingularSeries.inclusion_exclusion_kernel_identity
+
+-- Unboundedness.lean (Sine-wave probability measure, odd/even character expectation, B_1 variance, Euler collapse, martingale max, AM-GM shifted tail)
+#print axioms SingularSeries.sineMeasure_nonneg
+#print axioms SingularSeries.sineMeasure_sum_eq_one
+#print axioms SingularSeries.sineMeasure_expect_char_even
+#print axioms SingularSeries.sineMeasure_expect_char_odd
+#print axioms SingularSeries.bernoulli_B1_sum_sq
+#print axioms SingularSeries.unboundedness_euler_factor_collapse
+#print axioms SingularSeries.unboundedness_two_factor_cancel
+#print axioms SingularSeries.martingale_max_mono
+#print axioms SingularSeries.am_gm_reciprocal_shifted_bound
