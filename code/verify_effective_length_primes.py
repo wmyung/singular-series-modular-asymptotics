@@ -4,15 +4,16 @@ verify_effective_length_primes.py
 
 Reproducible verifier for:
 1. Exact 6-case 3D joint additive DFT of g_p(x1, x2, x3), Universal Factorization Identity,
-   all-order Dirichlet-character expansion, and 15-term Pi_4 Mobius expansion (p = 3, 5, 7, 11).
-2. Exact 3D inclusion-exclusion kernel identity for E_2(2m) (truncated odd-prime product p <= 500).
-3. Truncated-Euler (p <= 10,000) m=3 factorial cumulant kappa_(3)^cond(h) - kappa_(3)^uncond(h)
-   vs symmetric finite-difference Effective-Length prediction (h <= 84).
-4. Empirical real-prime verification at 10^10 and 10^11 (W2_1e10_cond_interior.csv,
+   twisted Channel-2 factorization and shifted f3_hat Dirichlet-character expansion (p = 3, 5, 7, 11
+   and composite d = 15), all-order Dirichlet-character expansion, and 15-term Pi_4 Mobius expansion.
+2. Exact 3D inclusion-exclusion kernel identity for E_2(2m) (truncated odd-prime product p <= 500),
+   numerical corroboration of Theorem 7.3 (Channel-2 modular sign reversal for M = 6, 10, 30 including
+   composite d = 15), and truncated-Euler (p <= 10,000) m=3 factorial cumulant check (h <= 84).
+3. Empirical real-prime verification at 10^10 and 10^11 (W2_1e10_cond_interior.csv,
    W3_1e11_cond_interior.csv): sign reversal of the h = 6k+2 vs h = 6k+4 modular shift
    from conditional mean (descriptive paired t = +15.1) to conditional variance excess
    (descriptive paired t = -11.2 at 10^10, t = -7.9 at 10^11) and pointwise Pearson correlation
-   with the Effective-Length Law. Pass --skip-primes to run items 1-3 without local CSV files.
+   with the Effective-Length Law. Pass --skip-primes to run items 1-2 without local CSV files.
 """
 
 import cmath
@@ -142,6 +143,194 @@ def verify_exact_algebra():
                         max_dir_err = err
         assert max_dir_err < 1e-12, f"Dirichlet expansion mismatch at p={p}: {max_dir_err}"
         print(f"  p={p:2d}: all-order Dirichlet-character expansion (m=1,2,3) max_err={max_dir_err:.2e}")
+
+    # Twisted Channel-2 identities (Theorem 7.3 algebraic core): exact Fraction for p in {3,5,7,11}
+    # and shifted f3_hat Dirichlet-character expansion for p in {3,5,7,11} + composite d = 15.
+    for p in [3, 5, 7, 11]:
+        for a in range(1, p):
+            dbl = Fraction(0)
+            for u in range(p):
+                sv = sum((g4_hat(u - a, -a, v - a, p) for v in range(p)), Fraction(0))
+                assert sv == Fraction(p, p - 1) * f3_hat(u - a, -a, p), f"Twisted sum_v mismatch p={p}"
+                dbl += sv
+            for v in range(p):
+                su = sum((g4_hat(u - a, -a, v - a, p) for u in range(p)), Fraction(0))
+                assert su == Fraction(p, p - 1) * f3_hat(-a, v - a, p), f"Twisted sum_u mismatch p={p}"
+            assert dbl == 0, f"Twisted double sum != 0 at p={p}, a={a}"
+        g = next(
+            r for r in range(1, p) if len({pow(r, k, p) for k in range(p - 1)}) == p - 1
+        )
+        dlog = {pow(g, k, p): k for k in range(p - 1)}
+        taus_bar = []
+        for idx in range(1, p - 1):
+            tb = sum(
+                cmath.exp(-2j * math.pi * idx * dlog[t] / (p - 1)) * cmath.exp(2j * math.pi * t / p)
+                for t in range(1, p)
+            )
+            taus_bar.append((idx, tb))
+        max_shift_err = 0.0
+        for a in range(1, p):
+            for y in range(p):
+                lhs = sum(float(f3_hat(u - a, -a, p)) * cmath.exp(2j * math.pi * u * y / p) for u in range(p))
+                if y == 0:
+                    rhs = 0j
+                else:
+                    rhs = (1.0 / (((p - 1) ** 2) * (p - 2))) * sum(
+                        cmath.exp(2j * math.pi * idx * (dlog[a] + dlog[y]) / (p - 1)) * tb
+                        for idx, tb in taus_bar
+                    )
+                err = abs(lhs - rhs)
+                if err > max_shift_err:
+                    max_shift_err = err
+        assert max_shift_err < 1e-13, f"Shifted f3Hat char expansion mismatch p={p}: {max_shift_err}"
+        print(
+            f"  p={p:2d}: twisted Channel-2 sum_v/sum_u/double=0 = EXACT, "
+            f"shifted f3Hat char max_err={max_shift_err:.2e}"
+        )
+
+    # Composite CRT check at d = 15 (3 * 5): floating-point numerical check of primitive character expansion
+    dlog5 = {1: 0, 2: 1, 4: 2, 3: 3}
+    chars15 = []
+    for j5 in [1, 2, 3]:
+        def make_c15(j5=j5):
+            def c15(n):
+                r3, r5 = n % 3, n % 5
+                if r3 == 0 or r5 == 0:
+                    return 0j
+                c3 = 1.0 if r3 == 1 else -1.0
+                return c3 * cmath.exp(2j * math.pi * j5 * dlog5[r5] / 4)
+            return c15
+        c15 = make_c15()
+        tb = sum(c15(t).conjugate() * cmath.exp(2j * math.pi * t / 15) for t in range(1, 15))
+        chars15.append((c15, tb))
+    max_d15_err = 0.0
+    pref15 = 1.0 / (4.0 * 1.0 * 16.0 * 3.0)  # omega(15)/15 = 1 / ((2^2*1)*(4^2*3))
+    for a in [1, 2, 4, 7, 8, 11, 13, 14]:
+        for y in range(15):
+            lhs = sum(
+                float(f3_hat((2 * (u - a)) % 3, (-2 * a) % 3, 3) * f3_hat((2 * (u - a)) % 5, (-2 * a) % 5, 5))
+                * cmath.exp(2j * math.pi * u * y / 15)
+                for u in range(15)
+            )
+            rhs = pref15 * sum(c15(a) * tb * c15(y) for c15, tb in chars15)
+            err = abs(lhs - rhs)
+            if err > max_d15_err:
+                max_d15_err = err
+    assert max_d15_err < 1e-13, f"Composite d=15 shifted f3Hat mismatch: {max_d15_err}"
+    print(f"  d=15: composite CRT shifted f3Hat char expansion max_err={max_d15_err:.2e}")
+
+
+def verify_channel2_sign_reversal():
+    print("\n=== [1b] Numerical Corroboration of Theorem 7.3 (Channel-2 Sign Reversal for M=6, 10, 30) ===")
+    # Evaluate the main decoupled part of C_2(s; M, r) - C_2(s) (omitting the uniformly O_M(1/s)
+    # E_{Delta, d} correlation term) at s = 0.002, verifying sign reversal toward
+    # -Delta_M^*(r), the reversed modulo-10 rank inversion 8 > 4 > 0 > 6 > 2, and the
+    # composite d = 15 (Q(sqrt(-15))) odd component moving toward -c_15.
+    P_LIM = 30000
+    sieve = bytearray(P_LIM + 1)
+    odd_ps = []
+    for i in range(2, P_LIM + 1):
+        if not sieve[i]:
+            if i >= 3:
+                odd_ps.append(i)
+            if i * i <= P_LIM:
+                sieve[i * i :: i] = b"\x01" * ((P_LIM - i * i) // i + 1)
+
+    Y_MAX = 15000
+    C2_all = 1.0
+    for p in odd_ps:
+        C2_all *= 1.0 - 1.0 / ((p - 1.0) ** 2)
+    S2_all = [C2_all] * (Y_MAX + 1)
+    for p in odd_ps:
+        fac = (p - 1.0) / (p - 2.0)
+        for m in range(p, Y_MAX + 1, p):
+            S2_all[m] *= fac
+
+    def get_S2_nmid(facs):
+        arr = list(S2_all)
+        for p in facs:
+            f0 = p / (p - 1.0)
+            f1 = p * (p - 2.0) / ((p - 1.0) ** 2)
+            for y in range(1, Y_MAX + 1):
+                arr[y] /= f0 if (y % p == 0) else f1
+        return arr
+
+    def g4_hat_d(facs, d, a, b, c):
+        val = 1.0
+        for p in facs:
+            inv = pow(d // p, -1, p)
+            val *= float(g4_hat((a * inv) % p, (b * inv) % p, (c * inv) % p, p))
+        return val
+
+    S2_d = {3: get_S2_nmid([3]), 5: get_S2_nmid([5]), 15: get_S2_nmid([3, 5])}
+    facs_d = {3: [3], 5: [5], 15: [3, 5]}
+
+    def eval_twist_main(d, a, s):
+        facs = facs_d[d]
+        arr = S2_d[d]
+        T = [0j] * d
+        e_tab = [cmath.exp(2j * math.pi * k / d) for k in range(d)]
+        for y in range(1, Y_MAX + 1):
+            w = arr[y] * math.exp(-s * y)
+            ym = y % d
+            for u in range(d):
+                T[u] += w * e_tab[(u * ym) % d]
+        pole = math.exp(-s) / (1.0 - math.exp(-s))
+        Tt = [T[u] - (pole if u == 0 else 0.0) for u in range(d)]
+        quad = 0j
+        for u in range(d):
+            for v in range(d):
+                g = g4_hat_d(facs, d, u - a, -a, v - a)
+                if g != 0.0:
+                    quad += g * Tt[u] * Tt[v]
+        phi_d = 1
+        for p in facs:
+            phi_d *= p - 1
+        z = math.exp(-s) * e_tab[a % d]
+        term4 = -(1.0 / (phi_d ** 2)) * ((z / (1.0 - z)) ** 2)
+        return (8.0 / s) * (quad + term4)
+
+    s = 0.002
+    L = math.log(1.0 / s)
+    twists = {}
+    for d in [3, 5, 15]:
+        for a in range(1, d):
+            if math.gcd(a, d) == 1:
+                twists[(d, a)] = eval_twist_main(d, a, s)
+
+    def proj_norm(M, divs):
+        res = {}
+        for r in range(0, M, 2):
+            tot = 0j
+            for d in divs:
+                for a in range(1, d):
+                    if math.gcd(a, d) == 1:
+                        tot += twists[(d, a)] * cmath.exp(-2j * math.pi * a * (r // 2) / d)
+            res[r] = tot.real * s / L
+        return res
+
+    # M = 6 (d = 3): -Delta_6^*(2) = -0.626085
+    p6 = proj_norm(6, [3])
+    odd6 = 0.5 * (p6[2] - p6[4])
+    assert odd6 < -0.45 and p6[4] > p6[0] > p6[2], f"M=6 sign reversal failed: {p6}"
+    print(f"  M= 6 (s={s}): odd(2)={odd6:+.4f} (target -0.6261), order: 4({p6[4]:+.3f}) > 0({p6[0]:+.3f}) > 2({p6[2]:+.3f})")
+
+    # M = 10 (d = 5): reversed rank inversion 8 > 4 > 0 > 6 > 2
+    p10 = proj_norm(10, [5])
+    ord10 = sorted(range(0, 10, 2), key=lambda r: p10[r], reverse=True)
+    assert ord10 == [8, 4, 0, 6, 2], f"M=10 reversed rank inversion failed: {ord10}, {p10}"
+    print(f"  M=10 (s={s}): reversed rank inversion EXACT {ord10}, odd(2)={0.5*(p10[2]-p10[8]):+.4f} (target -0.5433)")
+
+    # M = 30 (d in {3, 5, 15}): composite d=15 odd component approaches -c_15 = -0.41176
+    p15 = proj_norm(30, [15])
+    odd15_r2 = 0.5 * (p15[2] - p15[28])
+    p30 = proj_norm(30, [3, 5, 15])
+    odd30_r2 = 0.5 * (p30[2] - p30[28])
+    assert odd15_r2 < -0.30 and odd30_r2 < -1.25 and p30[28] > p30[2], f"M=30 sign reversal failed: {odd15_r2}, {odd30_r2}"
+    print(
+        f"  M=30 (s={s}): d=15 odd(2)={odd15_r2:+.4f} (target -0.4118), "
+        f"full odd(2)={odd30_r2:+.4f} (target -1.5812)"
+    )
 
 
 def verify_kernel_and_third_cumulant():
@@ -436,6 +625,7 @@ def main():
     pos_args = [a for a in args if a != "--skip-primes"]
     results_dir = pos_args[0] if pos_args else os.path.join(os.path.dirname(__file__), "results_scale")
     verify_exact_algebra()
+    verify_channel2_sign_reversal()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")

@@ -73,6 +73,10 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.g4Local_dft_axis_0b0
 #print axioms SingularSeries.g4Local_universal_factorization
 #print axioms SingularSeries.g4Local_universal_factorization_ne
+#print axioms SingularSeries.g4Local_twisted_sum_v
+#print axioms SingularSeries.g4Local_twisted_sum_u
+#print axioms SingularSeries.g4Local_twisted_double_sum_zero
+#print axioms SingularSeries.f3Hat_shifted_char_expansion
 #print axioms SingularSeries.g4Local_marginal_x3
 #print axioms SingularSeries.g4Local_marginal_x1
 #print axioms SingularSeries.g4Local_marginal_x2

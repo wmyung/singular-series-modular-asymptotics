@@ -17,10 +17,13 @@ excess `D_2(h) - R_2(h)` and the Effective-Length Law, unconditionally and witho
    for every odd prime `p ≥ 3`.
 3. `g4Local_dft_endpoint_zero`, `g4Local_dft_planar_ab`, `g4Local_dft_planar_bc`,
    `g4Local_dft_axis_0b0`, `g4Local_universal_factorization`,
-   and `g4Local_universal_factorization_ne`:
+   `g4Local_universal_factorization_ne`, `g4Local_twisted_sum_v`, `g4Local_twisted_sum_u`,
+   `g4Local_twisted_double_sum_zero`, and `f3Hat_shifted_char_expansion`:
    Exact endpoint vanishing `\widehat{g}_p(a, b, a) = 0` (`a ≠ 0`), exact planar matching
-   with `\widehat{f}_{3,p}` and `\widehat{\mathfrak{S}}_{2,p}`, and the Universal Factorization
-   Identity `∑_{b : ZMod p} \widehat{g}_p(a, b, c) = (p / (p - 1)) \widehat{f}_{3,p}(a, c)`.
+   with `\widehat{f}_{3,p}` and `\widehat{\mathfrak{S}}_{2,p}`, the Universal Factorization
+   Identity `∑_{b : ZMod p} \widehat{g}_p(a, b, c) = (p / (p - 1)) \widehat{f}_{3,p}(a, c)`,
+   the twisted Channel-2 factorization and double-sum vanishing laws, and the shifted
+   `\widehat{f}_{3,p}` Dirichlet-character expansion underlying Theorem 7.3.
 4. `g4Local_marginal_x3`, `g4Local_marginal_x1`, `g4Local_marginal_x2`:
    Exact closed-form marginals `M_{1,p}`, `M_{2,p}`, `M_{3,p}` of `g_p`.
 5. `g4Local_mobius_pi4`:
@@ -931,6 +934,310 @@ theorem g4Local_universal_factorization_ne {p : ℕ} [NeZero p] (hp : p.Prime) (
   rw [hsub]
   congr 1
   field_simp [hpm1]
+
+/-! ## Section 3b: Twisted Channel-2 Factorization and Shifted Character Expansion -/
+
+private lemma g4Hat_symm {p : ℕ} (a b c : ZMod p) :
+    g4Hat p a b c = g4Hat p c b a := by
+  unfold g4Hat
+  by_cases ha : a = 0 <;> by_cases hb : b = 0 <;> by_cases hc : c = 0
+  · simp [ha, hb, hc]
+  · simp [ha, hb, hc]
+  · simp [ha, hb, hc]
+  · by_cases hbc : b = c <;> simp [ha, hb, hc, hbc, eq_comm]
+  · simp [ha, hb, hc]
+  · by_cases hab : a = b <;> simp [ha, hb, hc, hab, eq_comm]
+  · by_cases hac : a = c <;> simp [ha, hb, hc, hac, eq_comm]
+  · by_cases hac : a = c
+    · simp [ha, hb, hc, hac, eq_comm]
+    · by_cases hba : b = a <;> by_cases hbc : b = c <;>
+        simp [ha, hb, hc, hac, hba, hbc, Ne.symm hac]
+
+private lemma f3Hat_symm {p : ℕ} (a c : ZMod p) :
+    f3Hat p a c = f3Hat p c a := by
+  unfold f3Hat
+  by_cases ha : a = 0 <;> by_cases hc : c = 0
+  · simp [ha, hc]
+  · simp [ha, hc]
+  · simp [ha, hc]
+  · by_cases hac : a = c <;> simp [ha, hc, hac, Ne.symm]
+
+private lemma g4Hat_sum_c_of_b_ne_zero {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+    (x b : ZMod p) (hb : b ≠ 0) :
+    ∑ c : ZMod p, g4Hat p x b c = ((p : ℂ) / ((p : ℂ) - 1)) * f3Hat p x b := by
+  have hpm1 : (p : ℂ) - 1 ≠ 0 := by
+    have : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 1 < p)
+    exact sub_ne_zero.mpr (by exact_mod_cast this.ne')
+  have hpm2 : (p : ℂ) - 2 ≠ 0 := by
+    have : (2 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 2 < p)
+    exact sub_ne_zero.mpr (by exact_mod_cast this.ne')
+  have hcard_er2 : ∀ z : ZMod p, z ≠ 0 →
+      (((Finset.univ.erase (0 : ZMod p)).erase z).card : ℂ) = (p : ℂ) - 2 := by
+    intro z hz
+    have hz_mem : z ∈ Finset.univ.erase (0 : ZMod p) := Finset.mem_erase.mpr ⟨hz, Finset.mem_univ _⟩
+    rw [Finset.card_erase_of_mem hz_mem, Finset.card_erase_of_mem (Finset.mem_univ _),
+        Finset.card_univ, ZMod.card]
+    have hp2 : 2 ≤ p := by omega
+    have hsub : p - 1 - 1 = p - 2 := by omega
+    rw [hsub, Nat.cast_sub hp2]; norm_num
+  by_cases hx : x = 0
+  · subst hx
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod p))]
+    have hb_mem : b ∈ Finset.univ.erase (0 : ZMod p) := Finset.mem_erase.mpr ⟨hb, Finset.mem_univ _⟩
+    rw [← Finset.add_sum_erase _ _ hb_mem]
+    have h0 : g4Hat p 0 b 0 = 1 / ((p : ℂ) - 1) ^ 2 := by unfold g4Hat; simp [hb]
+    have hbb : g4Hat p 0 b b = 1 / ((p : ℂ) - 1) ^ 2 := by unfold g4Hat; simp [hb]
+    have hrest : ∀ c ∈ (Finset.univ.erase (0 : ZMod p)).erase b,
+        g4Hat p 0 b c = -(1 / ((p : ℂ) - 1) ^ 3) := by
+      intro c hc
+      have hcb : c ≠ b := Finset.ne_of_mem_erase hc
+      have hc0 : c ≠ 0 := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hc)
+      unfold g4Hat; simp [hb, hc0, Ne.symm hcb]
+    rw [h0, hbb, Finset.sum_congr rfl hrest, Finset.sum_const, nsmul_eq_mul, hcard_er2 b hb]
+    unfold f3Hat; simp only [hb, true_or, and_false, ↓reduceIte]
+    field_simp [hpm1]; ring
+  · by_cases hxb : x = b
+    · subst hxb
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod p))]
+      have hb_mem : x ∈ Finset.univ.erase (0 : ZMod p) := Finset.mem_erase.mpr ⟨hx, Finset.mem_univ _⟩
+      rw [← Finset.add_sum_erase _ _ hb_mem]
+      have h0 : g4Hat p x x 0 = 1 / ((p : ℂ) - 1) ^ 2 := by unfold g4Hat; simp [hx]
+      have hxx : g4Hat p x x x = 0 := g4Local_dft_endpoint_zero x x hx
+      have hrest : ∀ c ∈ (Finset.univ.erase (0 : ZMod p)).erase x,
+          g4Hat p x x c = -(1 / (((p : ℂ) - 1) ^ 2 * ((p : ℂ) - 2))) := by
+        intro c hc
+        have hcx : c ≠ x := Finset.ne_of_mem_erase hc
+        have hc0 : c ≠ 0 := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hc)
+        unfold g4Hat; simp [hx, hc0, Ne.symm hcx]
+      rw [h0, hxx, Finset.sum_congr rfl hrest, Finset.sum_const, nsmul_eq_mul, hcard_er2 x hx]
+      unfold f3Hat; simp only [hx, and_self, or_self, ↓reduceIte]
+      field_simp [hpm1, hpm2]
+    · rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod p))]
+      have hx_mem : x ∈ Finset.univ.erase (0 : ZMod p) := Finset.mem_erase.mpr ⟨hx, Finset.mem_univ _⟩
+      rw [← Finset.add_sum_erase _ _ hx_mem]
+      have hb_mem : b ∈ (Finset.univ.erase (0 : ZMod p)).erase x :=
+        Finset.mem_erase.mpr ⟨Ne.symm hxb, Finset.mem_erase.mpr ⟨hb, Finset.mem_univ _⟩⟩
+      rw [← Finset.add_sum_erase _ _ hb_mem]
+      have h0 : g4Hat p x b 0 = -(1 / ((p : ℂ) - 1) ^ 3) := by
+        unfold g4Hat; simp [hx, hb, hxb]
+      have hxx : g4Hat p x b x = 0 := g4Local_dft_endpoint_zero x b hx
+      have hbb : g4Hat p x b b = -(1 / (((p : ℂ) - 1) ^ 2 * ((p : ℂ) - 2))) := by
+        unfold g4Hat; simp [hx, hb, hxb]
+      have hrest : ∀ c ∈ ((Finset.univ.erase (0 : ZMod p)).erase x).erase b,
+          g4Hat p x b c = 1 / (((p : ℂ) - 1) ^ 3 * ((p : ℂ) - 2)) := by
+        intro c hc
+        have hcb : c ≠ b := Finset.ne_of_mem_erase hc
+        have hc1 := Finset.mem_of_mem_erase hc
+        have hcx : c ≠ x := Finset.ne_of_mem_erase hc1
+        have hc0 : c ≠ 0 := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hc1)
+        unfold g4Hat; simp [hx, hb, hc0, Ne.symm hcx, Ne.symm hxb, Ne.symm hcb]
+      have hcard_er3 : ((((Finset.univ.erase (0 : ZMod p)).erase x).erase b).card : ℂ) = (p : ℂ) - 3 := by
+        rw [Finset.card_erase_of_mem hb_mem, Finset.card_erase_of_mem hx_mem,
+            Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, ZMod.card]
+        have hsub : p - 1 - 1 - 1 = p - 3 := by omega
+        rw [hsub, Nat.cast_sub hp3]; norm_num
+      rw [h0, hxx, hbb, Finset.sum_congr rfl hrest, Finset.sum_const, nsmul_eq_mul, hcard_er3]
+      unfold f3Hat; simp only [hx, hb, hxb, and_self, or_self, ↓reduceIte]
+      field_simp [hpm1, hpm2]; ring
+
+/-- **Twisted Channel-2 Factorization (`v`-sum)**:
+    For every odd prime `p ≥ 3`, `a ≠ 0`, and `u : ZMod p`,
+    `∑_{v : ZMod p} \widehat{g}_p(u - a, -a, v - a) = (p / (p - 1)) · \widehat{f}_{3,p}(u - a, -a)`. -/
+theorem g4Local_twisted_sum_v {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+    (a u : ZMod p) (ha : a ≠ 0) :
+    ∑ v : ZMod p, g4Hat p (u - a) (-a) (v - a) =
+      ((p : ℂ) / ((p : ℂ) - 1)) * f3Hat p (u - a) (-a) := by
+  have hshift : ∑ v : ZMod p, g4Hat p (u - a) (-a) (v - a) =
+      ∑ c : ZMod p, g4Hat p (u - a) (-a) c :=
+    Fintype.sum_equiv (Equiv.subRight a) _ _ (fun _ => rfl)
+  rw [hshift]
+  exact g4Hat_sum_c_of_b_ne_zero hp hp3 (u - a) (-a) (neg_ne_zero.mpr ha)
+
+/-- **Twisted Channel-2 Factorization (`u`-sum)**:
+    For every odd prime `p ≥ 3`, `a ≠ 0`, and `v : ZMod p`,
+    `∑_{u : ZMod p} \widehat{g}_p(u - a, -a, v - a) = (p / (p - 1)) · \widehat{f}_{3,p}(-a, v - a)`. -/
+theorem g4Local_twisted_sum_u {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+    (a v : ZMod p) (ha : a ≠ 0) :
+    ∑ u : ZMod p, g4Hat p (u - a) (-a) (v - a) =
+      ((p : ℂ) / ((p : ℂ) - 1)) * f3Hat p (-a) (v - a) := by
+  have hsym : ∑ u : ZMod p, g4Hat p (u - a) (-a) (v - a) =
+      ∑ u : ZMod p, g4Hat p (v - a) (-a) (u - a) :=
+    Finset.sum_congr rfl fun u _ => g4Hat_symm (u - a) (-a) (v - a)
+  rw [hsym, g4Local_twisted_sum_v hp hp3 a v ha, f3Hat_symm]
+
+/-- Helper: `∑_{x : ZMod p} \widehat{f}_{3,p}(x, b) = 0` for every `b ≠ 0`. -/
+private lemma f3Hat_sum_first_zero {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+    (b : ZMod p) (hb : b ≠ 0) :
+    ∑ x : ZMod p, f3Hat p x b = 0 := by
+  have hpm1 : (p : ℂ) - 1 ≠ 0 := by
+    have : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 1 < p)
+    exact sub_ne_zero.mpr (by exact_mod_cast this.ne')
+  have hpm2 : (p : ℂ) - 2 ≠ 0 := by
+    have : (2 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 2 < p)
+    exact sub_ne_zero.mpr (by exact_mod_cast this.ne')
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod p))]
+  have hb_mem : b ∈ Finset.univ.erase (0 : ZMod p) := Finset.mem_erase.mpr ⟨hb, Finset.mem_univ _⟩
+  rw [← Finset.add_sum_erase _ _ hb_mem]
+  have h0 : f3Hat p 0 b = 1 / ((p : ℂ) - 1) ^ 2 := by unfold f3Hat; simp [hb]
+  have hbb : f3Hat p b b = 0 := by unfold f3Hat; simp [hb]
+  have hrest : ∀ x ∈ (Finset.univ.erase (0 : ZMod p)).erase b,
+      f3Hat p x b = -(1 / (((p : ℂ) - 1) ^ 2 * ((p : ℂ) - 2))) := by
+    intro x hx
+    have hxb : x ≠ b := Finset.ne_of_mem_erase hx
+    have hx0 : x ≠ 0 := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hx)
+    unfold f3Hat; simp [hb, hx0, hxb]
+  have hcard : (((Finset.univ.erase (0 : ZMod p)).erase b).card : ℂ) = (p : ℂ) - 2 := by
+    rw [Finset.card_erase_of_mem hb_mem, Finset.card_erase_of_mem (Finset.mem_univ _),
+        Finset.card_univ, ZMod.card]
+    have hp2 : 2 ≤ p := by omega
+    have hsub : p - 1 - 1 = p - 2 := by omega
+    rw [hsub, Nat.cast_sub hp2]; norm_num
+  rw [h0, hbb, Finset.sum_congr rfl hrest, Finset.sum_const, nsmul_eq_mul, hcard]
+  field_simp [hpm1, hpm2]
+
+/-- **Twisted Channel-2 Double-Sum Vanishing**:
+    For every odd prime `p ≥ 3` and every `a ≠ 0`,
+    `∑_{u : ZMod p} ∑_{v : ZMod p} \widehat{g}_p(u - a, -a, v - a) = 0`. -/
+theorem g4Local_twisted_double_sum_zero {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+    (a : ZMod p) (ha : a ≠ 0) :
+    ∑ u : ZMod p, ∑ v : ZMod p, g4Hat p (u - a) (-a) (v - a) = 0 := by
+  have hinner : ∀ u : ZMod p,
+      ∑ v : ZMod p, g4Hat p (u - a) (-a) (v - a) =
+        ((p : ℂ) / ((p : ℂ) - 1)) * f3Hat p (u - a) (-a) :=
+    fun u => g4Local_twisted_sum_v hp hp3 a u ha
+  rw [Finset.sum_congr rfl (fun u _ => hinner u), ← Finset.mul_sum]
+  have hshift : ∑ u : ZMod p, f3Hat p (u - a) (-a) = ∑ x : ZMod p, f3Hat p x (-a) :=
+    Fintype.sum_equiv (Equiv.subRight a) _ _ (fun _ => rfl)
+  rw [hshift, f3Hat_sum_first_zero hp hp3 (-a) (neg_ne_zero.mpr ha), mul_zero]
+
+/-- **Shifted `f3Hat` Dirichlet-Character Expansion**:
+    For every odd prime `p ≥ 3`, every `a ≠ 0`, and every `y : ZMod p`,
+    `∑_{u : ZMod p} \widehat{f}_{3,p}(u - a, -a) e_p(u y)
+       = ((p - 1)^2 (p - 2))⁻¹ ∑_{χ ≠ 1} χ(a) · τ(\overline{χ}) · χ(y)`,
+    where `τ(\overline{χ}) = ∑_{t : ZMod p} star (χ t) · e_p(t)`. -/
+theorem f3Hat_shifted_char_expansion {p : ℕ} [NeZero p] (hp : p.Prime) (hp3 : 3 ≤ p)
+    (a y : ZMod p) (ha : a ≠ 0) :
+    haveI := Classical.decEq (DirichletCharacter ℂ p)
+    ∑ u : ZMod p, f3Hat p (u - a) (-a) * eZMod p (u * y) =
+      (1 / (((p : ℂ) - 1) ^ 2 * ((p : ℂ) - 2))) *
+        ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ p),
+          χ a * (∑ t : ZMod p, star (χ t) * eZMod p t) * χ y := by
+  classical
+  haveI : Fact p.Prime := ⟨hp⟩
+  have hpm1 : (p : ℂ) - 1 ≠ 0 := by
+    have : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 1 < p)
+    exact sub_ne_zero.mpr (by exact_mod_cast this.ne')
+  have hpm2 : (p : ℂ) - 2 ≠ 0 := by
+    have : (2 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 2 < p)
+    exact sub_ne_zero.mpr (by exact_mod_cast this.ne')
+  by_cases hy : y = 0
+  · subst hy
+    have hlhs : ∑ u : ZMod p, f3Hat p (u - a) (-a) * eZMod p (u * 0) = 0 := by
+      simp_rw [mul_zero, eZMod_zero, mul_one]
+      have hshift : ∑ u : ZMod p, f3Hat p (u - a) (-a) = ∑ x : ZMod p, f3Hat p x (-a) :=
+        Fintype.sum_equiv (Equiv.subRight a) _ _ (fun _ => rfl)
+      rw [hshift]
+      exact f3Hat_sum_first_zero hp hp3 (-a) (neg_ne_zero.mpr ha)
+    have hrhs : ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ p),
+        χ a * (∑ t : ZMod p, star (χ t) * eZMod p t) * χ 0 = 0 := by
+      refine Finset.sum_eq_zero fun χ _ => ?_
+      rw [χ.map_nonunit not_isUnit_zero, mul_zero]
+    rw [hlhs, hrhs, mul_zero]
+  · -- Both sides equal `((p - 1) * eZMod p (a * y) + 1) / ((p - 1)^2 * (p - 2))`.
+    have hsum_e_y : ∑ u : ZMod p, eZMod p (u * y) = 0 := by
+      have hmul : ∑ u : ZMod p, eZMod p (u * y) = ∑ u : ZMod p, eZMod p (y * u) :=
+        Finset.sum_congr rfl fun u _ => by rw [mul_comm]
+      rw [hmul, sum_eZMod_mul y, if_neg hy]
+    have hsum_e_1 : ∑ t : ZMod p, eZMod p t = 0 := by
+      have h1 : ∑ t : ZMod p, eZMod p t = ∑ t : ZMod p, eZMod p (1 * t) :=
+        Finset.sum_congr rfl fun t _ => by rw [one_mul]
+      rw [h1, sum_eZMod_mul (1 : ZMod p), if_neg one_ne_zero]
+    have hlhs : ∑ u : ZMod p, f3Hat p (u - a) (-a) * eZMod p (u * y) =
+        (((p : ℂ) - 1) * eZMod p (a * y) + 1) / (((p : ℂ) - 1) ^ 2 * ((p : ℂ) - 2)) := by
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod p))]
+      have ha_mem : a ∈ Finset.univ.erase (0 : ZMod p) := Finset.mem_erase.mpr ⟨ha, Finset.mem_univ _⟩
+      rw [← Finset.add_sum_erase _ _ ha_mem]
+      have h0 : f3Hat p (0 - a) (-a) = 0 := by
+        rw [zero_sub]; unfold f3Hat; simp [neg_ne_zero.mpr ha]
+      have ha_val : f3Hat p (a - a) (-a) = 1 / ((p : ℂ) - 1) ^ 2 := by
+        rw [sub_self]; unfold f3Hat; simp [neg_ne_zero.mpr ha]
+      have hrest : ∀ u ∈ (Finset.univ.erase (0 : ZMod p)).erase a,
+          f3Hat p (u - a) (-a) * eZMod p (u * y) =
+            -(1 / (((p : ℂ) - 1) ^ 2 * ((p : ℂ) - 2))) * eZMod p (u * y) := by
+        intro u hu
+        have hua : u ≠ a := Finset.ne_of_mem_erase hu
+        have hu0 : u ≠ 0 := Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hu)
+        have hsub0 : u - a ≠ 0 := sub_ne_zero.mpr hua
+        have hsub_ne : u - a ≠ -a := by
+          intro heq
+          apply hu0
+          linear_combination heq
+        have hf : f3Hat p (u - a) (-a) = -(1 / (((p : ℂ) - 1) ^ 2 * ((p : ℂ) - 2))) := by
+          unfold f3Hat; simp [hsub0, neg_ne_zero.mpr ha, hsub_ne]
+        rw [hf]
+      have hsum_rem : ∑ u ∈ (Finset.univ.erase (0 : ZMod p)).erase a, eZMod p (u * y) =
+          -(1 : ℂ) - eZMod p (a * y) := by
+        have hsp1 := Finset.add_sum_erase (Finset.univ : Finset (ZMod p))
+          (fun u => eZMod p (u * y)) (Finset.mem_univ (0 : ZMod p))
+        have hsp2 := Finset.add_sum_erase (Finset.univ.erase (0 : ZMod p))
+          (fun u => eZMod p (u * y)) ha_mem
+        dsimp only at hsp1 hsp2
+        rw [← hsp2, zero_mul, eZMod_zero, hsum_e_y] at hsp1
+        linear_combination hsp1
+      rw [h0, zero_mul, zero_add, ha_val, Finset.sum_congr rfl hrest, ← Finset.mul_sum, hsum_rem]
+      field_simp [hpm1, hpm2]; ring
+    have hrhs : ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ p),
+        χ a * (∑ t : ZMod p, star (χ t) * eZMod p t) * χ y =
+        ((p : ℂ) - 1) * eZMod p (a * y) + 1 := by
+      have hrew : ∀ χ : DirichletCharacter ℂ p,
+          χ a * (∑ t : ZMod p, star (χ t) * eZMod p t) * χ y =
+            ∑ t : ZMod p, (star (χ t) * χ (a * y)) * eZMod p t := by
+        intro χ
+        rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun t _ => ?_
+        rw [map_mul]; ring
+      simp_rw [hrew]
+      rw [Finset.sum_comm]
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod p))]
+      have ht0 : ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ p),
+          (star (χ 0) * χ (a * y)) * eZMod p 0 = 0 := by
+        refine Finset.sum_eq_zero fun χ _ => ?_
+        rw [χ.map_nonunit not_isUnit_zero, star_zero, zero_mul, zero_mul]
+      rw [ht0, zero_add]
+      have hinner : ∀ t ∈ Finset.univ.erase (0 : ZMod p),
+          ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ p),
+              (star (χ t) * χ (a * y)) * eZMod p t =
+            ((if t = a * y then ((p : ℂ) - 1) else 0) - 1) * eZMod p t := by
+        intro t ht
+        rw [← Finset.sum_mul]
+        congr 1
+        exact sum_dirichlet_ne_one_mul hp t (a * y) (Finset.ne_of_mem_erase ht) (mul_ne_zero ha hy)
+      rw [Finset.sum_congr rfl hinner]
+      have hsplit : ∑ t ∈ Finset.univ.erase (0 : ZMod p),
+          ((if t = a * y then ((p : ℂ) - 1) else 0) - 1) * eZMod p t =
+          (∑ t ∈ Finset.univ.erase (0 : ZMod p),
+              if t = a * y then ((p : ℂ) - 1) * eZMod p t else 0) -
+            ∑ t ∈ Finset.univ.erase (0 : ZMod p), eZMod p t := by
+        rw [← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun t _ => ?_
+        by_cases hteq : t = a * y
+        · simp only [hteq, ↓reduceIte]; ring
+        · simp only [hteq, ↓reduceIte]; ring
+      rw [hsplit]
+      have hay_mem : a * y ∈ Finset.univ.erase (0 : ZMod p) :=
+        Finset.mem_erase.mpr ⟨mul_ne_zero ha hy, Finset.mem_univ _⟩
+      have hterm1 : ∑ t ∈ Finset.univ.erase (0 : ZMod p),
+          (if t = a * y then ((p : ℂ) - 1) * eZMod p t else 0) =
+          ((p : ℂ) - 1) * eZMod p (a * y) := by
+        simp [Finset.sum_ite_eq', hay_mem]
+      have hterm2 : ∑ t ∈ Finset.univ.erase (0 : ZMod p), eZMod p t = -(1 : ℂ) := by
+        have hsp := Finset.add_sum_erase (Finset.univ : Finset (ZMod p))
+          (fun t => eZMod p t) (Finset.mem_univ (0 : ZMod p))
+        dsimp only at hsp
+        rw [eZMod_zero, hsum_e_1] at hsp
+        linear_combination hsp
+      rw [hterm1, hterm2]; ring
+    rw [hlhs, hrhs]; ring
 
 /-! ## Section 4: Exact Closed-Form Marginals `M_{1,p}`, `M_{2,p}`, `M_{3,p}` -/
 
