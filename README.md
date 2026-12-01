@@ -24,8 +24,10 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
    exact cancellation of the $O(h^{m-1})$ modular bias in the conditional cumulant $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m$, and the unconditional residue-class asymptotic $\binom{m}{2} - \binom{m+1}{2}(\gamma + \log(2\pi)) + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}(X^{-1/2+\varepsilon})$ for all $m \ge 1$.
 3. **Certified Cross-Prime Rank Inversions (Corollary 2.6):**
    Using 60-digit directed-rounding interval arithmetic (`code/certify_corollary23.py`), we certify the strict rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$, driven by exact $q=3$ vanishing for $(\cdot/7)$), and all $15$ even classes modulo $30$ (governed by the $\mathbb{Q}(\sqrt{-15})$ Kronecker symbol, $h(-15) = 2$, $c_{15} \in [0.411748, 0.411765]$).
-4. **Partial Lean 4 Formalization (`lean/SingularSeries/`):**
-   43 exported `theorem` declarations (plus 16 `lemma` declarations) across 5 modules, verified via `lake build` and `#print axioms` with zero `sorry`, zero `admit`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See [`lean/README.md`](lean/README.md) for the exact scope boundary distinguishing unconditionally formalized theorems, conditional/abstract templates, and analytic proofs remaining in the LaTeX manuscript.
+4. **Four-Point 3D Harmonic Structure, Unconditional Channel Asymptotics, and Effective-Length Law (Section 7):**
+   Unconditionally establishes the all-order Dirichlet-character expansion of $f_{m+2,p}$, the exact 6-case 3D joint additive DFT & 15-term $\Pi_4$ Möbius expansion of $g_p$, the Universal Factorization Identity $\sum_b \widehat{g}_p(a,b,c) = \frac{p}{p-1}\widehat{f}_p(a,c)$, exact closed-form marginals $M_{1,p}, M_{2,p}, M_{3,p}$, a finite 3D inclusion–exclusion kernel identity for $E_2(2m)$, the unconditional 3-channel global Laplace singularity $\bigl(\frac{3}{4}+\frac{3}{4}+\frac{1}{2}\bigr)(\log(1/s))^2/s = 2(\log(1/s))^2/s$ (via de la Bretèche 2026 + Mellin contour analysis), and an unconditional $L^2$ bound for the 1D pair-sum remainder (Theorem 7.1 & Theorem 7.2). Formulates the conjectured Universal Effective-Length Law for conditional cumulants (Conjecture 7.4), corroborated numerically up to $h = 14{,}578$ and in real prime-gap data at $10^{10}$ and $10^{11}$.
+5. **Partial Lean 4 Formalization (`lean/SingularSeries/`):**
+   59 exported `theorem` declarations across 6 modules, verified via `lake build` and `#print axioms` with zero `sorry`, zero `admit`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See [`lean/README.md`](lean/README.md) for the exact scope boundary distinguishing unconditionally formalized theorems, conditional/abstract templates, and analytic proofs remaining in the LaTeX manuscript.
 
 ---
 
@@ -34,27 +36,30 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
 ```text
 .
 ├── paper/
-│   ├── sigma3_dirichlet_asymptotics.tex   # Full LaTeX source (29 pages)
+│   ├── sigma3_dirichlet_asymptotics.tex   # Full LaTeX source (40 pages)
 │   └── sigma3_dirichlet_asymptotics.pdf   # Compiled PDF preprint
 ├── lean/
 │   ├── README.md                          # Exact module/theorem map & scope boundary
 │   ├── lean-toolchain                     # leanprover/lean4:v4.20.0
 │   ├── lakefile.toml / lake-manifest.json # Pinned Mathlib v4.20.0
 │   ├── SingularSeries.lean                # Root library module
-│   ├── AxiomCheck.lean                    # #print axioms audit for all 43 theorems
+│   ├── AxiomCheck.lean                    # #print axioms audit for all 59 theorems
 │   └── SingularSeries/
 │       ├── HigherDFT.lean                 # Proposition 2.9(1)–(3) (incl. p = 2)
 │       ├── LocalFactors.lean              # Theorem 2.1(1)–(2) (incl. p = 2 & 2D DFT) + Thm 2.1(3) E_joint/W_joint mirror
 │       ├── AnalyticLemmas.lean            # Lemma 4.2(2), eq. (6.4), full Lemma 6.1 (Montgomery–Vaughan), Euler/Bernoulli
 │       ├── SymmetryAndCert.lean           # Abstract Cor 2.5 / Prop 2.7 templates, analytic tail bounds, conditional Cor 2.6 rankings
-│       └── Theorem23Assembly.lean         # Conditional algebraic/finite-average assembly & binomial remainder (m >= 2)
+│       ├── Theorem23Assembly.lean         # Conditional algebraic/finite-average assembly & binomial remainder (m >= 2)
+│       └── FourPointDFT.lean              # Theorem 7.1(1)–(5) & finite inclusion-exclusion identity of Theorem 7.2(1)
 ├── code/
 │   ├── Makefile                           # Builds all C verifiers
 │   ├── certify_corollary23.py             # 60-digit directed-rounding interval certifier (Corollary 2.6)
 │   ├── verify_sigma3_theorem.c            # Theorem 2.2 verification up to h <= 200,000
 │   ├── explore_sigma4_and_extremal.c      # Theorem 2.3 (m = 2, k = 4) & primorial extremal checks
 │   ├── verify_sigma5_theorem.c            # Theorem 2.3 (m = 3, k = 5) verification
-│   └── verify_scale_extension.c           # Segmented-sieve prime-gap experiments up to 1.003e12 (Section 8)
+│   ├── verify_scale_extension.c           # Segmented-sieve prime-gap experiments up to 1.003e12 (Section 9)
+│   ├── probe_d2_exact.c                   # Truncated-Euler probe of D_2(h) - R_2(h) up to h = 14,578 (Section 7.4)
+│   └── verify_effective_length_primes.py  # 3D DFT / Mobius / IE identity, m = 3 cumulants, & real-prime checks (Section 7.4)
 ├── CITATION.cff
 ├── .zenodo.json
 └── LICENSE
@@ -70,14 +75,16 @@ cd code
 python3 certify_corollary23.py
 ```
 
-### 2. C Numerical Verifiers
+### 2. C & Python Numerical Verifiers
 ```bash
 cd code
 make all
 ./verify_sigma5_theorem
+./probe_d2_exact
+python3 verify_effective_length_primes.py --skip-primes
 ```
 
-### 3. Lean 4 Formalization (43 Theorems, Zero `sorry`)
+### 3. Lean 4 Formalization (59 Theorems, Zero `sorry`)
 Requires [`elan`](https://github.com/leanprover/elan) (which automatically fetches Lean `v4.20.0` from `lean-toolchain`):
 ```bash
 cd lean

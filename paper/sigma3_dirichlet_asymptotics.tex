@@ -70,7 +70,9 @@ the pointwise cumulant cancellation $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m = \bino
 &\qquad = \binom{m}{2} - \binom{m+1}{2}(\gamma + \log(2\pi)) + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}\bigl(X^{-1/2+\varepsilon}\bigr).
 \end{align*}
 
-For $M = 30$, the sole non-additive cross-prime interaction is governed by $\Q(\sqrt{-15})$ ($h(-15) = 2$), with amplitude $c_{15} = \frac{5\pi}{8\sqrt{15}} \prod_{q \ge 7,\, (\frac{-15}{q})=-1}(1 - 4/(q-1)^2) \in [0.411748, 0.411765]$. Using $60$-digit directed-rounding interval arithmetic, we certify the cross-prime rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$), and modulo $30$. We also prove a Parseval $L^2$ variance identity for $\Delta_M^*$, Riesz and truncated-Euler formulas for $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and local identities for $\Sigma_{m+2}(h)$, alongside numerical checks up to $h \le 200{,}000$ and prime-gap experiments up to $1.003 \times 10^{12}$.
+For $M = 30$, the sole non-additive cross-prime interaction is governed by $\Q(\sqrt{-15})$ ($h(-15) = 2$), with amplitude $c_{15} = \frac{5\pi}{8\sqrt{15}} \prod_{q \ge 7,\, (\frac{-15}{q})=-1}(1 - 4/(q-1)^2) \in [0.411748, 0.411765]$. Using $60$-digit directed-rounding interval arithmetic, we certify the cross-prime rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$), and modulo $30$. We also prove a Parseval $L^2$ variance identity for $\Delta_M^*$, Riesz and truncated-Euler formulas for $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and local identities for $\Sigma_{m+2}(h)$.
+
+Third, to probe the secondary fluctuation $D_2(h) - R_2(h) = 2\Sigma_4(h) - \Sigma_3(h)^2 - R_2(h)$ beyond $O_\varepsilon(h^{1/2+\varepsilon})$, we establish unconditionally an all-order Dirichlet-character expansion of $f_{m+2,p}$, the exact $6$-case $3\mathrm{D}$ joint additive DFT and $15$-term $\Pi_4$ M\"obius expansion of the $4$-point local factor $g_p$, a Universal Factorization Identity $\sum_{b \bmod p}\widehat{g}_p(a,b,c) = \frac{p}{p-1}\widehat{f}_p(a,c)$, exact closed-form marginals $M_{1,p}, M_{2,p}, M_{3,p}$, and a finite $3\mathrm{D}$ inclusion--exclusion kernel identity for $E_2(2m)$ (all machine-checked in Lean~4), together with planar spectral vanishing of the truncated kernel. Combining these exact identities with de la Bret\`eche's (2026) asymptotic for $R_3(h)$, Mellin contour analysis, and the large sieve, we prove unconditionally that the three single-pole channels of the $3\mathrm{D}$ Laplace transform sum to $\bigl(\frac{3}{4} + \frac{3}{4} + \frac{1}{2}\bigr)(\log(1/s))^2/s = 2(\log(1/s))^2/s + O(\log(1/s)(\log\log(1/s))^{12}/s)$ and establish an $L^2$ bound for the $1\mathrm{D}$ pair-sum remainder. Guided by this structure, we formulate a Universal Effective-Length Law for conditional Hardy--Littlewood cumulants---predicting an exact sign reversal of the odd modular bias from mean ($+\Delta_M^*(r)$) to variance excess ($-\Delta_M^*(r)\log h$) and a second sign flip at $m = 3$---and corroborate it via truncated-Euler evaluations up to $h = 14{,}578$ and descriptive real prime-gap statistics at $10^{10}$ (paired $t = -11.2$, $r = 0.9364$) and $10^{11}$ (paired $t = -7.9$, $r = 0.9036$), alongside prime-gap experiments up to $1.003 \times 10^{12}$.
 \end{abstract}
 
 \maketitle
@@ -116,11 +118,12 @@ The primary purpose of this paper is to prove unconditional asymptotic formulas 
 linking the endpoint-fixed singular series average $A_3(h)/\Ssig_2(h)$ directly to the Lemke Oliver--Soundararajan bias function \eqref{eq:Ckq_def}, and generalizing it unconditionally to arbitrary even composite moduli $M \ge 2$;
 \item proves unconditionally for \emph{all} $m \ge 2$ ($k = m + 2 \ge 4$) (Theorem~\ref{thm:sigma4}) the pointwise reduction $m!\,\Sigma_{m+2}(h) = m\,h^{m-1}\,\Sigma_3(h) - (m-1)h^m + \binom{m}{2}h^{m-2}R_2(h) + O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$, the exact pointwise cancellation $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m = \binom{m}{2}h^{m-2}R_2(h) + O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ showing zero $O(h^{m-1})$ modular bias at every order $m \ge 2$, and the unconditional residue-class asymptotic with bias $m\,\Delta_M^*(r)$ for every $m \ge 1$;
 \item proves rigorously, via end-to-end $60$-digit directed-rounding interval arithmetic on the strictly nonzero Euler tail, the counterintuitive cross-prime modular rank inversions ($2 > 6 > 0 > 4 > 8$ modulo $10$, $6 > 2 > 4 > 0 > 10 > 12 > 8$ modulo $14$, and the full $15$-class ordering modulo $30$ driven by $\Q(\sqrt{-15})$ of class number $h(-15) = 2$); and
-\item establishes exact structural identities (Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}) for the Parseval $L^2$ variance of $\Delta_M^*$, the truncated-Euler and Riesz representations of $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and the complete closed-form $m$-dimensional Fourier transform of $f_{m+2,p}(j_1,\dots,j_m;h)$ for all $m \ge 1$.
+\item establishes exact structural identities (Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}) for the Parseval $L^2$ variance of $\Delta_M^*$, the truncated-Euler and Riesz representations of $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and the complete closed-form $m$-dimensional Fourier transform of $f_{m+2,p}(j_1,\dots,j_m;h)$ for all $m \ge 1$; and
+\item develops the exact four-point $3\mathrm{D}$ harmonic theory for the secondary fluctuation $D_2(h) - R_2(h)$ (Theorems~\ref{thm:fourpoint_harmonic} and~\ref{thm:kernel_and_channels}): an all-order Dirichlet-character expansion, the exact $6$-case $3\mathrm{D}$ joint additive DFT and $15$-term $\Pi_4$ M\"obius expansion of $g_p$, the Universal Factorization Identity, exact closed-form marginals, a finite $3\mathrm{D}$ inclusion--exclusion kernel identity, the unconditional $3$-channel global Laplace singularity $\bigl(\frac{3}{4}+\frac{3}{4}+\frac{1}{2}\bigr)(\log(1/s))^2/s = 2(\log(1/s))^2/s$, and an unconditional $L^2$ bound for the $1\mathrm{D}$ pair-sum remainder, motivating a conjectured Universal Effective-Length Law for conditional cumulants (Conjecture~\ref{conj:eff_length}) corroborated numerically up to $h = 14{,}578$ and in actual primes at $10^{10}$ and $10^{11}$.
 \end{enumerate}
 
 \begin{remark}[Epistemic scope]
-Theorems~\ref{thm:local}--\ref{thm:sigma4}, Corollaries~\ref{cor:global}--\ref{cor:certified}, and Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local} are \emph{unconditional} statements about the arithmetic functions $\Sigma_k(h)$ ($k \ge 3$) and $\Delta_M^*(r)$. The pointwise lower-order behavior of $R(h) := \Sigma_3(h) - h + \log h - \CMS$ (including unconditional unboundedness along primorials; Section~\ref{sec:numerics}) remains open, and the bridge to actual lag-$k$ prime gap counts $H_k(I;h)/\Ssig_2(h)$ in Section~\ref{sec:empirical} is conditional on the Hardy--Littlewood $k$-tuple heuristic and on the interior-count models specified there. Our literature discussion reflects direct inspection of the cited primary sources \cite{Gallagher1976,Goldston1990,FriedlanderGoldston1995,OdlyzkoRubinsteinWolf1999,MontgomerySoundararajan2004,FengWu2012,GoldstonLedoan2013,GoldstonLedoan2015,LOS2016,Holt2016,FunkhouserGoldstonLedoan2018,LOS2020,Leung2024a,Leung2024b,BloomKuperberg2025,Kuperberg2025a,Kuperberg2025b,delaBreteche2026,Freiberg2026} (supplemented by arXiv and Google Scholar searches through November 2026) and does not purport to certify exhaustively every uncited work. Appendix~\ref{app:ai} records AI assistance, provenance, and verification status.
+Theorems~\ref{thm:local}--\ref{thm:sigma4}, Corollaries~\ref{cor:global}--\ref{cor:certified}, Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, and Theorems~\ref{thm:fourpoint_harmonic}--\ref{thm:kernel_and_channels} are \emph{unconditional} statements about the arithmetic functions $\Sigma_k(h)$ ($k \ge 3$), $g_p$, $K_{\mathrm{odd}}$, and $\Delta_M^*(r)$ (with Theorem~\ref{thm:fourpoint_harmonic} and the finite inclusion--exclusion identity \eqref{eq:ie_kernel} of Theorem~\ref{thm:kernel_and_channels}(1) additionally machine-checked in Lean~4). In contrast, the pointwise lower-order behavior of $R(h) := \Sigma_3(h) - h + \log h - \CMS$ (including unconditional unboundedness along primorials; Section~\ref{sec:numerics}) and the full Effective-Length Law for conditional cumulants (Conjecture~\ref{conj:eff_length}, which lies beyond de la Bret\`eche's \cite{delaBreteche2026} $O(h\log h(\log\log h)^{12})$ analytic barrier for unconditioned $R_3(h)$) remain open, and the bridge to actual lag-$k$ prime gap counts $H_k(I;h)/\Ssig_2(h)$ and real-prime variance excesses in Sections~\ref{sec:fourpoint} and~\ref{sec:empirical} is conditional on the Hardy--Littlewood $k$-tuple heuristic and on the models specified there. Our literature discussion reflects direct inspection of the cited primary sources \cite{Gallagher1976,Goldston1990,FriedlanderGoldston1995,OdlyzkoRubinsteinWolf1999,MontgomerySoundararajan2004,FengWu2012,GoldstonLedoan2013,GoldstonLedoan2015,LOS2016,Holt2016,FunkhouserGoldstonLedoan2018,LOS2020,Leung2024a,Leung2024b,BloomKuperberg2025,Kuperberg2025a,Kuperberg2025b,delaBreteche2026,Freiberg2026} (supplemented by arXiv and Google Scholar searches through November 2026) and does not purport to certify exhaustively every uncited work. Appendix~\ref{app:ai} records AI assistance, provenance, and verification status.
 \end{remark}
 
 \section{Statement of Main Results}
@@ -946,6 +949,420 @@ For $m = 1$, \eqref{eq:sigma4_asymp} coincides with Theorem~\ref{thm:main}. For 
 \]
 Averaging over $2 \le h \le X$ with $h \equiv r \pmod M$, using $\frac{1}{N(X;M,r)}\sum_{h \le X,\, h \equiv r (M)} h^{-1/2+\varepsilon} \ll_{M,\varepsilon} X^{-1/2+\varepsilon}$, and applying Theorem~\ref{thm:main} (which contributes $m(\CMS + \Delta_M^*(r)) + O_{m,M,\varepsilon}(X^{-1/2+\varepsilon})$) yields \eqref{eq:sigma4_asymp}, since $\binom{m}{2} + m = \binom{m+1}{2}$. This completes the proof of Theorem~\ref{thm:sigma4}. \hfill\qedsymbol
 
+\section{Four-Point Harmonic Structure, Unconditional Channel Asymptotics, and the Effective-Length Law}\label{sec:fourpoint}
+
+Theorem~\ref{thm:sigma4}(2) proves unconditionally that the conditional second factorial cumulant $D_2(h) := 2\Sigma_4(h) - \Sigma_3(h)^2$ matches the unconditioned pair defect $R_2(h)$ up to $O_\varepsilon(h^{1/2+\varepsilon})$, establishing zero $O(h)$ modular bias. In this section we develop the exact $3\mathrm{D}$ harmonic and combinatorial framework governing the secondary fluctuation $D_2(h) - R_2(h)$ and its linear cousin
+\[
+E_2(h) := 2\Sigma_4(h) - 2h\,\Sigma_3(h) + h^2 - R_2(h) = \bigl(D_2(h) - R_2(h)\bigr) + \bigl(\Sigma_3(h) - h\bigr)^2,
+\]
+prove unconditionally the exact $3$-channel global Laplace singularity and an $L^2$ pair-sum remainder bound, and formulate a Universal Effective-Length Law for conditional Hardy--Littlewood cumulants backed by numerical and real-prime evidence.
+
+\subsection{Exact four-point harmonic and combinatorial identities}\label{subsec:fourpoint_exact}
+
+For an odd prime $p \ge 3$ and $x_1, x_2, x_3 \in \Z/p\Z$, define the increment-parametrized $4$-point local factor
+\[
+g_p(x_1, x_2, x_3) := f_{4,p}(x_1,\, x_1 + x_2;\, x_1 + x_2 + x_3)
+= \frac{p^2\bigl(p - \nu_p(\{0, x_1, x_1 + x_2, x_1 + x_2 + x_3\})\bigr)}{(p-1)^2\bigl(p - \nu_p(\{0, x_1 + x_2 + x_3\})\bigr)},
+\]
+and write $\widehat{g}_p(a,b,c) := p^{-3}\sum_{x_1,x_2,x_3 \bmod p} g_p(x_1,x_2,x_3)\, e(-(ax_1 + bx_2 + cx_3)/p)$ for its $3\mathrm{D}$ joint additive discrete Fourier transform. All five parts of Theorem~\ref{thm:fourpoint_harmonic} below are unconditional and independently machine-checked in Lean~4 (\texttt{SingularSeries/FourPointDFT.lean}).
+
+\begin{theorem}[Exact four-point harmonic structure and all-order character expansion]\label{thm:fourpoint_harmonic}
+Let $p \ge 3$ be an odd prime.
+\begin{enumerate}
+\item \emph{(All-order Dirichlet-character expansion)} For every $m \ge 1$, every $h \in (\Z/p\Z)^\times$, and all $j_1,\dots,j_m \in \Z/p\Z$,
+\begin{equation}\label{eq:all_order_dirichlet}
+\begin{split}
+f_{m+2,p}(j_1,\dots,j_m; h)
+&= \widetilde{\Ssig}_{m+1,p}(0, j_1,\dots,j_m) \\
+&\quad + \frac{p^m}{(p-1)^{m+1}(p-2)} \sum_{\substack{\chi_p \bmod p \\ \chi_p \neq \chi_{0,p}}} \overline{\chi_p}(h) \sum_{u \in \{0,j_1,\dots,j_m\}\setminus\{0\}} \chi_p(u),
+\end{split}
+\end{equation}
+where the inner sum runs over the distinct nonzero residue classes in $\{j_1,\dots,j_m\} \bmod p$. In particular, averaging $f_{m+2,p}(j_1,\dots,j_m; h)$ over $h \in (\Z/p\Z)^\times$ gives $\widetilde{\Ssig}_{m+1,p}(0, j_1,\dots,j_m)$ identically.
+
+\item \emph{(Exact $6$-case $3\mathrm{D}$ joint additive DFT and $3\mathrm{D}$ Ramanujan polynomial)} For all $a, b, c \in \Z/p\Z$,
+\begin{equation}\label{eq:g4hat_6case}
+\widehat{g}_p(a, b, c) = \begin{cases}
+1, & a = b = c = 0, \\[1mm]
+0, & a = c \neq 0 \text{ (for all $b$)}, \\[1mm]
+\dfrac{1}{(p-1)^2}, & \begin{array}{@{}l@{}} (a,b,c) \text{ on one of the $5$ nonzero lines } (a,0,0), \\ (0,b,0),\; (0,0,c),\; (a,a,0),\; (0,b,b), \end{array} \\[3.5mm]
+-\dfrac{1}{(p-1)^3}, & \begin{array}{@{}l@{}} (c = 0,\; a \neq 0,\; b \neq 0,\; b \neq a) \text{ or} \\ (a = 0,\; b \neq 0,\; c \neq 0,\; b \neq c), \end{array} \\[3.5mm]
+-\dfrac{1}{(p-1)^2(p-2)}, & a \neq 0,\; c \neq 0,\; a \neq c,\; \text{and } (b = a \text{ or } b = c), \\[2.5mm]
+\dfrac{1}{(p-1)^3(p-2)}, & a \neq 0,\; c \neq 0,\; a \neq c,\; b \neq a,\; b \neq c.
+\end{cases}
+\end{equation}
+Equivalently, setting $c_1 := c_p(x_1)$, $c_2 := c_p(x_2)$, $c_3 := c_p(x_3)$, $c_{12} := c_p(x_1+x_2)$, $c_{23} := c_p(x_2+x_3)$, $c_{13} := c_p(x_1+x_3)$, and $c_{123} := c_p(x_1+x_2+x_3)$,
+\begin{align}
+g_p(x_1, x_2, x_3) &= 1 + \frac{c_1 + c_2 + c_3 + c_{12} + c_{23}}{(p-1)^2}
+- \frac{(c_1 c_2 - c_{12}) + (c_2 c_3 - c_{23})}{(p-1)^3} \nonumber\\
+&\quad - \frac{(c_{12} c_3 - c_{123}) + (c_1 c_{23} - c_{123})}{(p-1)^2(p-2)}
++ \frac{(c_1 c_3 - c_{13})(1 + c_2) - c_{12} c_3 - c_1 c_{23} + 2 c_{123}}{(p-1)^3(p-2)}. \label{eq:g4_ramanujan}
+\end{align}
+
+\item \emph{(Endpoint vanishing, planar reductions, and Universal Factorization Identity)} For all $a, b, c \in \Z/p\Z$,
+\begin{gather}
+\widehat{g}_p(a, b, a) = 0 \quad (a \neq 0), \qquad
+\widehat{g}_p(a, a, c) = \widehat{g}_p(a, c, c) = \widehat{f}_p(a, c), \qquad
+\widehat{g}_p(0, b, 0) = \widehat{\Ssig}_{2,p}(b), \label{eq:g4_planes}\\
+\sum_{b \bmod p} \widehat{g}_p(a, b, c) = \frac{p}{p - 1}\,\widehat{f}_p(a, c), \qquad
+\sum_{\substack{b \bmod p \\ b \neq a}} \widehat{g}_p(a, b, c) = \frac{1}{p - 1}\,\widehat{f}_p(a, c), \label{eq:univ_fact}
+\end{gather}
+where $\widehat{f}_p$ is given by \eqref{eq:fhat_p} and $\widehat{\Ssig}_{2,p}(b) = 1$ ($b=0$) or $1/(p-1)^2$ ($b \neq 0$).
+
+\item \emph{(Exact closed-form marginals)} Defining $M_{i,p}$ as the $1$-variable average of $g_p$ over $x_i \in \Z/p\Z$,
+\begin{align}
+M_{1,p}(x_2, x_3) &= \widetilde{\Ssig}_{3,p}(0, x_2, x_2 + x_3), \qquad
+M_{3,p}(x_1, x_2) = \widetilde{\Ssig}_{3,p}(0, x_1, x_1 + x_2), \label{eq:M13}\\
+M_{2,p}(x_1, x_3) &= \Ssig_{2,p}(x_1)\,\Ssig_{2,p}(x_3)
+- \frac{p}{(p-1)^4(p-2)}\,\1_{x_1 \neq 0,\, x_3 \neq 0}\bigl((p-1)\1_{x_1 + x_3 = 0} - 1\bigr). \label{eq:M2_exact}
+\end{align}
+
+\item \emph{(Exact $15$-term $\Pi_4$ M\"obius expansion)} If $p \ge 5$, writing $j_1 := x_1$, $j_2 := x_1 + x_2$, and $h := x_1 + x_2 + x_3$ in $\Z/p\Z$,
+\begin{align}
+g_p(x_1, x_2, x_3) &= \frac{p^2(p-4)}{(p-1)^2(p-2)}\Biggl[1
++ \frac{\1_{j_1=0} + \1_{j_2=j_1} + \1_{h=j_2} + \1_{j_2=0} + \1_{h=j_1}}{p-4} \nonumber\\
+&\quad + \frac{2\,\1_{h=0} - \1_{h=0,\, j_2=j_1}}{(p-1)(p-4)}
+- \frac{\1_{j_1=j_2=0} + \1_{j_1=j_2=h}}{p-4} \nonumber\\
+&\quad - \frac{p\bigl(\1_{j_1=h=0} + \1_{j_2=h=0} - \1_{j_1=j_2=h=0}\bigr)}{(p-1)(p-4)}\Biggr]. \label{eq:pi4_mobius}
+\end{align}
+In particular, among the three double-pair partitions of $\{0, j_1, j_2, h\}$, the two partitions $\{\{0,1\},\{2,3\}\}$ ($x_1 = x_3 = 0$) and $\{\{0,2\},\{1,3\}\}$ ($x_1+x_2 = x_2+x_3 = 0$) carry M\"obius weight identically zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Set $S := \{0, j_1, \dots, j_m\} \subset \Z/p\Z$, $\nu := |S|$, and $S^* := S \setminus \{0\}$ (so $|S^*| = \nu - 1$). For $h \in (\Z/p\Z)^\times$ and every $u \in S^*$, character orthogonality gives $\sum_{\chi_p \neq \chi_{0,p}} \overline{\chi_p}(h)\chi_p(u) = (p-1)\1_{u=h} - 1$. Summing over $u \in S^*$ yields $(p-1)\1_{h \in S^*} - (\nu - 1)$. Using $\nu_p(S \cup \{h\}) = \nu + (1 - \1_{h \in S^*})$ and $\widetilde{\Ssig}_{m+1,p}(0,j_1,\dots,j_m) = p^m(p - \nu)/(p-1)^{m+1}$,
+\begin{align*}
+\widetilde{\Ssig}_{m+1,p} + \frac{p^m\bigl((p-1)\1_{h \in S^*} - \nu + 1\bigr)}{(p-1)^{m+1}(p-2)}
+&= \frac{p^m\bigl((p-\nu)(p-2) + (p-1)\1_{h \in S^*} - \nu + 1\bigr)}{(p-1)^{m+1}(p-2)} \\
+&= \frac{p^m(p-1)\bigl(p - \nu - 1 + \1_{h \in S^*}\bigr)}{(p-1)^{m+1}(p-2)}
+= f_{m+2,p}(j_1,\dots,j_m; h).
+\end{align*}
+Averaging \eqref{eq:all_order_dirichlet} over $h \in (\Z/p\Z)^\times$ annihilates every non-principal character $\overline{\chi_p}$.
+
+(2) Checking \eqref{eq:g4_ramanujan} across the $15$ set partitions of $\{0, x_1, x_1+x_2, x_1+x_2+x_3\}$ in $\Z/p\Z$ (using $c_p(u) = p\1_{u=0} - 1$) verifies \eqref{eq:g4_ramanujan} directly. Expanding the right-hand side of \eqref{eq:g4hat_6case} against $e((ax_1+bx_2+cx_3)/p)$ over $(a,b,c) \in (\Z/p\Z)^3$ via $\sum_{t \neq 0} e(tu/p) = c_p(u)$ recovers \eqref{eq:g4_ramanujan}; Fourier inversion over $(\Z/p\Z)^3$ yields \eqref{eq:g4hat_6case}.
+
+(3) Equations \eqref{eq:g4_planes} follow immediately from inspecting \eqref{eq:g4hat_6case} against \eqref{eq:fhat_p}. For \eqref{eq:univ_fact}, we sum \eqref{eq:g4hat_6case} over $b \in \Z/p\Z$ in each case of $(a,c)$:
+\begin{itemize}
+\item $a = c = 0$: $1 + (p-1)\cdot\frac{1}{(p-1)^2} = \frac{p}{p-1} = \frac{p}{p-1}\widehat{f}_p(0,0)$;
+\item $a = c \neq 0$: every term is $0 = \frac{p}{p-1}\widehat{f}_p(a,a)$;
+\item $a \neq 0, c = 0$ (and symmetrically $a = 0, c \neq 0$): $b \in \{0, a\}$ each contribute $\frac{1}{(p-1)^2}$ while the $p-2$ values $b \notin \{0,a\}$ each contribute $-\frac{1}{(p-1)^3}$, totaling $\frac{2}{(p-1)^2} - \frac{p-2}{(p-1)^3} = \frac{p}{(p-1)^3} = \frac{p}{p-1}\widehat{f}_p(a,0)$;
+\item $a \neq 0, c \neq 0, a \neq c$: $b \in \{a, c\}$ each contribute $-\frac{1}{(p-1)^2(p-2)}$ while the $p-2$ values $b \notin \{a,c\}$ each contribute $\frac{1}{(p-1)^3(p-2)}$, totaling $-\frac{2}{(p-1)^2(p-2)} + \frac{1}{(p-1)^3} = -\frac{p}{(p-1)^3(p-2)} = \frac{p}{p-1}\widehat{f}_p(a,c)$.
+\end{itemize}
+Subtracting the $b = a$ term $\widehat{g}_p(a,a,c) = \widehat{f}_p(a,c)$ gives the second identity of \eqref{eq:univ_fact}.
+
+(4) Shifting $h := x_1+x_2+x_3$ at fixed $(x_1, x_2)$ gives $M_{3,p}(x_1, x_2) = p^{-1}\sum_h f_{4,p}(x_1, x_1+x_2; h) = \widetilde{\Ssig}_{3,p}(0, x_1, x_1+x_2)$ by Proposition~\ref{prop:sigma4_local}(2); reflection $(x_1,x_2,x_3) \mapsto (x_3,x_2,x_1)$ preserves $g_p$ (translating $\{0, j_1, j_2, h\}$ by $-h$ and negating) and yields $M_{1,p}(x_2, x_3)$. For $M_{2,p}(x_1, x_3)$, setting $b = 0$ in \eqref{eq:g4hat_6case} gives
+\begin{align*}
+M_{2,p}(x_1, x_3)
+&= \sum_{a, c \bmod p} \widehat{g}_p(a, 0, c)\, e\!\left(\frac{a x_1 + c x_3}{p}\right) \\
+&= 1 + \frac{c_p(x_1) + c_p(x_3)}{(p-1)^2} + \frac{c_p(x_1)c_p(x_3) - c_p(x_1+x_3)}{(p-1)^3(p-2)},
+\end{align*}
+and subtracting $\Ssig_{2,p}(x_1)\Ssig_{2,p}(x_3) = 1 + \frac{c_p(x_1)+c_p(x_3)}{(p-1)^2} + \frac{c_p(x_1)c_p(x_3)}{(p-1)^4}$ yields
+\[
+M_{2,p}(x_1, x_3) - \Ssig_{2,p}(x_1)\Ssig_{2,p}(x_3) = \frac{c_p(x_1)c_p(x_3) - (p-1)c_p(x_1+x_3)}{(p-1)^4(p-2)},
+\]
+which simplifies identically to \eqref{eq:M2_exact} on the four cases $(x_1=0)$, $(x_3=0)$, $(x_1,x_3 \neq 0, x_1+x_3=0)$, and $(x_1,x_3,x_1+x_3 \neq 0)$.
+
+(5) Checking \eqref{eq:pi4_mobius} directly on the $15$ set partitions of $\{0, j_1, j_2, h\}$ in $\Z/p\Z$ for $p \ge 5$ is an elementary rational-function identity in $p$ (independently verified in Lean~4 by \texttt{g4Local\_\allowbreak mobius\_\allowbreak pi4}).
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$3\mathrm{D}$}{3D} inclusion--exclusion kernel, unconditional \texorpdfstring{$3$}{3}-channel Laplace singularity, and \texorpdfstring{$L^2$}{L2} bound}\label{subsec:kernel_channels}
+
+For positive integers $y_1, y_2, y_3$, define the odd-prime Euler products
+\begin{gather*}
+\Ssig_{2,\mathrm{odd}}(y) := \prod_{p \ge 3} \Ssig_{2,p}(y), \qquad
+F_{3,\mathrm{odd}}(y_1, y_2) := \prod_{p \ge 3} f_p(y_1; y_1 + y_2), \\
+G_{\mathrm{odd}}(y_1, y_2, y_3) := \prod_{p \ge 3} g_p(y_1, y_2, y_3),
+\end{gather*}
+so that $\Ssig_2(\{0, 2y\}) = 2\Ssig_{2,\mathrm{odd}}(y)$, $\Sigma_3(2m) = 2\sum_{y=1}^{m-1} F_{3,\mathrm{odd}}(y, m-y)$, and
+\[
+2\Sigma_4(2m) = 8\sum_{\substack{y_1, y_2, y_3 \ge 1 \\ y_1+y_2+y_3=m}} G_{\mathrm{odd}}(y_1, y_2, y_3).
+\]
+Define the subtracted $3\mathrm{D}$ inclusion--exclusion kernel
+\begin{equation}\label{eq:K_odd_def}
+\begin{split}
+K_{\mathrm{odd}}(y_1, y_2, y_3) &:= G_{\mathrm{odd}}(y_1, y_2, y_3) - F_{3,\mathrm{odd}}(y_1, y_2 + y_3) \\
+&\quad - F_{3,\mathrm{odd}}(y_1 + y_2, y_3) - \Ssig_{2,\mathrm{odd}}(y_2) + 2,
+\end{split}
+\end{equation}
+and for each $i \in \{1,2,3\}$ let $\overline{K}_{\mathrm{odd}}^{(i)}$ denote the exact $2$-variable marginal of $K_{\mathrm{odd}}$ obtained by replacing each odd prime factor of $K_{\mathrm{odd}}$ by its average over $y_i \bmod p$, namely
+\begin{align*}
+\overline{K}_{\mathrm{odd}}^{(3)}(y_1, y_2) &:= \widetilde{\Ssig}_{3,\mathrm{odd}}(0, y_1, y_1+y_2) - \Ssig_{2,\mathrm{odd}}(y_1) - \Ssig_{2,\mathrm{odd}}(y_2) - \Ssig_{2,\mathrm{odd}}(y_1+y_2) + 2, \\
+\overline{K}_{\mathrm{odd}}^{(1)}(y_2, y_3) &:= \overline{K}_{\mathrm{odd}}^{(3)}(y_2, y_3), \\
+\overline{K}_{\mathrm{odd}}^{(2)}(y_1, y_3) &:= M_{2,\mathrm{odd}}(y_1, y_3) - \Ssig_{2,\mathrm{odd}}(y_1) - \Ssig_{2,\mathrm{odd}}(y_3) + 1,
+\end{align*}
+where $\widetilde{\Ssig}_{3,\mathrm{odd}} := \prod_{p \ge 3}\widetilde{\Ssig}_{3,p}$ and $M_{2,\mathrm{odd}} := \prod_{p \ge 3} M_{2,p}$.
+
+\begin{theorem}[$3\mathrm{D}$ kernel identity, $3$-channel singularity, and $L^2$ pair-sum bound]\label{thm:kernel_and_channels}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Inclusion--exclusion identity and planar vanishing)} For every integer $m \ge 2$ (setting $h = 2m \ge 4$),
+\begin{equation}\label{eq:ie_kernel}
+\begin{split}
+&8 \sum_{\substack{y_1, y_2, y_3 \ge 1 \\ y_1 + y_2 + y_3 = m}} K_{\mathrm{odd}}(y_1, y_2, y_3) \\
+&\qquad = E_2(2m) + 8\bigl(\Sigma_3(2m) - 2m\bigr) + 4\left(\sum_{1 \le d < 2m} \Ssig_2(d) - 2m\right) + 16.
+\end{split}
+\end{equation}
+Moreover, for every odd squarefree $Q \ge 1$, the $3\mathrm{D}$ discrete Fourier transform $\widehat{K}_Q(a, b, c)$ of the $Q$-truncated kernel vanishes identically on all three coordinate-equality planes $a \equiv b$, $b \equiv c$, $a \equiv c \pmod Q$ and on the axis $a \equiv c \equiv 0 \pmod Q$.
+
+\item \emph{(Unconditional $3$-channel global Laplace singularity)} For $s \in (0, \tfrac{1}{2}]$, define the three single-pole Laplace channels of $8\sum_{y_1,y_2,y_3 \ge 1} K_{\mathrm{odd}}(y_1,y_2,y_3)\, e^{-s(y_1+y_2+y_3)}$ by
+\[
+\mathcal{C}_i(s) := \frac{8}{s} \sum_{\substack{y_j, y_k \ge 1 \\ \{j,k\} = \{1,2,3\}\setminus\{i\}}} \overline{K}_{\mathrm{odd}}^{(i)}(y_j, y_k)\, e^{-s(y_j + y_k)} \qquad (i \in \{1, 2, 3\}).
+\]
+Then unconditionally as $s \to 0^+$,
+\begin{align}
+\mathcal{C}_1(s) = \mathcal{C}_3(s) &= \frac{3}{4}\,\frac{(\log(1/s))^2}{s} + O\!\left(\frac{\log(1/s)\,(\log\log(1/s))^{12}}{s}\right), \label{eq:C13_asymp}\\
+\mathcal{C}_2(s) &= \frac{1}{2}\,\frac{(\log(1/s))^2}{s} + O\!\left(\frac{\log(1/s)}{s}\right), \label{eq:C2_asymp}
+\end{align}
+and consequently their sum satisfies unconditionally
+\begin{equation}\label{eq:C_total}
+\mathcal{C}_1(s) + \mathcal{C}_2(s) + \mathcal{C}_3(s) = 2\,\frac{(\log(1/s))^2}{s} + O\!\left(\frac{\log(1/s)\,(\log\log(1/s))^{12}}{s}\right).
+\end{equation}
+
+\item \emph{(Unconditional $L^2$ bound for the $1\mathrm{D}$ pair-sum remainder)} Setting
+\[
+A(m) := 2\sum_{1 \le d < 2m} \Ssig_2(d) - 4m + \log(2m) - \CMS + 2,
+\]
+one has unconditionally for all $X \ge 2$,
+\begin{equation}\label{eq:L2_pair_sum}
+\frac{1}{X} \sum_{m=1}^{X} A(m)^2 = O(1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Over the discrete simplex $\mathcal{T}_m := \{(y_1, y_2, y_3) \in \Z_{\ge 1}^3 : y_1 + y_2 + y_3 = m\}$ (of cardinality $\binom{m-1}{2}$), summing each term of \eqref{eq:K_odd_def} separately gives:
+\begin{itemize}
+\item $8\sum_{\mathcal{T}_m} G_{\mathrm{odd}}(y_1, y_2, y_3) = 2\Sigma_4(2m)$;
+\item $8\sum_{\mathcal{T}_m} F_{3,\mathrm{odd}}(y_1, y_2+y_3) = 8\sum_{y_1=1}^{m-2} (m - 1 - y_1) F_{3,\mathrm{odd}}(y_1, m - y_1)$, which equals $4(m - 2)\sum_{y=1}^{m-1} F_{3,\mathrm{odd}}(y, m-y) = (2m - 4)\Sigma_3(2m)$ upon symmetrizing via $F_{3,\mathrm{odd}}(y, m-y) = F_{3,\mathrm{odd}}(m-y, y)$;
+\item identically by reflection $(y_1, y_2, y_3) \mapsto (y_3, y_2, y_1)$, $8\sum_{\mathcal{T}_m} F_{3,\mathrm{odd}}(y_1+y_2, y_3) = (2m - 4)\Sigma_3(2m)$;
+\item $8\sum_{\mathcal{T}_m} \Ssig_{2,\mathrm{odd}}(y_2) = 8\sum_{y=1}^{m-1}(m - 1 - y)\Ssig_{2,\mathrm{odd}}(y) = \bigl(R_2(2m) + 4m^2\bigr) - 4\sum_{1 \le d < 2m}\Ssig_2(d)$, since $R_2(2m) = 8\sum_{y=1}^{m-1}(m - y)\Ssig_{2,\mathrm{odd}}(y) - 4m^2$ and $\sum_{1 \le d < 2m}\Ssig_2(d) = 2\sum_{y=1}^{m-1}\Ssig_{2,\mathrm{odd}}(y)$;
+\item $8\sum_{\mathcal{T}_m} 2 = 8(m-1)(m-2) = 8m^2 - 24m + 16$.
+\end{itemize}
+Combining all five terms yields \eqref{eq:ie_kernel} identically (also machine-checked in Lean~4 by \texttt{inclusion\_\allowbreak exclusion\_\allowbreak kernel\_\allowbreak identity}).
+
+For the planar vanishing of $\widehat{K}_Q(a,b,c)$, observe that at $(a,b,c) \in (\Z/Q\Z)^3$ the $3\mathrm{D}$ DFTs of $F_{3,Q}(x_1, x_2+x_3)$, $F_{3,Q}(x_1+x_2, x_3)$, $\Ssig_{2,Q}(x_2)$, and $2$ equal $\1_{b\equiv c (Q)}\widehat{F}_{3,Q}(a,c)$, $\1_{a\equiv b (Q)}\widehat{F}_{3,Q}(a,c)$, $\1_{a\equiv c\equiv 0 (Q)}\widehat{\Ssig}_{2,Q}(b)$, and $2\1_{a\equiv b\equiv c\equiv 0 (Q)}$, respectively. By multiplicativity across $p \mid Q$ and \eqref{eq:g4_planes}:
+\begin{itemize}
+\item if $a \equiv b \equiv c \equiv 0 \pmod Q$: $\widehat{K}_Q = 1 - 1 - 1 - 1 + 2 = 0$;
+\item if $a \equiv c \not\equiv 0 \pmod Q$: some $p \mid Q$ has $a \equiv c \not\equiv 0 \pmod p$, forcing $\widehat{g}_p(a,b,a) = \widehat{f}_p(a,a) = 0$ and hence $\widehat{K}_Q = 0$;
+\item if $a \equiv b \pmod Q$ and $a \not\equiv c \pmod Q$: $\widehat{G}_Q(a,a,c) = \widehat{F}_{3,Q}(a,c)$ cancels $-\widehat{F}_{3,Q}(a,c)$ while the remaining terms vanish (and symmetrically for $b \equiv c \pmod Q$);
+\item if $a \equiv c \equiv 0 \pmod Q$ and $b \not\equiv 0 \pmod Q$: $\widehat{G}_Q(0,b,0) = \widehat{\Ssig}_{2,Q}(b)$ cancels $-\widehat{\Ssig}_{2,Q}(b)$ while both $F_3$ indicators vanish.
+\end{itemize}
+
+(2) We first evaluate the $1\mathrm{D}$ Laplace sum $S_{\mathrm{odd}}(s) := \sum_{y=1}^{\infty}(\Ssig_{2,\mathrm{odd}}(y) - 1)e^{-sy}$ for $s \in (0, \tfrac{1}{2}]$. Mellin inversion of $e^{-sy}$ applied to $\sum_{y=1}^{\infty}(\Ssig_{2,\mathrm{odd}}(y) - 1)y^{-w} = \zeta(w)\bigl(\zeta(w+1)H_1(w) - 1\bigr)$, where
+\[
+H_1(w) := (1 - 2^{-w-1})\prod_{p \ge 3}\left(1 - \frac{1}{(p-1)^2}\right)\left(1 + \frac{1}{(p-2)p^w}\right)\left(1 - \frac{1}{p^{w+1}}\right)
+\]
+is holomorphic and bounded in $\operatorname{Re}(w) \ge -1/4$ and satisfies $\zeta(2)H_1(1) = 1$ (canceling the pole at $w = 1$) and $H_1(0) = \frac{1}{2}$, shifts the contour from $\operatorname{Re}(w) = 2$ to $\operatorname{Re}(w) = -1/4$ across the double pole at $w = 0$. Near $w = 0$, the integrand $\Gamma(w)s^{-w}\zeta(w)(\zeta(w+1)H_1(w) - 1)$ has Laurent expansion
+\[
+-\frac{1}{4w^2} + \frac{-\tfrac{1}{4}\log(1/s) + c_*}{w} + O_s(1)
+\]
+for an absolute constant $c_*$ independent of $s$ (coming from the $O(1)$ terms of $\Gamma(w) = w^{-1} - \gamma + \dots$, $\zeta(w) = -\tfrac{1}{2} + \zeta'(0)w + \dots$, $\zeta(w+1)H_1(w) - 1 = \tfrac{1}{2}w^{-1} + O(1)$). Since the shifted integral on $\operatorname{Re}(w) = -1/4$ is $O(s^{1/4})$, this yields
+\begin{equation}\label{eq:Sodd_laplace}
+S_{\mathrm{odd}}(s) = \sum_{y=1}^{\infty}\bigl(\Ssig_{2,\mathrm{odd}}(y) - 1\bigr)\, e^{-s y} = -\frac{1}{4}\log(1/s) + O(1).
+\end{equation}
+
+\emph{Channels $\mathcal{C}_1(s)$ and $\mathcal{C}_3(s)$.} By symmetry $\mathcal{C}_1(s) = \mathcal{C}_3(s)$. For $1 \le a < b$, recall $\Ssig_0(\{0,a,b\}) = \Ssig_3(\{0,a,b\}) - \Ssig_2(a) - \Ssig_2(b) - \Ssig_2(b-a) + 2$, and partition the pairs $(a,b)$ with $a \ge 1$ and $b - a \ge 1$ into $2 \times 2$ parity blocks $(a, b-a) \in \{2y_1 - \epsilon_1\} \times \{2y_2 - \epsilon_2\}$ ($\epsilon_1, \epsilon_2 \in \{0,1\}$, $y_1, y_2 \ge 1$):
+\begin{itemize}
+\item $(\epsilon_1, \epsilon_2) = (0,0)$ ($a = 2y_1$, $b - a = 2y_2$, $b = 2y_1 + 2y_2$): $\Ssig_0 = 4\widetilde{\Ssig}_{3,\mathrm{odd}}(0,y_1,y_1+y_2) - 2\Ssig_{2,\mathrm{odd}}(y_1) - 2\Ssig_{2,\mathrm{odd}}(y_2) - 2\Ssig_{2,\mathrm{odd}}(y_1+y_2) + 2$;
+\item $(\epsilon_1, \epsilon_2) = (0,1)$ ($a = 2y_1$ even, $b-a, b$ odd, $b = 2y_1 + 2y_2 - 1$): $\Ssig_0 = -2(\Ssig_{2,\mathrm{odd}}(y_1) - 1)$;
+\item $(\epsilon_1, \epsilon_2) = (1,0)$ ($b-a = 2y_2$ even, $a, b$ odd, $b = 2y_1 + 2y_2 - 1$): $\Ssig_0 = -2(\Ssig_{2,\mathrm{odd}}(y_2) - 1)$;
+\item $(\epsilon_1, \epsilon_2) = (1,1)$ ($b = 2(y_1+y_2-1)$ even, $a, b-a$ odd): $\Ssig_0 = -2(\Ssig_{2,\mathrm{odd}}(y_1+y_2-1) - 1)$.
+\end{itemize}
+Put $t := s/2$, and compare $I(s/2) := \sum_{1 \le a < b} \Ssig_0(\{0,a,b\}) e^{-(s/2)b}$ directly against
+\[
+4\sum_{y_1, y_2 \ge 1} \overline{K}_{\mathrm{odd}}^{(3)}(y_1, y_2)\, e^{-s(y_1+y_2)}.
+\]
+The $(0,0)$ block matches the corresponding part of $4\overline{K}_{\mathrm{odd}}^{(3)}$ identically, while the three odd-parity blocks differ from their counterparts in $4\overline{K}_{\mathrm{odd}}^{(3)}$ as follows:
+\begin{itemize}
+\item Block $(0,1)$ gives $-2 e^{s/2}\bigl(\sum_{y_2 \ge 1} e^{-sy_2}\bigr) S_{\mathrm{odd}}(s)$, differing from $-2\bigl(\sum_{y_2 \ge 1} e^{-sy_2}\bigr) S_{\mathrm{odd}}(s)$ by $-2(e^{s/2}-1)\frac{e^{-s}}{1-e^{-s}} S_{\mathrm{odd}}(s) = -\frac{2}{e^{s/2}+1} S_{\mathrm{odd}}(s)$ (and identically for block $(1,0)$);
+\item Setting $u := y_1 + y_2 - 1 \ge 1$ (which occurs for exactly $u$ pairs $(y_1,y_2) \in \Z_{\ge 1}^2$), block $(1,1)$ contributes $-2\sum_{u \ge 1} u\, e^{-su}(\Ssig_{2,\mathrm{odd}}(u) - 1)$, whereas the corresponding term in $4\overline{K}_{\mathrm{odd}}^{(3)}$ is $-2\sum_{y_1,y_2 \ge 1} e^{-s(y_1+y_2)}(\Ssig_{2,\mathrm{odd}}(y_1+y_2)-1) = -2\sum_{u \ge 1} (u - 1) e^{-su}(\Ssig_{2,\mathrm{odd}}(u) - 1)$; their exact difference is $-2 S_{\mathrm{odd}}(s)$.
+\end{itemize}
+Combining all four blocks and applying \eqref{eq:Sodd_laplace} yields the exact identity
+\begin{equation}\label{eq:four_parity_id}
+I(s/2) - 4 \sum_{y_1, y_2 \ge 1} \overline{K}_{\mathrm{odd}}^{(3)}(y_1, y_2)\, e^{-s(y_1+y_2)}
+= -\left(2 + \frac{4}{e^{s/2} + 1}\right) S_{\mathrm{odd}}(s) = O\!\left(\log(1/s)\right).
+\end{equation}
+On the other hand, $R_3(H) = 6\sum_{1 \le a < b < H}(H - b)\Ssig_0(\{0,a,b\})$ satisfies the exact generating identity
+\[
+\sum_{H=1}^{\infty} R_3(H)\, e^{-t H} = 6 \left(\sum_{n=1}^{\infty} n e^{-t n}\right) I(t) = \frac{6 e^{-t}}{(1 - e^{-t})^2}\, I(t).
+\]
+By de la Bret\`eche \cite[Theorem~1]{delaBreteche2026}, $R_3(H) = \frac{9}{4}H(\log H)^2 + O(H\log H(\log\log H)^{12})$ unconditionally for $H \ge 3$. Summing against $e^{-tH}$ (using $\sum_{H \ge 1} H(\log H)^2 e^{-tH} = t^{-2}(\log(1/t))^2 + O(t^{-2}\log(1/t))$) gives
+\[
+\sum_{H=1}^{\infty} R_3(H)\, e^{-t H} = \frac{9}{4}\,\frac{(\log(1/t))^2}{t^2} + O\!\left(\frac{\log(1/t)(\log\log(1/t))^{12}}{t^2}\right).
+\]
+Dividing by $6e^{-t}/(1-e^{-t})^2 = 6t^{-2}(1 + O(t))$ yields $I(t) = \frac{3}{8}(\log(1/t))^2 + O(\log(1/t)(\log\log(1/t))^{12})$. Setting $t = s/2$ in \eqref{eq:four_parity_id} and multiplying by $2/s$ proves \eqref{eq:C13_asymp}.
+
+\emph{Channel $\mathcal{C}_2(s)$.} Set $\Delta_2(y_1, y_3) := M_{2,\mathrm{odd}}(y_1, y_3) - \Ssig_{2,\mathrm{odd}}(y_1)\Ssig_{2,\mathrm{odd}}(y_3)$, so that
+\[
+\overline{K}_{\mathrm{odd}}^{(2)}(y_1, y_3) = \bigl(\Ssig_{2,\mathrm{odd}}(y_1) - 1\bigr)\bigl(\Ssig_{2,\mathrm{odd}}(y_3) - 1\bigr) + \Delta_2(y_1, y_3).
+\]
+By \eqref{eq:Sodd_laplace}, the first term contributes $\frac{8}{s} S_{\mathrm{odd}}(s)^2 = \frac{1}{2}(\log(1/s))^2/s + O(\log(1/s)/s)$.
+
+For $\Delta_2(y_1, y_3)$, let $\Delta_{2,p}(y_1, y_3) := M_{2,p}(y_1, y_3) - \Ssig_{2,p}(y_1)\Ssig_{2,p}(y_3)$ for each odd prime $p \ge 3$. By \eqref{eq:g4hat_6case}, its $2\mathrm{D}$ Fourier transform $\widehat{\Delta}_{2,p}(a, c) = \widehat{g}_p(a, 0, c) - \widehat{\Ssig}_{2,p}(a)\widehat{\Ssig}_{2,p}(c)$ vanishes whenever $a = 0$ or $c = 0$, and for $a, c \in (\Z/p\Z)^\times$ satisfies
+\[
+\widehat{\Delta}_{2,p}(a, c) = \frac{1 - (p-1)\1_{a=c}}{(p-1)^4(p-2)}
+= -\frac{1}{(p-1)^4(p-2)} \sum_{\substack{\chi_p \bmod p \\ \chi_p \neq \chi_{0,p}}} \overline{\chi_p}(a)\,\chi_p(c).
+\]
+Expanding $\prod_{p \ge 3}(\Ssig_{2,p}(y_1)\Ssig_{2,p}(y_3) + \Delta_{2,p}(y_1, y_3)) - \prod_{p \ge 3}\Ssig_{2,p}(y_1)\Ssig_{2,p}(y_3)$ over odd squarefree $g > 1$ (with $\psi(g) := \prod_{p \mid g}(p-2)$ and $\Ssig_{2,\mathrm{odd}}^{(g)}(y) := \prod_{p \ge 3,\, p \nmid g}\Ssig_{2,p}(y)$) and evaluating the Gauss sums $\sum_{a \in (\Z/g\Z)^\times}\overline{\chi}(a)e(ay_1/g) = \tau(\overline{\chi})\chi(y_1)$ for primitive $\chi \bmod g$ gives
+\[
+\sum_{y_1, y_3 \ge 1} \Delta_2(y_1, y_3)\, e^{-s(y_1+y_3)}
+= \sum_{\substack{g > 1 \\ g \text{ odd sqfree}}} \frac{\mu(g)\, g}{\varphi(g)^4\psi(g)}
+\sum_{\substack{\chi \bmod g \\ \chi \text{ primitive}}} \chi(-1)\, B_{\overline{\chi}}(s)\, B_\chi(s),
+\]
+where $B_\chi(s) := \sum_{y=1}^{\infty} \Ssig_{2,\mathrm{odd}}^{(g)}(y)\overline{\chi}(y)e^{-sy}$ (Fubini is justified for every $s > 0$ since $|\tau(\overline{\chi})\tau(\chi)| = g$, $\sum_y \Ssig_{2,\mathrm{odd}}^{(g)}(y)e^{-sy} \ll s^{-1}$, and $\sum_{g>1} g\varphi(g)/(\varphi(g)^4\psi(g)) < \infty$). Now
+\[
+\sum_{y=1}^{\infty} \frac{\Ssig_{2,\mathrm{odd}}^{(g)}(y)\overline{\chi}(y)}{y^w} = L(w, \overline{\chi})\, L(w+1, \overline{\chi})\, H_{g,\chi}(w),
+\]
+with $H_{g,\chi}(w) := (1 - \overline{\chi}(2)/2^{w+1})\prod_{p \ge 3,\, p \nmid g}(1-(p-1)^{-2})(1+\overline{\chi}(p)/((p-2)p^w))(1-\overline{\chi}(p)/p^{w+1})$ holomorphic and uniformly $O(1)$ in $\operatorname{Re}(w) \ge -1/4$. Since $\chi$ is primitive modulo $g > 1$, shifting the Mellin contour for $B_\chi(s)$ from $\operatorname{Re}(w) = 2$ to $\operatorname{Re}(w) = -1/4$ crosses only the simple pole of $\Gamma(w)$ at $w = 0$. On $\operatorname{Re}(w) = -1/4$, the convexity bounds $|L(-1/4+it, \overline{\chi})| \ll_\varepsilon (g(1+|t|))^{3/4+\varepsilon}$ and $|L(3/4+it, \overline{\chi})| \ll_\varepsilon (g(1+|t|))^{1/8+\varepsilon}$ together with Stirling's decay for $\Gamma(-1/4+it)$ bound the shifted integral by $O_\varepsilon(s^{1/4}g^{7/8+\varepsilon})$, while the $w = 0$ residue satisfies $|L(0,\overline{\chi})L(1,\overline{\chi})H_{g,\chi}(0)| \ll g^{1/2}(\log(2g))^2$. Summing over all odd squarefree $g > 1$ and primitive $\chi \bmod g$ yields
+\[
+\left|\sum_{y_1, y_3 \ge 1} \Delta_2(y_1, y_3)\, e^{-s(y_1+y_3)}\right|
+\ll_\varepsilon \sum_{\substack{g > 1 \\ g \text{ odd sqfree}}} \frac{g\,\varphi(g)}{\varphi(g)^4\psi(g)}\Bigl(g(\log(2g))^4 + s^{1/2} g^{7/4+2\varepsilon}\Bigr) = O(1),
+\]
+uniformly for $s \in (0, \tfrac{1}{2}]$. Multiplying by $8/s$ yields $O(1/s)$, completing the proof of \eqref{eq:C2_asymp} and \eqref{eq:C_total}.
+
+(3) Write $C_2 := \prod_{p \ge 3}(1 - (p-1)^{-2})$ and $\psi(d) := \prod_{p \mid d}(p-2)$. It suffices to prove the dyadic bound $\sum_{m = M + 1}^{2M} A(m)^2 \ll M$ for every integer $M \ge 16$; summing over dyadic blocks $M = 16 \cdot 2^r < X$ together with the finite contribution $\sum_{m=1}^{\min(X,16)} A(m)^2 = O(1)$ then yields \eqref{eq:L2_pair_sum} for all $X \ge 2$.
+
+Fix $M \ge 16$ and set $D := M^{3/4}$. For every $m \in (M, 2M]$, write $t_m := (m - 1)/D \in [\tfrac{1}{2}M^{1/4}, 2M^{1/4}]$, $K_m := \lfloor t_m \rfloor \asymp M^{1/4}$, and $\theta_m := t_m - K_m \in [0, 1)$. Expanding $\Ssig_{2,\mathrm{odd}}(y) = C_2 \sum_{d \mid y,\, d \text{ odd}} \mu^2(d)/\psi(d)$ and splitting at $D$ gives
+\[
+\sum_{y=1}^{m-1} \Ssig_{2,\mathrm{odd}}(y)
+= C_2 \sum_{\substack{d \le D \\ d \text{ odd}}} \frac{\mu^2(d)}{\psi(d)}\left\lfloor\frac{m-1}{d}\right\rfloor
++ C_2 \sum_{k=1}^{K_m} \left(F\!\left(\frac{m-1}{k}\right) - F(D)\right),
+\]
+where $F(u) := \sum_{d \le u,\, d \text{ odd}} \mu^2(d)/\psi(d)$. Writing $\mu^2(d)\1_{2\nmid d}/\psi(d) = (1/d) * g(d)$, where $g(p) = 2/(p(p-2))$ and $g(p^2) = -1/(p(p-2))$ for odd $p$ (so $\sum_{k \ge 1} |g(k)| k^{1/2-\varepsilon} < \infty$), yields $F(u) = \frac{1}{2C_2}\log u + c_0 + O(u^{-1/2}\log u)$. Hence the error from replacing $F((m-1)/k) - F(D)$ by $\frac{1}{2C_2}\log(t_m/k)$ over $1 \le k \le K_m$ is uniformly $\ll K_m D^{-1/2}\log D \ll M^{-1/8}\log M$ on $(M, 2M]$. By Stirling's formula $\log(K_m!) = K_m\log K_m - K_m + \tfrac{1}{2}\log(2\pi K_m) + O(K_m^{-1})$ and $K_m\log(t_m/K_m) = K_m\log(1 + \theta_m/K_m) = \theta_m + O(K_m^{-1})$, the fractional part $\theta_m$ cancels identically:
+\[
+\frac{1}{2}\sum_{k=1}^{K_m} \log\!\left(\frac{t_m}{k}\right)
+= \frac{1}{2}t_m - \frac{1}{4}\log(2\pi t_m) + O\!\left(M^{-1/4}\right).
+\]
+In the main sum, write $\lfloor (m-1)/d \rfloor = (m-1)/d - (d-1)/(2d) - \widetilde{\psi}_1((m-1)/d)$, where $\widetilde{\psi}_1(n/d) := (n \bmod d)/d - (d-1)/(2d)$ has mean zero modulo $d$. By partial summation from $F(u)$ and the identity $C_2\sum_{d \ge 1,\, d \text{ odd}} \mu^2(d)/(d\psi(d)) = 1$,
+\begin{align*}
+C_2 (m - 1) \sum_{\substack{d \le D \\ d \text{ odd}}} \frac{\mu^2(d)}{d\,\psi(d)}
+&= (m - 1)\left(1 - \frac{1}{2D} + O\!\left(D^{-3/2}\log D\right)\right) \\
+&= m - 1 - \frac{1}{2}t_m + O\!\left(M^{-1/8}\log M\right), \\
+-C_2 \sum_{\substack{d \le D \\ d \text{ odd}}} \frac{\mu^2(d)}{\psi(d)}\,\frac{d - 1}{2d}
+&= -\frac{C_2}{2} F(D) + \frac{1}{2} + O(D^{-1}) \\
+&= -\frac{1}{4}\log D - \frac{C_2 c_0}{2} + \frac{1}{2} + O\!\left(D^{-1/2}\log D\right).
+\end{align*}
+Adding the main and upper-tail smooth parts cancels both $\pm\tfrac{1}{2}t_m$ and $\pm\tfrac{1}{4}\log D$ identically; using $\log(m-1) = \log m + O(M^{-1})$ yields, uniformly for all $m \in (M, 2M]$,
+\begin{align*}
+&2\sum_{1 \le d < 2m} \Ssig_2(d) - 4m + \log(2m) - 4c_1 \\
+&\qquad = -4 C_2 \sum_{\substack{d \le D \\ d \text{ odd}}} \frac{\mu^2(d)}{\psi(d)}\,\widetilde{\psi}_1\!\left(\frac{m-1}{d}\right) + O\!\left(M^{-1/8}\log M\right),
+\end{align*}
+where $c_1 := -\tfrac{1}{2} - \tfrac{1}{4}\log\pi - \tfrac{1}{2}C_2 c_0$ is an absolute constant independent of $M$. Let $S_{\mathrm{saw},M}(m)$ denote the sawtooth sum above. Because $\sum_{m=M+1}^{2M}\widetilde{\psi}_1((m-1)/d) = O(d)$, summing over $m$ gives $\sum_{m=M+1}^{2M} S_{\mathrm{saw},M}(m) \ll \sum_{d \le D} \mu^2(d)d/\psi(d) \ll D = M^{3/4} = o(M)$. Summing $2\sum_{1 \le d < 2m}\Ssig_2(d) - 4m + \log(2m)$ over $M < m \le 2M$ via Goldston's estimate for $R_2(4M) - R_2(2M)$ gives
+\begin{align*}
+&\tfrac{1}{2}\bigl(R_2(4M) - R_2(2M) + 12M^2\bigr) - 2(3M^2 + M) + \bigl(2M\log(4M) - M\log(2M) - M\bigr) + O(\log M) \\
+&\qquad = (\CMS - 2)M + O_\varepsilon\!\left(M^{1/2+\varepsilon}\right).
+\end{align*}
+Comparing with $4c_1 M + O(M^{7/8}\log M)$ and letting $M \to \infty$ forces $4c_1 = \CMS - 2$ identically, and therefore $A(m) = -4 S_{\mathrm{saw},M}(m) + O(M^{-1/8}\log M)$ uniformly for all $m \in (M, 2M]$.
+
+Finally, expanding $\widetilde{\psi}_1(n/d) = \sum_{r=1}^{d-1} c_r(d) e(rn/d)$ with $c_r(d) = \bigl(d(e(-r/d) - 1)\bigr)^{-1}$ (so $|c_r(d)| \le (4d\|r/d\|)^{-1}$) and grouping by reduced fractions $a/q$ ($3 \le q \le D$ odd squarefree, $(a,q)=1$) yields
+\[
+S_{\mathrm{saw},M}(m) = \sum_{\substack{3 \le q \le D \\ q \text{ odd sqfree}}} \sum_{\substack{1 \le a < q \\ (a,q)=1}} \alpha_M(a/q)\, e\!\left(\frac{a(m-1)}{q}\right),
+\qquad
+|\alpha_M(a/q)| \ll \frac{\mu^2(q)}{q\,\psi(q)\,\|a/q\|}.
+\]
+Split $S_{\mathrm{saw},M} = S_{\le M^{1/2}} + \sum_{j} S_j$ into $q \le M^{1/2}$ plus $O(\log M)$ dyadic blocks $Q_j < q \le 2Q_j$ with $M^{1/2} \le Q_j \le M^{3/4}$. By the large sieve inequality \cite[Theorem~7.11]{MontgomeryVaughan2007} applied on the length-$M$ block $m \in (M, 2M]$ and $\sum_{(a,q)=1}\|a/q\|^{-2} \ll q^2$,
+\[
+\sum_{m=M+1}^{2M} \bigl|S_{\le M^{1/2}}(m)\bigr|^2 \ll M \sum_{q \le M^{1/2}} \frac{\mu^2(q)}{\psi(q)^2} \ll M,
+\]
+while on each dyadic block $Q_j < q \le 2Q_j$ (using $\sum_{Q_j < q \le 2Q_j} \mu^2(q)/\psi(q)^2 \ll (\log Q_j)^4 / Q_j$),
+\[
+\sum_{m=M+1}^{2M} \bigl|S_j(m)\bigr|^2 \ll (M + Q_j^2)\,\frac{(\log Q_j)^4}{Q_j} \ll Q_j (\log M)^4.
+\]
+Summing the $L^2$ norms via Minkowski's inequality gives
+\[
+\Biggl(\sum_{m=M+1}^{2M} \bigl|S_{\mathrm{saw},M}(m)\bigr|^2\Biggr)^{1/2}
+\ll M^{1/2} + \sum_{Q_j \le M^{3/4}} Q_j^{1/2}(\log M)^2
+\ll M^{1/2} + M^{3/8}(\log M)^2 \ll M^{1/2},
+\]
+and hence $\sum_{m=M+1}^{2M} A(m)^2 \ll M$, completing the proof of \eqref{eq:L2_pair_sum}.
+\end{proof}
+
+\begin{remark}[Exact $p \mid d$ mode reduction for twisted Laplace transforms]
+When one twists the generating series $\mathcal{G}(z) := 8\sum_{y_1,y_2,y_3 \ge 1} K_{\mathrm{odd}}(y_1,y_2,y_3)\, z^{y_1+y_2+y_3}$ to $z = e^{-s}e(a/d)$ ($d > 1$ odd squarefree, $(a,d)=1$) in order to extract residue-class averages modulo $2d$, the endpoint-vanishing law $\widehat{g}_p(a, b, a) = 0$ of Theorem~\ref{thm:fourpoint_harmonic}(3) immediately annihilates every mode at $p \mid d$ having $v_1 \equiv v_3 \equiv 0 \pmod p$ (including all triple-pole modes $v_1 \equiv v_2 \equiv v_3 \equiv 0$). For example, at $d = 3$ ($27$ local modes $v \in (\Z/3\Z)^3$), numerical evaluation confirms that the $O(\log(1/s)/s)$ odd modular shift is carried exclusively by the $4$ modes with two zero coordinates ($+1\cdot\Delta_6^*(2)\log(1/s)/s$) and the $4$ planar modes $v \in \{(1,1,0),(2,2,0),(0,1,1),(0,2,2)\}$ ($+2\cdot\Delta_6^*(2)\log(1/s)/s$), while the remaining $19$ modes are $O(1/s)$.
+\end{remark}
+
+\subsection{The Effective-Length Law and the analytic frontier}\label{subsec:eff_length}
+
+Recall that for the unconditioned interior prime count in an interval of length $h$, the $m$-th singular-series factorial cumulant $\kappa_{(m)}^{\mathrm{uncond}}(h)$ has $\kappa_{(1)}^{\mathrm{uncond}}(h) = h$, $\kappa_{(2)}^{\mathrm{uncond}}(h) = R_2(h) = -h\log h + (1+\CMS)h + O_\varepsilon(h^{1/2+\varepsilon})$, and $\kappa_{(3)}^{\mathrm{uncond}}(h) = \mu_{(3)}(h) - 3h R_2(h) - h^3 = R_3(h) - 6 R_2(h) - 4h = \frac{9}{4}h(\log h)^2 + O(h\log h(\log\log h)^{12})$, where $\mu_{(3)}(h) := 6\sum_{1 \le a < b < h}(h-b)\Ssig_3(\{0,a,b\})$. For the endpoint-conditioned distribution on $(p, p+h)$, the corresponding factorial cumulants are $\kappa_{(1)}^{\mathrm{cond}}(h) = \Sigma_3(h)$, $\kappa_{(2)}^{\mathrm{cond}}(h) = D_2(h) = 2\Sigma_4(h) - \Sigma_3(h)^2$, and $\kappa_{(3)}^{\mathrm{cond}}(h) = 6\Sigma_5(h) - 6\Sigma_3(h)\Sigma_4(h) + 2\Sigma_3(h)^3$.
+
+The structure of Theorem~\ref{thm:kernel_and_channels}(2)---where the three single-pole channels sum to $2(\log(1/s))^2/s$, matching the leading Laplace singularity that would arise heuristically from a mean-level growth $E_2(2m) = (D_2(2m)-R_2(2m)) + (\Sigma_3(2m)-2m)^2 \approx 2(\log(2m))^2$ provided the remaining genuinely $3\mathrm{D}$ zero-pole modes of $K_{\mathrm{odd}}$ contribute $o((\log(1/s))^2/s)$---together with our numerical and real-prime computations motivates the following structural conjecture (noting that Theorem~\ref{thm:kernel_and_channels}(2) itself controls only the three channels $\mathcal{C}_1, \mathcal{C}_2, \mathcal{C}_3$ and does not imply pointwise asymptotics for $E_2$ or $(\Sigma_3(h)-h)^2$): conditioning on endpoints at distance $h$ shifts every higher factorial cumulant simply by replacing the nominal interval length $h$ with the \emph{effective length} $h_{\mathrm{eff}} := \Sigma_3(h)$ inside the smooth unconditioned cumulant curve.
+
+\begin{conjecture}[Universal Effective-Length Law for conditional cumulants]\label{conj:eff_length}
+For each fixed $m \ge 2$, let $\kappa_{(m)}^{\mathrm{smooth}}(h)$ denote the smooth asymptotic main term of the unconditioned $m$-th factorial cumulant $\kappa_{(m)}^{\mathrm{uncond}}(h)$. Then, as $h \to \infty$ through even integers,
+\begin{equation}\label{eq:eff_length_general}
+\kappa_{(m)}^{\mathrm{cond}}(h) - \kappa_{(m)}^{\mathrm{uncond}}(h)
+= \bigl(\kappa_{(m)}^{\mathrm{smooth}}\bigr)'(h)\cdot \bigl(\Sigma_3(h) - h\bigr) + O_m\!\left((\log h)^{m-2}\right)
+\end{equation}
+in mean (and up to bounded oscillations at $m = 2$). Specifically:
+\begin{enumerate}
+\item At $m = 2$, since $(\kappa_{(2)}^{\mathrm{smooth}})'(h) = -\log h + \CMS$,
+\begin{equation}\label{eq:eff_length_m2_pw}
+D_2(h) - R_2(h) = \bigl(\Sigma_3(h) - h\bigr)\bigl(-\log h + \CMS\bigr) + O(1),
+\end{equation}
+which upon averaging over $2 \le h \le X$ with $h \equiv r \pmod M$ via Theorem~\ref{thm:main} yields
+\begin{equation}\label{eq:eff_length_m2_avg}
+\frac{1}{N(X;M,r)} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \bigl(D_2(h) - R_2(h)\bigr)
+= (\log X)^2 - \bigl(2 + 2\CMS + \Delta_M^*(r)\bigr)\log X + O_M(1),
+\end{equation}
+predicting an exact \emph{sign reversal} of the odd modular bias from $+\Delta_M^*(r)$ in the conditional mean $\Sigma_3(h)$ to $-\Delta_M^*(r)\log X$ in the conditional variance excess $D_2(h) - R_2(h)$.
+\item At $m = 3$, since $(\kappa_{(3)}^{\mathrm{smooth}})'(h) = \frac{9}{4}(\log h)^2 + O(\log h) > 0$, the odd modular bias reverses sign a second time back to positive ($+\frac{9}{4}\Delta_M^*(r)(\log h)^2$).
+\end{enumerate}
+\end{conjecture}
+
+\begin{remark}[Relation to the analytic frontier]\label{rem:barrier}
+Theorem~\ref{thm:kernel_and_channels} makes transparent why Conjecture~\ref{conj:eff_length} lies at a genuine open analytic frontier. Even on the two single-pole channels $\mathcal{C}_1(s)$ and $\mathcal{C}_3(s)$ alone, extracting the secondary $-\Delta_M^*(r)\log(1/s)/s$ term of \eqref{eq:eff_length_m2_avg} (or proving $o(\log(1/s)/s)$ error in \eqref{eq:C_total}) already requires improving de la Bret\`eche's \cite{delaBreteche2026} error term $O(h\log h(\log\log h)^{12})$ for the \emph{unconditioned} $3$-point sum $R_3(h)$ down to $o(h\log h)$, in addition to bounding the genuinely $3\mathrm{D}$ zero-pole modes of $K_{\mathrm{odd}}$ (all three coordinates active) uniformly to $O(1/s)$.
+\end{remark}
+
+\subsection{Numerical and real-prime corroboration of Conjecture~\ref{conj:eff_length}}\label{subsec:eff_length_num}
+
+We test Conjecture~\ref{conj:eff_length} at three independent levels: truncated-Euler numerical evaluations of $D_2(h) - R_2(h)$ up to $h = 14{,}578$ (\texttt{probe\_\allowbreak d2\_\allowbreak exact.c}, primes $p \le 2 \times 10^6$ with a $2$-term tail correction on $7$ residue-balanced dyadic blocks of $90$ consecutive even integers each, i.e., $6$ full periods of $30$, compiled with \texttt{-O3 -Wall -Wextra -Wconversion -Werror -pthread}), truncated-Euler evaluations ($p \le 10^4$) of $m = 3$ factorial cumulants $\kappa_{(3)}^{\mathrm{cond}}(h) - \kappa_{(3)}^{\mathrm{uncond}}(h)$ up to $h = 84$, and descriptive real prime-gap conditional interior variance statistics at $10^{10}$ and $10^{11}$ (\texttt{verify\_\allowbreak effective\_\allowbreak length\_\allowbreak primes.py}).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Truncated-Euler numerical evaluations ($p \le 2 \times 10^6$ with $2$-term tail correction) of $U_2(h) := D_2(h) - R_2(h)$ and $W_2(h) := U_2(h) - (\Sigma_3(h)-h)^2$ across $7$ residue-balanced blocks of $90$ consecutive even $h$ (\texttt{probe\_\allowbreak d2\_\allowbreak exact.c}). Across these finite blocks, the observed ratios $\overline{W_2}/\overline{\log h}$ remain small ($-0.420$ to $-0.328$) and the normalized modulo-$6$ odd shift $\mathrm{odd}(U_2)/(\widehat{\Delta}_6\overline{\log h})$ stays near $-1$ ($-1.415$ to $-1.119$), empirically aligned with the sign reversal in Conjecture~\ref{conj:eff_length}(1).}
+\label{tab:d2_blocks}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Block $[h_0, h_0+178]$ & $\overline{\log h}$ & $\overline{U_2}$ & $\overline{(\Sigma_3-h)^2}$ & $\overline{W_2}$ & $\overline{U_2}/(\overline{\log h})^2$ & $\overline{W_2}/\overline{\log h}$ & $\dfrac{\mathrm{odd}(U_2)}{\widehat{\Delta}_6\overline{\log h}}$ \\
+\midrule
+$[210,\, 388]$     & $5.685$ & $63.733$  & $66.118$  & $-2.385$ & $1.972$ & $-0.420$ & $-1.276$ \\
+$[420,\, 598]$     & $6.227$ & $72.699$  & $74.186$  & $-1.487$ & $1.875$ & $-0.239$ & $-1.350$ \\
+$[900,\, 1078]$    & $6.895$ & $84.569$  & $87.273$  & $-2.704$ & $1.779$ & $-0.392$ & $-1.415$ \\
+$[1800,\, 1978]$   & $7.543$ & $97.713$  & $100.506$ & $-2.794$ & $1.717$ & $-0.370$ & $-1.119$ \\
+$[3600,\, 3778]$   & $8.213$ & $111.228$ & $114.140$ & $-2.912$ & $1.649$ & $-0.355$ & $-1.147$ \\
+$[7200,\, 7378]$   & $8.894$ & $126.376$ & $129.318$ & $-2.942$ & $1.598$ & $-0.331$ & $-1.267$ \\
+$[14400,\, 14578]$ & $9.581$ & $141.173$ & $144.317$ & $-3.144$ & $1.538$ & $-0.328$ & $-1.185$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:d2_blocks} is consistent with every signature of \eqref{eq:eff_length_m2_pw}--\eqref{eq:eff_length_m2_avg}: $\overline{U_2}$ tracks $\overline{(\Sigma_3 - h)^2}$ across nearly two decades in $h$ with $\overline{W_2}/\overline{\log h}$ staying small ($-0.420$ to $-0.328$, non-monotonically across finite blocks), and the modulo-$6$ odd shift $\frac{1}{2}(\overline{U_2}_{6k+2} - \overline{U_2}_{6k+4})$ is robustly \emph{negative} in every single block, with $\mathrm{odd}(U_2)/(\widehat{\Delta}_6\overline{\log h}) \in [-1.42, -1.12]$ remaining near $-1$ (recall $\Delta_6^*(2) \approx 0.626085$, and $-2\CMS \approx +4.830$ matches the smooth descent of $\overline{U_2}/(\overline{\log h})^2$ from $1.972$ to $1.538$).
+
+At $m = 3$, direct evaluation of $\kappa_{(3)}^{\mathrm{cond}}(h) - \kappa_{(3)}^{\mathrm{uncond}}(h)$ against the symmetric finite-difference effective-length prediction $\frac{\kappa_{(3)}^{\mathrm{uncond}}(h+6)-\kappa_{(3)}^{\mathrm{uncond}}(h-6)}{12}(\Sigma_3(h)-h)$ yields $-461.97$ vs.\ $-446.00$ (ratio $1.036$) at $h = 42$, $-607.56$ vs.\ $-639.59$ ($0.950$) at $h = 60$, $-429.23$ vs.\ $-477.93$ ($0.898$) at $h = 62$, $-688.10$ vs.\ $-768.47$ ($0.895$) at $h = 64$, $-585.93$ vs.\ $-656.63$ ($0.892$) at $h = 80$, $-623.05$ vs.\ $-742.02$ ($0.840$) at $h = 82$, and $-758.93$ vs.\ $-724.34$ ($1.048$) at $h = 84$. In particular, comparing adjacent $h \equiv 2$ vs.\ $h \equiv 4 \pmod 6$ pairs ($62$ vs.\ $64$: $+258.87 > 0$; $80$ vs.\ $82$: $+37.12 > 0$) confirms the second sign flip back to positive.
+
+Most strikingly, the predicted sign reversal from mean to variance excess is directly observable in real prime numbers. From the segmented-sieve conditional interior-prime counts $N_{\mathrm{in}}(p,h) = \pi(p+h-1) - \pi(p)$ in our $10^{10}$ and $10^{11}$ windows (Section~\ref{sec:empirical}), define the empirical scaled second factorial cumulant excess
+\[
+\widehat{U}_2(h) := L_{\mathrm{eff}}^2\bigl(\widehat{\Var}(N_{\mathrm{in}}) - \widehat{\E}[N_{\mathrm{in}}]\bigr) - R_2(h),
+\]
+where $L_{\mathrm{eff}}$ denotes the mean log-scale calibrated on $h \in [400, 1050]$ by averaging $\Sigma_3(h)/\widehat{\E}[N_{\mathrm{in}}]$. Across all $n = 155$ adjacent pairs $(6k+2, 6k+4)$ in $h \in [120, 1050]$ (Table~\ref{tab:real_prime_sign}), the conditional mean excess is strongly positive (descriptive paired $t = +15.1$), whereas the conditional variance excess $\widehat{U}_2(6k+2) - \widehat{U}_2(6k+4)$ reverses sign cleanly (descriptive paired $t = -11.2$ at $10^{10}$ and $t = -7.9$ at $10^{11}$; because adjacent gaps are drawn from the same prime window and are not independent, these paired $t$-statistics are reported as descriptive summary measures rather than independence-calibrated $p$-values), and $\widehat{U}_2(h)$ correlates pointwise across all $466$ even gaps $h \in [120, 1050]$ with $(\Sigma_3(h)-h)(-\log h + \CMS)$ at $r = 0.9364$ ($10^{10}$) and $r = 0.9036$ ($10^{11}$).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Empirical sign reversal of the modulo-$6$ shift ($6k+2$ minus $6k+4$) from conditional mean to conditional variance excess in real prime-gap data ($n = 155$ paired gaps over $h \in [120, 1050]$; parenthetical $t$ values are descriptive paired $t$-statistics across the $155$ pairs, not independence-calibrated tests; \texttt{verify\_\allowbreak effective\_\allowbreak length\_\allowbreak primes.py}).}
+\label{tab:real_prime_sign}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Window ($L_{\mathrm{eff}}$) & Mean excess ($6k+2 - 6k+4$) & Var.\ excess ($\widehat{U}_2$ diff.) & Theory & Pointwise $r$ \\
+\midrule
+$10^{10}$ ($23.2409$) & $+1.258 \pm 0.083$ ($t = +15.1$) & $-9.699 \pm 0.864$ ($t = -11.2$) & $-10.882$ & $0.9364$ \\
+$10^{11}$ ($25.3525$) & $+1.258 \pm 0.083$ ($t = +15.1$) & $-7.069 \pm 0.896$ ($t = -7.9$)  & $-10.882$ & $0.9036$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Numerical Verification and Open Problems}\label{sec:numerics}
 
 \subsection{Verification of Theorem~\ref{thm:main} up to \texorpdfstring{$h \le 200{,}000$}{h <= 200,000}}
@@ -1008,7 +1425,7 @@ With the residue-class asymptotics of $\Sigma_{m+2}(h)$ now settled unconditiona
 \Delta_M^*(r) = \prod_{q \nmid M}\left(1 - \frac{1}{(q-1)^2}\right) \cdot \lim_{s \to 1^+} \sum_{\substack{e \ge 1 \\ (e,M)=1}} \frac{\mu^2(e)}{e^{s-1}\prod_{q \mid e}(q-2)}\, W_M(e^{-1}r \bmod M).
 \]
 This exposes the $e = 1$ peak $\sim W_{P_k}(2) \sim e^\gamma \log p_k$ alongside the $e > 1$ dilation tail; controlling that tail uniformly in $k$ faces a structural barrier beyond standard $L^2$ Parseval or character-wise $L(1,\chi)$ bounds, since $\Var(\Delta_{P_k}^*)$ is uniformly bounded in $k$ (by Proposition~\ref{prop:parseval}, as $\omega(d)^2 \ll_\varepsilon d^{-4+\varepsilon}$ while $|L(0,\chi)| = \frac{\sqrt{d}}{\pi}|L(1,\overline{\chi})|$, $|L(1,\chi)| \ll \log d$, and $|A_{d,\chi}| \ll 1$ make the $d$-th term $O_\varepsilon(d^{-2+\varepsilon})$) whereas conductors $d \mid P_k$ reach $e^{p_k}$ against an Euler tail starting at $q > p_k \approx \log P_k$.
-\item \emph{(Secondary asymptotics for $m \ge 2$)} Determine the exact order and leading asymptotics of the secondary fluctuation $D_2(h) - R_2(h)$ (empirically near $(\log h)^2$ scale) and higher centered moments $C_r^*(h)$ ($r \ge 3$) beyond Theorem~\ref{thm:sigma4}(2)'s $O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ bound, paralleling the unconditioned odd-moment work of \cite{BloomKuperberg2025,Kuperberg2025b,delaBreteche2026}.
+\item \emph{(Secondary asymptotics for $m \ge 2$ and Conjecture~\ref{conj:eff_length})} Prove the Universal Effective-Length Law (Conjecture~\ref{conj:eff_length}) for $D_2(h) - R_2(h)$ and higher centered moments $C_r^*(h)$ ($r \ge 3$) beyond Theorem~\ref{thm:sigma4}(2)'s $O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ bound and Theorem~\ref{thm:kernel_and_channels}'s $3$-channel Laplace singularity; as noted in Remark~\ref{rem:barrier}, this requires both controlling the genuinely $3\mathrm{D}$ zero-pole modes of $K_{\mathrm{odd}}$ and sharpening de la Bret\`eche's \cite{delaBreteche2026} $O(h\log h(\log\log h)^{12})$ error term on $R_3(h)$ to $o(h\log h)$, paralleling \cite{BloomKuperberg2025,Kuperberg2025b,delaBreteche2026}.
 \end{enumerate}
 
 \section{Heuristic Bridge to Empirical Lag-\texorpdfstring{$k$}{k} Prime Gap Counts up to \texorpdfstring{$1.003 \times 10^{12}$}{1.003e12}}\label{sec:empirical}
@@ -1033,9 +1450,9 @@ Theorem~\ref{thm:main} and Corollary~\ref{cor:certified} thus provide the rigoro
 \appendix
 \section{AI Assistance, Provenance, and Verification}\label{app:ai}
 
-In accordance with emerging mathematical-publishing standards (compare \cite[Appendix]{Freiberg2026}), we record the use of generative AI tools in preparing this work. Large-language-model coding and mathematical-reasoning agents (Google Antigravity / Gemini, with independent read-only audits by OpenAI Codex CLI) were used interactively under the author's direction to design and execute the segmented-sieve prime-gap experiments, develop and organize the proofs of Theorems~\ref{thm:local}--\ref{thm:sigma4} and Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, write the C verification programs (\texttt{verify\_\allowbreak sigma3\_\allowbreak theorem.c}, \texttt{explore\_\allowbreak sigma4\_\allowbreak and\_\allowbreak extremal.c}, and \texttt{verify\_\allowbreak sigma5\_\allowbreak theorem.c}) and the $60$-digit directed-rounding interval certifier (\texttt{certify\_\allowbreak corollary23.py}), conduct literature cross-checks against local arXiv source files, and draft the \LaTeX{} exposition.
+In accordance with emerging mathematical-publishing standards (compare \cite[Appendix]{Freiberg2026}), we record the use of generative AI tools in preparing this work. Large-language-model coding and mathematical-reasoning agents (Google Antigravity / Gemini, with independent read-only audits by OpenAI Codex CLI and Anthropic Claude Opus) were used interactively under the author's direction to design and execute the segmented-sieve prime-gap experiments, develop and organize the proofs of Theorems~\ref{thm:local}--\ref{thm:sigma4}, Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, and Theorems~\ref{thm:fourpoint_harmonic}--\ref{thm:kernel_and_channels}, write the C verification programs (\texttt{verify\_\allowbreak sigma3\_\allowbreak theorem.c}, \texttt{explore\_\allowbreak sigma4\_\allowbreak and\_\allowbreak extremal.c}, \texttt{verify\_\allowbreak sigma5\_\allowbreak theorem.c}, and \texttt{probe\_\allowbreak d2\_\allowbreak exact.c}), the $60$-digit directed-rounding interval certifier (\texttt{certify\_\allowbreak corollary23.py}), and the four-point/real-prime verifier (\texttt{verify\_\allowbreak effective\_\allowbreak length\_\allowbreak primes.py}), conduct literature cross-checks against local arXiv source files, and draft the \LaTeX{} exposition.
 
-Multiple independent read-only automated audits were performed on the proofs, the interval certifier, numerical logs, and bibliographic entries, catching and resolving subtle defects (including uniform divisor bounds in Regime~A, exact zero handling at $q=3$ for $(\frac{\cdot}{7})$, exact sign-bit negation via \texttt{Decimal.\allowbreak copy\_negate()} in Python's \texttt{decimal} module, and exact separation of unconditional theorems from conjectural and empirical statements). In addition, the companion Lean~4 (\texttt{v4.20.0}, Mathlib) package \texttt{lean/SingularSeries/} provides a partial machine-checked, \texttt{sorry}-free formalization (43 exported \texttt{theorem} declarations across five modules, verified by \texttt{lake build} and \texttt{\#print axioms} to depend only on standard Lean axioms). Specifically, it proves unconditionally: Theorem~\ref{thm:local}(1)--(2) (covering $p = 2$ with even $h$ and all odd primes $p \ge 3$, including the exact 2D joint DFT \eqref{eq:fhat_p}), the concrete $E_{\mathrm{joint}}(h;P)$ and $W_{\mathrm{joint}}(h;P)$ mirror identities of Theorem~\ref{thm:local}(3) under the nonemptiness hypothesis on admissible starting residues, Proposition~\ref{prop:sigma4_local}(1)--(3) (including $p=2$ in part~(1)), Lemma~\ref{lem:mertens}(2), eq.~\eqref{eq:two_elem}, the full prime-factor induction proof of Montgomery--Vaughan's Lemma~\ref{lem:MV}, the local Euler and Bernoulli identities used in Proposition~\ref{prop:riesz_diff}(2) and Theorem~\ref{thm:sigma4}, and the analytic tail inequalities and $q=3$ vanishing used in Corollary~\ref{cor:certified}; it also provides abstract finite-sum templates for Corollary~\ref{cor:symmetry}(1),~(3) and Proposition~\ref{prop:parseval}, conditional strict-ordering checks from the externally certified interval enclosures of Corollary~\ref{cor:certified}, and conditional algebraic/finite-average assembly and binomial-remainder lemmas for Theorem~\ref{thm:sigma4}(2)--(3) ($m \ge 2$). The remaining parts of the paper---including the CRT nonemptiness of admissible starts and the link $\Sigma_{3,P} = \frac{P}{\varphi(P)} E_{\mathrm{joint}}$, the concrete definition and analytic properties of $\Delta_M^*(r)$, infinite Euler-product and Mellin--Perron contour arguments in Theorem~\ref{thm:main}, the external 60-digit interval certification of Corollary~\ref{cor:certified}, and the analytic pointwise and active-mode bounds of Theorem~\ref{thm:sigma4}---remain proved by classical analytic and computational arguments in the present manuscript. Nevertheless, automated audits and partial formalization are not a substitute for human mathematical refereeing; the human author assumes sole responsibility for all mathematical claims, citations, and code in this manuscript and welcomes independent line-by-line scrutiny. All manuscript sources, C/Python verification and interval-certification scripts, and the Lean~4 formalization are publicly archived at \url{https://github.com/wmyung/singular-series-modular-asymptotics}.
+Multiple independent read-only automated audits were performed on the proofs, the interval certifier, numerical logs, and bibliographic entries, catching and resolving subtle defects (including uniform divisor bounds in Regime~A, exact zero handling at $q=3$ for $(\frac{\cdot}{7})$, exact sign-bit negation via \texttt{Decimal.\allowbreak copy\_negate()} in Python's \texttt{decimal} module, and exact separation of unconditional theorems from conjectural and empirical statements). In addition, the companion Lean~4 (\texttt{v4.20.0}, Mathlib) package \texttt{lean/SingularSeries/} provides a partial machine-checked, \texttt{sorry}-free formalization (59 exported \texttt{theorem} declarations across six modules, verified by \texttt{lake build} and \texttt{\#print axioms} to depend only on standard Lean axioms). Specifically, it proves unconditionally: Theorem~\ref{thm:local}(1)--(2) (covering $p = 2$ with even $h$ and all odd primes $p \ge 3$, including the exact 2D joint DFT \eqref{eq:fhat_p}), the concrete $E_{\mathrm{joint}}(h;P)$ and $W_{\mathrm{joint}}(h;P)$ mirror identities of Theorem~\ref{thm:local}(3) under the nonemptiness hypothesis on admissible starting residues, Proposition~\ref{prop:sigma4_local}(1)--(3) (including $p=2$ in part~(1)), Lemma~\ref{lem:mertens}(2), eq.~\eqref{eq:two_elem}, the full prime-factor induction proof of Montgomery--Vaughan's Lemma~\ref{lem:MV}, the local Euler and Bernoulli identities used in Proposition~\ref{prop:riesz_diff}(2) and Theorem~\ref{thm:sigma4}, the analytic tail inequalities and $q=3$ vanishing used in Corollary~\ref{cor:certified}, and the four-point harmonic suite of Theorem~\ref{thm:fourpoint_harmonic}(1)--(5) together with the finite $3\mathrm{D}$ inclusion--exclusion identity \eqref{eq:ie_kernel} of Theorem~\ref{thm:kernel_and_channels}(1) (under the abstract symmetry hypothesis on $F_{3,\mathrm{odd}}$; all 16 theorems in \texttt{SingularSeries/FourPointDFT.lean}); it also provides abstract finite-sum templates for Corollary~\ref{cor:symmetry}(1),~(3) and Proposition~\ref{prop:parseval}, conditional strict-ordering checks from the externally certified interval enclosures of Corollary~\ref{cor:certified}, and conditional algebraic/finite-average assembly and binomial-remainder lemmas for Theorem~\ref{thm:sigma4}(2)--(3) ($m \ge 2$). The remaining parts of the paper---including the CRT nonemptiness of admissible starts and the link $\Sigma_{3,P} = \frac{P}{\varphi(P)} E_{\mathrm{joint}}$, the concrete definition and analytic properties of $\Delta_M^*(r)$, infinite Euler-product and Mellin--Perron contour arguments in Theorems~\ref{thm:main} and~\ref{thm:kernel_and_channels}(2)--(3), the global $Q$-truncated planar vanishing of $\widehat{K}_Q$ in Theorem~\ref{thm:kernel_and_channels}(1), the external 60-digit interval certification of Corollary~\ref{cor:certified}, and the analytic pointwise and active-mode bounds of Theorem~\ref{thm:sigma4}---remain proved by classical analytic and computational arguments in the present manuscript. Nevertheless, automated audits and partial formalization are not a substitute for human mathematical refereeing; the human author assumes sole responsibility for all mathematical claims, citations, and code in this manuscript and welcomes independent line-by-line scrutiny. All manuscript sources, C/Python verification and interval-certification scripts, and the Lean~4 formalization are publicly archived at \url{https://github.com/wmyung/singular-series-modular-asymptotics}.
 
 \begin{thebibliography}{99}
 

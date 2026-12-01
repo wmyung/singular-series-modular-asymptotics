@@ -60,3 +60,21 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.theorem23_part3_limit_coeff
 #print axioms SingularSeries.theorem23_part3_average_assembly
 #print axioms SingularSeries.cumulant_binomial_remainder
+
+-- FourPointDFT.lean (All-order Dirichlet expansion, 6-case 3D DFT, Universal Factorization, Marginals, Pi_4 Mobius, 3D Inclusion-Exclusion)
+#print axioms SingularSeries.fLocal_eq_dirichlet_chars
+#print axioms SingularSeries.fLocal_avg_nonzero_eq_SLocalTilde
+#print axioms SingularSeries.g4Local_3d_ramanujan
+#print axioms SingularSeries.g4Local_eq_inv_3d_dft
+#print axioms SingularSeries.g4Local_3d_dft
+#print axioms SingularSeries.g4Local_dft_endpoint_zero
+#print axioms SingularSeries.g4Local_dft_planar_ab
+#print axioms SingularSeries.g4Local_dft_planar_bc
+#print axioms SingularSeries.g4Local_dft_axis_0b0
+#print axioms SingularSeries.g4Local_universal_factorization
+#print axioms SingularSeries.g4Local_universal_factorization_ne
+#print axioms SingularSeries.g4Local_marginal_x3
+#print axioms SingularSeries.g4Local_marginal_x1
+#print axioms SingularSeries.g4Local_marginal_x2
+#print axioms SingularSeries.g4Local_mobius_pi4
+#print axioms SingularSeries.inclusion_exclusion_kernel_identity
