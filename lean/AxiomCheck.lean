@@ -155,7 +155,7 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.PrimorialNoise.first_noise_coefficient
 #print axioms SingularSeries.PrimorialNoise.summed_shell_exponents
 
--- WallC.lean (Theorem 7.5 Phase 4 endpoint centering, triangular pair defect, discrete second difference, shell E_2, normalized variance, and middle-coordinate local majorants)
+-- WallC.lean (Theorem 7.8 Phase 4 endpoint centering, triangular pair defect, discrete second difference, shell E_2, normalized variance, and middle-coordinate local majorants)
 #print axioms SingularSeries.WallC.endpoint_centering
 #print axioms SingularSeries.WallC.partialSum_succ
 #print axioms SingularSeries.WallC.pairDefect_succ
@@ -166,7 +166,7 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.WallC.middleMass_nondividing
 #print axioms SingularSeries.WallC.middleMass_dividing
 
--- ChannelGap.lean (Theorem 7.5 Phase 4 CRT progression spread/error, pole normalization, isotropic log coefficient 6+c_2, slanted quotients, constant drift vanishing, and fibre box loss)
+-- ChannelGap.lean (Theorem 7.8 Phase 4 CRT progression spread/error, pole normalization, isotropic log coefficient 6+c_2, slanted quotients, constant drift vanishing, and fibre box loss)
 #print axioms SingularSeries.WallCChannels.geometric_spread
 #print axioms SingularSeries.WallCChannels.progression_deviation
 #print axioms SingularSeries.WallCChannels.crt_error
@@ -177,3 +177,12 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.WallCChannels.constant_drift_cancels
 #print axioms SingularSeries.WallCChannels.quotient_volume
 #print axioms SingularSeries.WallCChannels.fibre_box_loss
+
+-- V190Bounds.lean (v1.9.0 Wall B effective transfer-inverse / upper 5/3 bounds & Wall A 35/9 outer-density cancellation)
+#print axioms SingularSeries.V190Bounds.transfer_inverse_norm_bound
+#print axioms SingularSeries.V190Bounds.transfer_mertens_factor_ratio
+#print axioms SingularSeries.V190Bounds.transfer_eigenvalue_match
+#print axioms SingularSeries.V190Bounds.upper_conductor_local_sum
+#print axioms SingularSeries.V190Bounds.upper_concavity_bracket_neg
+#print axioms SingularSeries.V190Bounds.outer_density_local_cancellation
+#print axioms SingularSeries.V190Bounds.corner_exponent_35_over_9_arith

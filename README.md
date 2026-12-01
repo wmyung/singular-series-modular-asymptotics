@@ -24,13 +24,13 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
    exact cancellation of the $O(h^{m-1})$ modular bias in the conditional cumulant $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m$, and the unconditional residue-class asymptotic $\binom{m}{2} - \binom{m+1}{2}(\gamma + \log(2\pi)) + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}(X^{-1/2+\varepsilon})$ for all $m \ge 1$.
 3. **Certified Cross-Prime Rank Inversions (Corollary 2.6):**
    Using 60-digit directed-rounding interval arithmetic (`code/certify_corollary23.py`), we certify the strict rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$, driven by exact $q=3$ vanishing for $(\cdot/7)$), and all $15$ even classes modulo $30$ (governed by the $\mathbb{Q}(\sqrt{-15})$ Kronecker symbol, $h(-15) = 2$, $c_{15} \in [0.411748, 0.411765]$).
-4. **Unconditional Near-Linear-Log Extremal Primorial Growth, Resonance Structure, & Pointwise Unboundedness (Theorem 2.10, Proposition 2.8(3), Section 8):**
-   Progressing from a single-prime sine-wave product measure (Subsection 8.1, $\Omega(\log\log p_k)$), a single-scale band-limited dilated Fejér product measure (Subsection 8.2, $\Omega((\log\log p_k)(\log\log\log p_k))$), and multi-block CRT frequency counting (Subsection 8.3, $\liminf \max_r \Delta_{P_k}^*(r)/(\log\log p_k)^2 \ge e^\gamma/2$), **Theorem 2.10(5)** (Subsection 8.5) establishes unconditionally via a common short physical integer law, uniform conductor envelope, CRT Bernoulli thinning polynomial, and Markov's derivative inequality along primorials $P_x = \prod_{p \le x} p$:
-   $$\max_{\substack{0 \le r < P_x \\ 2 \mid r}} \Delta_{P_x}^*(r) = -\min_{\substack{0 \le r < P_x \\ 2 \mid r}} \Delta_{P_x}^*(r) \ge c\,\frac{\log x\,(\log\log\log x)^2}{(\log\log x)^3},$$
-   superseding $(\log\log p_k)^2$ unconditionally (yielding two-sided pointwise unboundedness $\limsup_{2 \mid h} R(h) = +\infty$, $\liminf_{2 \mid h} R(h) = -\infty$ and near-linear-log primorial divergence of the Channel-2 secondary oscillation), together with an explicit GCD divisor-sum resonator commuting identically with every external-prime transfer operator $T_q$ (Proposition 2.8(3)) and an exact finite cotangent criterion for $\Delta_{P_x}^*(2) \sim e^\gamma\log x$. Moreover, **Theorem 2.10(4)** (Subsection 8.4) establishes the exact single-prime additive diagonal ceiling $\sup_t |S_Q(t)| = \frac{\pi Q}{2\varphi(Q)}$, the uniform composite-conductor first sine asymptotic $h_d(t) = \frac{2}{\pi t}\frac{d}{\varphi(d)^2} + O_\varepsilon((1+t)d^{-13/12+\varepsilon})$ summing over $1 < d \mid P_k/2$ to $\sim \frac{e^\gamma}{\pi}\prod_{p \ge 3}(1 + \frac{1}{p(p-1)})\log p_k$, and fixed congruence-class divergence yielding an explicit profinite sequence $r_k \to 2$ with $\Delta_{P_k}^*(r_k) \to +\infty$.
+4. **Unconditional Effective Two-Sided Extremal Primorial Bounds, Resonance Structure, & Pointwise Unboundedness (Theorem 2.10, Proposition 2.8(3), Section 8):**
+   Progressing from a single-prime sine-wave product measure (Subsection 8.1, $\Omega(\log\log p_k)$), a single-scale band-limited dilated Fejér product measure (Subsection 8.2, $\Omega((\log\log p_k)(\log\log\log p_k))$), multi-block CRT frequency counting (Subsection 8.3, $\liminf \max_r \Delta_{P_k}^*(r)/(\log\log p_k)^2 \ge e^\gamma/2$), and a physical-law CRT Bernoulli thinning bound ($\gg \frac{\log x(\log\log\log x)^2}{(\log\log x)^3}$), **Theorem 2.10(5)** (Subsection 8.5) establishes unconditionally and **100% effectively** (without complex logarithms or Siegel–Walfisz, via transfer-operator Neumann inversion, large-conductor Rankin tail, zero-log $|L_z(1,\chi)/L(1+1/\log z,\chi)|$ control, and the $z$-smooth multiplicative large sieve) along primorials $P_x = \prod_{p \le x} p$, together with a **completely self-contained sub-quadratic uniform upper bound** (via Proposition 9.4, Vaaler approximation, exact finite sawtooth DFT / Weil complete Kloosterman sums, Raabe's identity, and Jensen concavity):
+   $$(e^\gamma - o(1))\frac{(\log x)\log\log\log x}{\log\log x} \le \max_{\substack{0 \le r < P_x \\ 2 \mid r}} \Delta_{P_x}^*(r) = -\min_{\substack{0 \le r < P_x \\ 2 \mid r}} \Delta_{P_x}^*(r) \ll (\log(2x))^{5/3}(\log\log(3x))^{10/3},$$
+   yielding two-sided pointwise unboundedness $\limsup_{2 \mid h} R(h) = +\infty$, $\liminf_{2 \mid h} R(h) = -\infty$ and $(e^\gamma - o(1))\frac{(\log p_k)\log\log\log p_k}{\log\log p_k}$ divergence of the Channel-2 secondary oscillation, together with an explicit GCD divisor-sum resonator commuting identically with every external-prime transfer operator $T_q$ (Proposition 2.8(3)) and an exact finite cotangent criterion for $\Delta_{P_x}^*(2) \sim e^\gamma\log x$. Moreover, **Theorem 2.10(4)** (Subsection 8.4) establishes the exact single-prime additive diagonal ceiling $\sup_t |S_Q(t)| = \frac{\pi Q}{2\varphi(Q)}$, the uniform composite-conductor first sine asymptotic $h_d(t) = \frac{2}{\pi t}\frac{d}{\varphi(d)^2} + O_\varepsilon((1+t)d^{-13/12+\varepsilon})$ summing over $1 < d \mid P_k/2$ to $\sim \frac{e^\gamma}{\pi}\prod_{p \ge 3}(1 + \frac{1}{p(p-1)})\log p_k$, and fixed congruence-class divergence yielding an explicit profinite sequence $r_k \to 2$ with $\Delta_{P_k}^*(r_k) \to +\infty$.
 5. **Exact 2D Shifted-Divisor Reciprocity, Self-Contained Short Kloosterman Bound Beyond $4/3$, Stretched-Exponential Tail / All-Order Moments, & Pointwise Structure (Theorem 2.11, Section 9, Subsection 10.2):**
-   Combining an exact 2D shifted-divisor reciprocity identity (machine-checked in Lean 4) with Vaaler polynomials, a unified Möbius–Dirichlet $\sigma = 1/\log\log m$ Rankin sieve, incomplete Weil bounds, van der Corput/Vinogradov estimates, and a **completely self-contained arbitrary-modulus short Kloosterman sum bound** (Proposition 9.4, proved via an elementary 2D congruence-lattice packing lemma after Bourgain–Garaev 2014 and the arithmetic large sieve), we break past the $4/3$ barrier unconditionally for every even $h \ge 4$:
-   $$\Sigma_3(h) = h + O\!\left((\log h)^{10/9}(\log\log h)^{44/9}\right).$$
+   Combining an exact 2D shifted-divisor reciprocity identity (machine-checked in Lean 4) with Vaaler polynomials, a unified Möbius–Dirichlet $\sigma = 1/\log\log m$ Rankin sieve, incomplete Weil bounds, van der Corput/Vinogradov estimates, outer coprime-density cancellation in $T_2(m)$ (matching $T_1^{\mathrm{ext}}(m)$), and a **completely self-contained arbitrary-modulus short Kloosterman sum bound** (Proposition 9.4, proved via an elementary 2D congruence-lattice packing lemma after Bourgain–Garaev 2014 and the arithmetic large sieve), we break past the $4/3$ barrier unconditionally for every even $h \ge 4$:
+   $$\Sigma_3(h) = h + O\!\left((\log h)^{10/9}(\log\log h)^{35/9}\right).$$
    In addition, **Theorem 2.11(3)** (Subsection 10.2) establishes the **lossless stretched-exponential tail** and **uniform all-order moments**
    $$\frac{1}{X}\,\#\bigl\{2 \le m \le X : |R(2m)| > V\bigr\} \le C\,e^{-c\sqrt{V}}, \qquad \left(\frac{1}{X}\sum_{2 \le m \le X} |R(2m)|^{2k}\right)^{1/(2k)} \le C k^2,$$
    yielding $\Sigma_3(h) = h - \log h + O(\psi(h))$ on a relative-density-$1$ subset of every fixed even residue class for **every** $\psi(h) \to \infty$ (without requiring monotonicity), while **Theorem 2.11(4)** establishes the pointwise structure decomposition $\Sigma_3(h) = h - \log h - \mathcal{C}(m) + O((\log h)^{2/3}(\log\log h)^{4/3})$ and a conditional pointwise isolation corollary ($\kappa \in [\frac{1}{5}, 1) \implies$ exponent $\frac{2}{3}(1+\kappa)$, hence $o(\log h)$ whenever $\kappa < \frac{1}{2}$).
@@ -44,9 +44,9 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
    $$\bigl|\mathcal{R}_{0,\perp}(1/H)\bigr| \ll_\varepsilon H^{6/7+\varepsilon}, \qquad \mathcal{R}_0(1/H) = \frac{\pi^2}{12}\,H + O\bigl(H^{1-c}\bigr), \qquad R_0(1/H; \theta) = \mathbf{1}_{\theta = 0}\,\frac{\pi^2}{12}\,H + O_d\bigl(H^{1-c}\bigr),$$
    establishes the exact endpoint covariance reduction $\mathcal{R}_0(1/H) = -\sum_{m \ge 1} z^m(S(m) - 1)E_2(2m) + O(H)$ (via Leung 2026 Lemma 3.2 and discrete second-difference cancellation), deduces—combining with de la Bretèche (2026) and $\|R\|_{2,X} \ll 1$—the unconditional leading Laplace law for the **true nonlinear conditional variance defect**
    $$\sum_{m \ge 1} z^m\bigl(D_2(2m) - R_2(2m)\bigr) = H L^2 + O\!\left(H L(\log L)^{12}\right)$$
-   (and zero-class cancellation $O_d(H)$), and establishes a two-scale four-point kernel projection with extremal reflection gap $2 E_x \gg \frac{\log x(\log\log\log x)^2}{(\log\log x)^3}$, corroborating Conjecture 7.5 up to $h = 14{,}578$ and in real prime-gap data at $10^{10}$ and $10^{11}$.
+   (and zero-class cancellation $O_d(H)$), and establishes a two-scale four-point kernel projection with extremal reflection gap $2 E_x \ge (2 e^\gamma - o(1))\frac{(\log x)\log\log\log x}{\log\log x}$, corroborating Conjecture 7.5 up to $h = 14{,}578$ and in real prime-gap data at $10^{10}$ and $10^{11}$.
 8. **Partial Lean 4 Formalization (`lean/SingularSeries/`):**
-   142 exported `theorem` declarations across 14 modules, verified via `lake build` and `#print axioms` with zero `sorry`, zero `admit`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See [`lean/README.md`](lean/README.md) for the exact scope boundary distinguishing unconditionally formalized theorems, conditional/abstract templates, and analytic proofs remaining in the LaTeX manuscript.
+   149 exported `theorem` declarations across 15 modules, verified via `lake build` and `#print axioms` with zero `sorry`, zero `admit`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See [`lean/README.md`](lean/README.md) for the exact scope boundary distinguishing unconditionally formalized theorems, conditional/abstract templates, and analytic proofs remaining in the LaTeX manuscript.
 
 ---
 
@@ -55,14 +55,14 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
 ```text
 .
 ├── paper/
-│   ├── sigma3_dirichlet_asymptotics.tex   # Full LaTeX source (106 pages)
+│   ├── sigma3_dirichlet_asymptotics.tex   # Full LaTeX source (111 pages)
 │   └── sigma3_dirichlet_asymptotics.pdf   # Compiled PDF preprint
 ├── lean/
 │   ├── README.md                          # Exact module/theorem map & scope boundary
 │   ├── lean-toolchain                     # leanprover/lean4:v4.20.0
 │   ├── lakefile.toml / lake-manifest.json # Pinned Mathlib v4.20.0
 │   ├── SingularSeries.lean                # Root library module
-│   ├── AxiomCheck.lean                    # #print axioms audit for all 142 theorems
+│   ├── AxiomCheck.lean                    # #print axioms audit for all 149 theorems
 │   └── SingularSeries/
 │       ├── HigherDFT.lean                 # Proposition 2.9(1)–(3) (incl. p = 2)
 │       ├── LocalFactors.lean              # Theorem 2.1(1)–(2) (incl. p = 2 & 2D DFT) + Thm 2.1(3) E_joint/W_joint mirror
@@ -77,7 +77,8 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
 │       ├── A3Moment.lean                  # 3 annealed-moment & cutoff inequalities (Theorem 2.11(3))
 │       ├── PrimorialNoise.lean            # 4 CRT Bernoulli survival & shell-exponent theorems (Theorem 2.10(5))
 │       ├── WallC.lean                     # 9 endpoint-centering, discrete 2nd-diff, shell-E2, & variance identities (Theorem 7.8(2))
-│       └── ChannelGap.lean                # 10 quotient-geometry, local drift vanishing, geometric-spread, & CRT theorems (Theorem 7.8(1),(2),(4))
+│       ├── ChannelGap.lean                # 10 quotient-geometry, local drift vanishing, geometric-spread, & CRT theorems (Theorem 7.8(1),(2),(4))
+│       └── V190Bounds.lean                # 7 transfer-inverse, eigenvalue-match, concavity, outer-density, & 35/9-exponent theorems (Thm 2.10(5)(a), Thm 2.11(2))
 ├── code/
 │   ├── Makefile                           # Builds all C verifiers
 │   ├── certify_corollary23.py             # 60-digit directed-rounding interval certifier (Corollary 2.6)
@@ -111,7 +112,7 @@ make all
 python3 verify_effective_length_primes.py --skip-primes
 ```
 
-### 3. Lean 4 Formalization (142 Theorems, Zero `sorry`)
+### 3. Lean 4 Formalization (149 Theorems, Zero `sorry`)
 Requires [`elan`](https://github.com/leanprover/elan) (which automatically fetches Lean `v4.20.0` from `lean-toolchain`):
 ```bash
 cd lean

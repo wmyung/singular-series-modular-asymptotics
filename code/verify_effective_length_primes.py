@@ -2082,6 +2082,280 @@ def verify_four_phase_breakthroughs():
     print(f"  [Phase 4] Exact local drift vanishing ({drift_checks} (p,t) pairs across p=3..13) & discrete 2nd-diff / R2=4f-4m / E2-(D2-R2)=(Sig3-2m)^2 ({phase4_shell_checks} wheel shells Q=3,5,15) EXACT (PASS)")
 
 
+def verify_v190_upgrades():
+    import itertools
+    print("\n=== [1i] v1.9.0 Upgrades (Effective Wall B e^gamma (log x) logloglog x / loglog x & 5/3 Upper Bound, Wall A 35/9 Outer Density) ===")
+
+    def is_prime(n):
+        if n < 2:
+            return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                return False
+            d += 1
+        return True
+
+    def odd_primes_of(n):
+        ps = []
+        tmp = n
+        p = 3
+        while p * p <= tmp:
+            if tmp % p == 0:
+                ps.append(p)
+                while tmp % p == 0:
+                    tmp //= p
+            p += 2
+        if tmp > 1:
+            ps.append(tmp)
+        return ps
+
+    def phi_int(n):
+        res = n
+        tmp = n
+        p = 2
+        while p * p <= tmp:
+            if tmp % p == 0:
+                while tmp % p == 0:
+                    tmp //= p
+                res = res // p * (p - 1)
+            p += 1
+        if tmp > 1:
+            res = res // tmp * (tmp - 1)
+        return res
+
+    def exact_wheel_vals(Q):
+        M = 2 * Q
+        unit = [math.gcd(a, M) == 1 for a in range(M)]
+        reduced = [a for a, ok in enumerate(unit) if ok]
+        pref = [0]
+        for ok in unit * 2:
+            pref.append(pref[-1] + (1 if ok else 0))
+        B = Fraction(M, len(reduced))
+        out = [Fraction(0, 1)] * Q
+        for m in range(1, Q):
+            h = 2 * m
+            adm = [a for a in reduced if unit[(a + h) % M]]
+            cnt = sum(pref[a + h] - pref[a + 1] for a in adm)
+            out[m] = B * (Fraction(cnt, len(adm)) + 1) - h
+        return out
+
+    # (a) Exact rational finite-transfer lower bound max_j V_{x,z}(j) >= W_{P_x}(2) * prod_{x < q <= z} q(q-3)/(q-1)^2
+    ft_checks = 0
+    for Q, ext_qs in ((15, (7, 11, 13)), (105, (11, 13))):
+        V = exact_wheel_vals(Q)
+        W2 = V[1]
+        lb_factor = Fraction(1, 1)
+        for q in ext_qs:
+            inv_q = pow(q, -1, Q)
+            cq = Fraction(q * (q - 2), (q - 1) ** 2)
+            V = [cq * (V[j] + V[(inv_q * j) % Q] / (q - 2)) for j in range(Q)]
+            lb_factor *= Fraction(q * (q - 3), (q - 1) ** 2)
+            mx = max(V)
+            mn = min(V)
+            assert mx == -mn and mx >= W2 * lb_factor
+            ft_checks += 1
+    # Exact complex eigenvalue identity for T_q on roots of unity
+    eig_max_err = 0.0
+    for q in (5, 7, 11, 13, 17):
+        cq = q * (q - 2.0) / ((q - 1.0) ** 2)
+        for k in range(12):
+            ang = 2.0 * math.pi * k / 12.0
+            chi = complex(math.cos(ang), math.sin(ang))
+            lhs = cq * (1.0 + chi / (q - 2.0))
+            rhs = (1.0 - ((1.0 - chi) ** 2) / ((q - 1.0) ** 2)) / (1.0 - chi / q)
+            eig_max_err = max(eig_max_err, abs(lhs - rhs))
+    assert eig_max_err < 1e-14
+    print(f"  [Wall B lower] Finite transfer lower bound ({ft_checks} exact Fraction wheels) & T_q eigenvalue match (max_err={eig_max_err:.2e}) PASS")
+
+    # (b) Effective zero-log ratio |L_z(1, chi) / L(1 + 1/log z, chi)| across primitive odd chars mod d in {3,5,15,35,77}
+    P_max = 5000
+    primes_5k = [p for p in range(2, P_max) if is_prime(p)]
+    max_lz_ratio_trunc = 0.0
+    max_lz_ratio_inf_ub = 0.0
+    lz_cases = 0
+    for d in (3, 5, 15, 35, 77):
+        ps_d = odd_primes_of(d)
+        gens = []
+        for p in ps_d:
+            for g in range(2, p):
+                if len({pow(g, k, p) for k in range(p - 1)}) == p - 1:
+                    gens.append((p, g))
+                    break
+        dlogs = []
+        for p, g in gens:
+            mp = {}
+            cur = 1
+            for k in range(p - 1):
+                mp[cur] = k
+                cur = (cur * g) % p
+            dlogs.append((p, mp))
+        prim_odd = []
+        for exps in itertools.product(*[list(range(1, p - 1)) for p in ps_d]):
+            if sum(exps) % 2 == 1:
+                tbl = [0j] * d
+                for x in range(1, d):
+                    if math.gcd(x, d) == 1:
+                        ang = sum(2.0 * math.pi * e_i * mp[x % p] / (p - 1) for (p, mp), e_i in zip(dlogs, exps))
+                        tbl[x] = complex(math.cos(ang), math.sin(ang))
+                prim_odd.append(tbl)
+        for z in (20, 100, 500):
+            sig = 1.0 + 1.0 / math.log(z)
+            # Exact finite-product envelope for p < P_max (no ad-hoc fudge constant):
+            # p=2 factor <= 3; 3<=p<=z factor <= exp(1.5*log(p)/(p*log z)); z<p<P_max factor <= exp(p^{-sig}).
+            env_log_trunc = (1.5 / math.log(z)) * sum(math.log(p) / p for p in primes_5k if 3 <= p <= z) + sum(
+                p ** (-sig) for p in primes_5k if p > z
+            )
+            env_trunc = 3.0 * math.exp(env_log_trunc)
+            # Certified infinite prime tail bound for all primes p >= 5003 (all odd):
+            # sum_{p >= 5003} p^{-sig} <= sum_{k >= 2501} (2k+1)^{-sig} <= (1/2) * int_{5001}^infty t^{-sig} dt
+            # = (log z / 2) * 5001^{-1/log z}.
+            tail_ub = (math.log(z) / 2.0) * (5001.0 ** (-1.0 / math.log(z)))
+            env_inf_ub = 3.0 * math.exp(env_log_trunc + tail_ub)
+            for chi in prim_odd:
+                Lz = 1.0 + 0j
+                Lsig_trunc = 1.0 + 0j
+                for p in primes_5k:
+                    if d % p == 0:
+                        continue
+                    cp = chi[p % d]
+                    if p <= z:
+                        Lz /= (1.0 - cp / p)
+                    Lsig_trunc /= (1.0 - cp * (p ** (-sig)))
+                rat_trunc = abs(Lz) / abs(Lsig_trunc)
+                rat_inf_ub = rat_trunc * math.exp(tail_ub)
+                assert rat_trunc <= env_trunc
+                assert rat_inf_ub <= env_inf_ub
+                max_lz_ratio_trunc = max(max_lz_ratio_trunc, rat_trunc)
+                max_lz_ratio_inf_ub = max(max_lz_ratio_inf_ub, rat_inf_ub)
+                lz_cases += 1
+    print(
+        f"  [Wall B lower] Zero-log ratio ({lz_cases} (d,z,chi) cases): "
+        f"truncated (p<{P_max}) max = {max_lz_ratio_trunc:.4f} (<= {math.ceil(max_lz_ratio_trunc * 10000) / 10000:.4f}) <= finite envelope, "
+        f"float64 infinite-tail UB max = {max_lz_ratio_inf_ub:.4f} (<= {math.ceil(max_lz_ratio_inf_ub * 10000) / 10000:.4f}) <= infinite-tail envelope PASS"
+    )
+
+    # (c) Wall B 5/3 upper bound: exact finite DFT of psi_tilde(x/q) & exact conductor local sum
+    dft_max_err = 0.0
+    dft_pts = 0
+    for q in (3, 5, 7, 15, 35):
+        half = (q - 1) // 2
+        for x in range(q):
+            lhs = 0.0 if x == 0 else (x / q - 0.5)
+            rhs = 0j
+            for j in range(-half, half + 1):
+                if j == 0:
+                    continue
+                coeff = (1j / (2.0 * q)) * (math.cos(math.pi * j / q) / math.sin(math.pi * j / q))
+                ang = 2.0 * math.pi * j * x / q
+                rhs += coeff * complex(math.cos(ang), math.sin(ang))
+            dft_max_err = max(dft_max_err, abs(lhs - rhs))
+            dft_pts += 1
+    assert dft_max_err < 1e-13
+    cond_sum_checks = 0
+    for d in (3, 5, 15, 35, 105):
+        ps_d = odd_primes_of(d)
+        divs_d = [e for e in range(1, d + 1) if d % e == 0]
+        lhs_f = Fraction(0, 1)
+        for e in divs_d:
+            f = d // e
+            divs_f = [h for h in range(1, f + 1) if f % h == 0]
+            lhs_f += phi_int(e) * len(divs_f) * sum((Fraction(1, h) for h in divs_f), Fraction(0, 1))
+        rhs_f = Fraction(1, 1)
+        for p in ps_d:
+            rhs_f *= Fraction(p * p + p + 2, p)
+        assert lhs_f == rhs_f
+        cond_sum_checks += 1
+    print(f"  [Wall B upper] Finite sawtooth DFT ({dft_pts} pts, max_err={dft_max_err:.2e}) & conductor local sum ({cond_sum_checks} moduli) EXACT (PASS)")
+
+    # (d) Wall A 35/9 outer coprime-density cancellation & exact divisor majorant
+    outer_checks = 0
+    max_outer_rat = Fraction(0, 1)
+    max_combined_prod = Fraction(0, 1)
+    for ps in ((), (3,), (5,), (5, 7, 11), (7, 13, 23), (3, 5, 7, 11, 13, 17), (3, 5, 7, 11, 13, 17, 19, 23, 29)):
+        m_val = math.prod(ps) if ps else 1
+        g_sum = Fraction(1, 1)
+        dens = Fraction(1, 1)
+        conv_prod = Fraction(2, 1)
+        for p in ps:
+            g_sum *= (Fraction(2, 1) if p == 3 else Fraction(p - 1, p - 2))
+            dens *= Fraction(p - 1, p)
+            if p >= 5:
+                conv_prod *= Fraction((p - 1) ** 2, p * (p - 2))
+        assert g_sum * dens <= conv_prod
+        for D in (16, 64, 256, 512):
+            mass = Fraction(0, 1)
+            maj_sum = Fraction(0, 1)
+            for n in range(D + 1, 2 * D + 1):
+                if n % 2 == 0 or math.gcd(n, m_val) > 1:
+                    continue
+                tmp = n
+                sqf = True
+                u = Fraction(1, 1)
+                maj_n = Fraction(3, 1)
+                p = 3
+                while p * p <= tmp:
+                    if tmp % p == 0:
+                        tmp //= p
+                        if tmp % p == 0:
+                            sqf = False
+                            break
+                        if p >= 5:
+                            u *= Fraction(1, p - 3)
+                            maj_n *= Fraction(p, p - 3)  # = 1 + 3/(p-3)
+                    p += 2
+                if not sqf:
+                    continue
+                if tmp > 1 and tmp >= 5:
+                    u *= Fraction(1, tmp - 3)
+                    maj_n *= Fraction(tmp, tmp - 3)
+                # Pointwise divisor majorant n * u_1(n) <= 3 * sum_{a|n, (a,6m)=1} h_+(a)
+                assert n * u <= maj_n
+                mass += u
+                maj_sum += maj_n / Fraction(D, 1)
+                outer_checks += 1
+            # Also verify the exact re-indexed upper bound from Section 9:
+            # (3/D) * sum_{a <= 2D, (a, 6m)=1} h_+(a) * #{r in (D/a, 2D/a] : (r, m) = 1}
+            rhs_reindexed = Fraction(0, 1)
+            for a in range(1, 2 * D + 1):
+                if a % 2 == 0 or a % 3 == 0 or math.gcd(a, m_val) > 1:
+                    continue
+                tmp_a = a
+                sqf_a = True
+                hp = Fraction(1, 1)
+                p = 5
+                while p * p <= tmp_a:
+                    if tmp_a % p == 0:
+                        tmp_a //= p
+                        if tmp_a % p == 0:
+                            sqf_a = False
+                            break
+                        hp *= Fraction(3, p - 3)
+                    p += 2
+                if not sqf_a:
+                    continue
+                if tmp_a > 1:
+                    hp *= Fraction(3, tmp_a - 3)
+                lo_r = D // a + 1
+                hi_r = (2 * D) // a
+                cnt_r = sum(1 for r in range(lo_r, hi_r + 1) if math.gcd(r, m_val) == 1)
+                rhs_reindexed += hp * Fraction(cnt_r, 1)
+            rhs_reindexed = (Fraction(3, D)) * rhs_reindexed
+            assert mass <= maj_sum <= rhs_reindexed
+            # Explicit verified ceilings on tested finite dyadic ranges
+            assert mass / dens <= Fraction(1, 1)
+            assert g_sum * mass <= conv_prod
+            if mass / dens > max_outer_rat:
+                max_outer_rat = mass / dens
+            if g_sum * mass > max_combined_prod:
+                max_combined_prod = g_sum * mass
+    print(
+        f"  [Wall A 35/9] Outer coprime-density cancellation, exact majorant n*u_1(n)<=3*sum h_+(a), "
+        f"& dyadic bounds ({outer_checks} exact Fraction terms, max mass/density = {float(max_outer_rat):.4f} <= 1, "
+        f"max g_sum*mass = {float(max_combined_prod):.4f} <= conv_prod) PASS"
+    )
+
+
 def main():
     args = sys.argv[1:]
     skip_primes = "--skip-primes" in args
@@ -2095,6 +2369,7 @@ def main():
     verify_quadratic_primorial_and_transfer_op()
     verify_three_wall_breakthroughs()
     verify_four_phase_breakthroughs()
+    verify_v190_upgrades()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")
