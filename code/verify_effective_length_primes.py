@@ -28,6 +28,13 @@ Reproducible verifier for:
    Fraction arithmetic), exact finite Bonferroni alternating binomial inequalities (0 <= n <= 20,
    0 <= R <= 10), and non-periodic actual z-rough integer check (z = 29, X = 300,000, P(29) ~ 6.47e9 >> X)
    matching Sigma_3^{(29)}(h) across all even h in [2, 28].
+1f. Numerical consistency checks for v1.6.0 quadratic primorial growth (Theorem 2.10(2c)) and
+   exact external-prime transfer operator (Proposition 2.8(3)): exhaustive CRT frequency-counting
+   fibre & character-selection check (p in {11, 13, 17, 19}, A = 4, 1,296 vectors), mixed-block
+   coprime annihilation (s = 11, t = 2^61 - 1, 314 nonunit candidates -> 0 unit solutions),
+   exact Fejer diagonal GCD sum G_Q(v) vs I(v)*Q/phi(Q) (Q up to 15,015, v in {pi, 2*pi, 4*pi}),
+   and exact Fraction wheel check of the 2-term transfer operator T_q on P in {6, 30} plus
+   finite external-prime evolution at P_5 = 2,310 up to q <= 9,973.
 2. Exact 3D inclusion-exclusion kernel identity for E_2(2m) (truncated odd-prime product p <= 500)
    and truncated-Euler (p <= 10,000) m=3 factorial cumulant check (h <= 84).
 3. Empirical real-prime verification at 10^10 and 10^11 (W2_1e10_cond_interior.csv,
@@ -819,6 +826,243 @@ def verify_short_interval_and_sieve_bridge():
     print(f"  Actual 29-rough integers (X=300,000, P(29)=6.47e9 >> X, 2<=h<=28): max_rel_err={max_rel_err:.5f} PASS")
 
 
+def verify_quadratic_primorial_and_transfer_op():
+    print("\n=== [1f] v1.6.0 Quadratic Primorial Growth & Transfer Operator Checks (Thm 2.10(2c), Prop 2.8(3)) ===")
+    import itertools
+
+    def phase(x):
+        return cmath.exp(2j * math.pi * x)
+
+    # (a) Exhaustive CRT frequency-counting fibre & primitive odd character-selection identity
+    primes_crt = (11, 13, 17, 19)
+    A_crt = 4
+    d_crt = math.prod(primes_crt)
+    freqs = tuple(u for u in range(1 - A_crt, A_crt) if u != 0)
+    dlogs = {}
+    for p in primes_crt:
+        for g in range(2, p):
+            tbl = {pow(g, i, p): i for i in range(p - 1)}
+            if len(tbl) == p - 1:
+                dlogs[p] = tbl
+                break
+
+    def nonprinc_sum(ratio, p, twist):
+        idx = dlogs[p][ratio]
+        return sum((-1 if twist and (k % 2) else 1) * phase(k * idx / (p - 1)) for k in range(1, p - 1))
+
+    def prim_odd_sum(left, right):
+        if math.gcd(left * right, d_crt) != 1:
+            return 0j
+        rat = (right * pow(left, -1, d_crt)) % d_crt
+        plain = math.prod(nonprinc_sum(rat % p, p, False) for p in primes_crt)
+        twisted = math.prod(nonprinc_sum(rat % p, p, True) for p in primes_crt)
+        return (plain - twisted) / 2
+
+    loc_w = {p: {u: (1 - abs(u) / A_crt) * phase(-u * (p // 8) / p) for u in freqs} for p in primes_crt}
+    loc_sum = {p: sum(loc_w[p].values()) for p in primes_crt}
+    loc_l1 = {p: sum(abs(v) for v in loc_w[p].values()) for p in primes_crt}
+    inv_freq = {p: {u % p: u for u in freqs} for p in primes_crt}
+    vecs = []
+    for fvec in itertools.product(freqs, repeat=len(primes_crt)):
+        num = sum(u * (d_crt // p) for u, p in zip(fvec, primes_crt))
+        w = math.prod(loc_w[p][u] for u, p in zip(fvec, primes_crt))
+        assert math.gcd(num, d_crt) == 1
+        vecs.append((num, w))
+    subsets_crt = [
+        sub for r in range(len(primes_crt) + 1) for sub in itertools.combinations(primes_crt, r)
+    ]
+    for inc in subsets_crt:
+        om = tuple(p for p in primes_crt if p not in inc)
+        e_mod = math.prod(inc) if inc else 1
+        hist = {}
+        for num, _ in vecs:
+            hist[num % e_mod] = hist.get(num % e_mod, 0) + 1
+        assert len(hist) == len(freqs) ** len(inc)
+        assert all(cnt == len(freqs) ** len(om) for cnt in hist.values())
+    max_sel_err = 0.0
+    tri_bound = math.prod((p - 1) + loc_l1[p] for p in primes_crt)
+    for nr, m2 in [(1, 2), (3, 5), (5, 9), (11, 1)]:
+        direct = sum(w * prim_odd_sum(m2, nr * num) for num, w in vecs)
+        if math.gcd(nr * m2, d_crt) != 1:
+            assert direct == 0j
+            continue
+        selected = 0j
+        for inc in subsets_crt:
+            if not inc:
+                continue
+            om = tuple(p for p in primes_crt if p not in inc)
+            coeff = ((-1) ** len(om)) * math.prod(p - 1 for p in inc) / 2.0
+            for sgn in (-1, 1):
+                term = math.prod(loc_sum[p] for p in om)
+                for p in inc:
+                    res = (sgn * m2 * pow(nr * (d_crt // p), -1, p)) % p
+                    u_val = inv_freq[p].get(res)
+                    if u_val is None:
+                        term = 0j
+                        break
+                    term *= loc_w[p][u_val]
+                selected += sgn * coeff * term
+        max_sel_err = max(max_sel_err, abs(direct - selected))
+        assert abs(selected) <= tri_bound + 1e-9
+    assert max_sel_err < 1e-10
+    print(f"  CRT frequency-counting fibres & character selection (d=46189, 1296 vecs): max_err={max_sel_err:.2e} PASS")
+
+    # (b) Mixed-block coprime annihilation (s = 11, t = 2^61 - 1, Q_high = 15, A_high = 60)
+    s_mix = 11
+    t_mix = (1 << 61) - 1
+    d_mix = s_mix * t_mix
+    Q_hi = 15
+    A_hi = 60
+    high_b = int(round((d_mix ** 2) ** (1.0 / 3.0)))
+    while (high_b + 1) ** 3 <= d_mix ** 2:
+        high_b += 1
+    while high_b ** 3 > d_mix ** 2:
+        high_b -= 1
+    split_mix = t_mix // (2 * 2 * A_hi * s_mix)
+    inv_Qhi = pow(Q_hi, -1, t_mix)
+    nr_samples = [x for x in [1, 3, 5, 15, 17, 30, 31, split_mix - 1, split_mix] if math.gcd(x, d_mix) == 1]
+    in_range_cnt = 0
+    unit_cnt = 0
+    for u_hi in range(1 - A_hi, A_hi):
+        if u_hi == 0:
+            continue
+        n_full = Q_hi * t_mix + s_mix * u_hi
+        for nr in nr_samples:
+            for sgn in (-1, 1):
+                rhs = sgn * nr * s_mix * u_hi
+                assert 2 * abs(rhs) < t_mix
+                b_val = (sgn * nr * n_full * inv_Qhi) % t_mix
+                if 1 <= b_val <= high_b:
+                    in_range_cnt += 1
+                    assert Q_hi * b_val == rhs and math.gcd(b_val, d_mix) == s_mix
+                    if math.gcd(nr * b_val, d_mix) == 1:
+                        unit_cnt += 1
+    assert in_range_cnt == 314 and unit_cnt == 0
+    print(f"  Mixed-block coprime annihilation (s=11, t=2^61-1): {in_range_cnt} candidates -> {unit_cnt} unit solutions EXACT")
+
+    # (c) Exact Fejer diagonal GCD sum G_Q(v) vs I(v) * Q / phi(Q)
+    def diag_I(v):
+        term = v
+        acc = v
+        for j in range(100):
+            term *= -(v ** 2) * (2 * j + 1) / (((2 * j + 3) ** 2) * (2 * j + 2))
+            acc += term
+            if abs(term) < 1e-18:
+                break
+        return acc - (1.0 - math.cos(v)) / v
+
+    def simp_I(v):
+        n_pan = 2048
+        h_step = 1.0 / n_pan
+        tot = v  # integrand at 0 is v, at 1 is 0
+        for j in range(1, n_pan):
+            t_val = j * h_step
+            val = (1.0 - t_val) * math.sin(v * t_val) / t_val
+            tot += (4.0 if j % 2 else 2.0) * val
+        return tot * h_step / 3.0
+
+    q_list = (3, 5, 7, 11, 13)
+    res_pi = []
+    for mult in (1, 2, 4):
+        v_val = mult * math.pi
+        Iv = diag_I(v_val)
+        assert abs(Iv - simp_I(v_val)) < 1e-10
+        univ_bnd = (v_val / 2.0 + (v_val ** 2) / 16.0) * math.exp(math.pi ** 2 / 12.0)
+        for cnt in range(1, len(q_list) + 1):
+            facs = q_list[:cnt]
+            Qv = math.prod(facs)
+            ratio = math.prod(q / (q - 1.0) for q in facs)
+            divs = {}
+            for sz in range(len(facs) + 1):
+                for comb in itertools.combinations(facs, sz):
+                    c_val = math.prod(comb) if comb else 1
+                    divs[c_val] = math.prod(q / ((q - 1.0) ** 2) for q in comb) if comb else 1.0
+            grouped = sum(
+                kap * sum((1.0 - a / (4.0 * c_val)) * math.sin(v_val * a / (4.0 * c_val)) / a
+                          for a in range(1, 4 * c_val) if math.gcd(a, c_val) == 1)
+                for c_val, kap in divs.items()
+            )
+            if Qv <= 1155:
+                direct_g = sum(
+                    divs[Qv // math.gcd(Qv, u)]
+                    * (1.0 - u / (4.0 * Qv))
+                    * math.sin(v_val * u / (4.0 * Qv))
+                    / (u // math.gcd(Qv, u))
+                    for u in range(1, 4 * Qv)
+                )
+                assert abs(grouped - direct_g) < 1e-12
+            resid = grouped - ratio * Iv
+            assert abs(resid) < univ_bnd
+            if mult == 1 and Qv in (3, 15015):
+                res_pi.append((Qv, resid))
+    print(
+        f"  Fejer diagonal G_Q(v) - I(v)*Q/phi(Q) (Q<=15015, v in {{pi,2pi,4pi}}): "
+        + ", ".join(f"Q={q}:{r:+.6f}" for q, r in res_pi)
+        + " PASS"
+    )
+
+    # (d) Exact Fraction wheel check of 2-term external-prime transfer operator T_q (Prop 2.8(3))
+    def exact_wheel(mod_val):
+        unit = [math.gcd(a, mod_val) == 1 for a in range(mod_val)]
+        reduced = [a for a, ok in enumerate(unit) if ok]
+        pref = [0]
+        for ok in unit * 2:
+            pref.append(pref[-1] + (1 if ok else 0))
+        scale = Fraction(mod_val, len(reduced))
+        out = [Fraction(0)]
+        for h in range(2, mod_val, 2):
+            adm = [a for a in reduced if unit[(a + h) % mod_val]]
+            cnt = sum(pref[a + h] - pref[a + 1] for a in adm)
+            out.append(scale * (Fraction(cnt, len(adm)) + 1) - h)
+        return out
+
+    for base_ps, ext_ps in [([3, 5], [7]), ([3], [5, 7])]:
+        n_w = math.prod(base_ps)
+        wave = exact_wheel(2 * n_w)
+        assert wave[1] == Fraction(2 * n_w, math.prod(p - 1 for p in base_ps)) - 2
+        for q in ext_ps:
+            inv_q = pow(q, -1, n_w)
+            cq = Fraction(q * (q - 2), (q - 1) ** 2)
+            wave = [cq * (wave[m] + wave[(inv_q * m) % n_w] / (q - 2)) for m in range(n_w)]
+        ext_prod = math.prod(ext_ps)
+        lifted = exact_wheel(2 * n_w * ext_prod)
+        fiber_means = [sum(lifted[m::n_w], Fraction(0)) / ext_prod for m in range(n_w)]
+        assert wave == fiber_means
+    # Pure-stdlib evolution of T_q on P_5 = 2310 up to q <= 9973
+    base11 = (3, 5, 7, 11)
+    n11 = math.prod(base11)
+    vals11 = [0.0] * n11
+    endpt11 = (2 * n11) / math.prod(p - 1 for p in base11)
+    for m in range(1, n11 // 2 + 1):
+        s_w = 0.0
+        for j in range(1, m):
+            w = 2.0
+            for p in base11:
+                hp = m % p
+                jp = j % p
+                ep = 1 if hp == 0 else 2
+                dist = ep + (1 if (jp != 0 and jp != hp) else 0)
+                w *= p * (p - dist) / ((p - 1.0) * (p - ep))
+            s_w += w
+        vals11[m] = s_w - 2.0 * m + endpt11
+        vals11[n11 - m] = -vals11[m]
+    sieve_q = bytearray(10000)
+    prod_c = 1.0
+    for q in range(2, 10000):
+        if not sieve_q[q]:
+            if q * q < 10000:
+                sieve_q[q * q :: q] = b"\x01" * ((9999 - q * q) // q + 1)
+            if q > 11:
+                inv_q = pow(q, -1, n11)
+                cq = q * (q - 2.0) / ((q - 1.0) ** 2)
+                inv_qm2 = 1.0 / (q - 2.0)
+                vals11 = [cq * (vals11[m] + vals11[(inv_q * m) % n11] * inv_qm2) for m in range(n11)]
+                prod_c *= cq
+    E_11 = vals11[1] - (endpt11 - 2.0) * prod_c
+    assert abs(vals11[1] - 2.69619) < 1e-4 and abs(E_11 - (-0.04737)) < 1e-4
+    print(f"  External-prime transfer operator T_q (exact wheel P=6,30 + P_5=2310 to q<=9973): V(1)={vals11[1]:.6f}, E={E_11:+.6f} PASS")
+
+
 def verify_kernel_and_third_cumulant():
     print("\n=== [2] Exact 3D Inclusion-Exclusion Kernel Identity & m=3 Cumulant Check ===")
     # Use truncated odd-prime Euler product (p <= 500) to verify the exact finite algebraic
@@ -1115,6 +1359,7 @@ def main():
     verify_unboundedness_theorem()
     verify_frontier_bounds()
     verify_short_interval_and_sieve_bridge()
+    verify_quadratic_primorial_and_transfer_op()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")

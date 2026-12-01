@@ -106,3 +106,9 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.boundary_euler_collapse_p
 #print axioms SingularSeries.cm5_quadratic_ratio
 #print axioms SingularSeries.bonferroni_even_odd_bounds
+#print axioms SingularSeries.freq_counting_product_identity
+#print axioms SingularSeries.freq_counting_local_bound
+#print axioms SingularSeries.mixed_conductor_coprime_zero
+#print axioms SingularSeries.diagonal_tau_euler_factor
+#print axioms SingularSeries.external_prime_transfer_factor
+#print axioms SingularSeries.multiblock_riemann_sum_identity

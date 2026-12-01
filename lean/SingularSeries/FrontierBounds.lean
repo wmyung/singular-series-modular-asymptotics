@@ -614,4 +614,97 @@ theorem bonferroni_even_odd_bounds (n R : ℕ) :
       rw [heven, one_mul]
       exact Nat.cast_nonneg _
 
+/-!
+## 5. Quadratic Primorial Lower Bound (`v1.6.0`: CRT Frequency Counting, Mixed-Block Annihilation,
+Exact Diagonal Error Product, and External-Prime Transfer Operator)
+-/
+
+/-- Exact finite subset-product factorization for the CRT frequency-counting lemma
+(Theorem 2.10(2c)): for any finite set of primes `F` and coordinate-dependent bandwidths `A : ℕ → ℝ`,
+`∑_{S ⊆ F} (∏_{p ∈ S} (p - 1)) * (∏_{p ∈ F \ S} (2 A(p))) = ∏_{p ∈ F} ((p - 1) + 2 A(p))`. -/
+theorem freq_counting_product_identity (F : Finset ℕ) (A : ℕ → ℝ) :
+    (∑ S ∈ F.powerset, (∏ p ∈ S, ((p : ℝ) - 1)) * (∏ p ∈ F \ S, (2 * A p))) =
+      ∏ p ∈ F, (((p : ℝ) - 1) + 2 * A p) := by
+  rw [Finset.prod_add]
+
+/-- Exact local prime bound for the CRT frequency-counting lemma (Theorem 2.10(2c)):
+for every real `p ≥ 7` and `2 A ≤ p`,
+`p * (p - 1 + 2 A) / ((p - 1)² * (p - 2)) ≤ 4 / p`. -/
+theorem freq_counting_local_bound (p A : ℝ) (hp : 7 ≤ p) (hA : 2 * A ≤ p) :
+    p * (p - 1 + 2 * A) / ((p - 1) ^ 2 * (p - 2)) ≤ 4 / p := by
+  have hp0 : 0 < p := by linarith
+  have h1 : 0 < p - 1 := by linarith
+  have h2 : 0 < p - 2 := by linarith
+  have hden : 0 < (p - 1) ^ 2 * (p - 2) := mul_pos (pow_pos h1 2) h2
+  rw [div_le_div_iff₀ hden hp0]
+  have hstep1 : p * (p - 1 + 2 * A) * p ≤ p * (2 * p - 1) * p := by nlinarith
+  have hstep2 : p * (2 * p - 1) * p ≤ 4 * ((p - 1) ^ 2 * (p - 2)) := by
+    have hpoly : 0 ≤ 2 * (p - 7) ^ 3 + 27 * (p - 7) ^ 2 + 104 * (p - 7) + 83 := by
+      have hp7 : 0 ≤ p - 7 := by linarith
+      nlinarith [sq_nonneg (p - 7)]
+    linarith
+  exact le_trans hstep1 hstep2
+
+/-- Exact mixed-conductor annihilation in the small-`nr` regime (Theorem 2.10(2c)):
+if `s > 1` is coprime to `Q * b` and `Q * b = ± (n * r * s * N_t)`, then no integer solution exists. -/
+theorem mixed_conductor_coprime_zero (s Q b n r Nt : ℤ)
+    (hs : 1 < s) (hcop : IsCoprime (Q * b) s)
+    (heq : Q * b = n * r * s * Nt ∨ Q * b = -(n * r * s * Nt)) : False := by
+  have hdvd : s ∣ Q * b := by
+    rcases heq with h | h
+    · exact ⟨n * r * Nt, by linarith⟩
+    · exact ⟨-(n * r * Nt), by linarith⟩
+  have hunit : IsUnit s := by
+    rcases hcop with ⟨u, v, huv⟩
+    rcases hdvd with ⟨k, hk⟩
+    rw [hk] at huv
+    exact isUnit_of_mul_eq_one s (u * k + v) (by linarith)
+  have habs : s = 1 ∨ s = -1 := Int.isUnit_iff.mp hunit
+  omega
+
+/-- Exact local Euler factor of the Möbius–Riemann error product in the single-prime Fejér diagonal
+sum `G_Q(v)` (Theorem 2.10(2c)): `1 + (q / (q - 1)²) * (2 / q) = 1 + 2 / (q - 1)²`. -/
+theorem diagonal_tau_euler_factor (q : ℝ) (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+    1 + (q / (q - 1) ^ 2) * (2 / q) = 1 + 2 / (q - 1) ^ 2 := by
+  have h1 : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
+  field_simp [hq0, h1]
+  ring
+
+/-- Exact algebraic factorization powering the 2-term external-prime transfer operator `T_q`
+on all residues modulo `M_odd` (Proposition 2.8(3)):
+`(1 - χ / q)⁻¹ * (1 - (1 - χ)² / (q - 1)²) = (1 - 1 / (q - 1)²) * (1 + χ / (q - 2))`. -/
+theorem external_prime_transfer_factor (q χ : ℂ)
+    (hq0 : q ≠ 0) (hq1 : q ≠ 1) (hq2 : q ≠ 2) (hqχ : q - χ ≠ 0) :
+    (1 - χ / q)⁻¹ * (1 - (1 - χ) ^ 2 / (q - 1) ^ 2) =
+      (1 - 1 / (q - 1) ^ 2) * (1 + χ / (q - 2)) := by
+  have h1 : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
+  have h2 : q - 2 ≠ 0 := sub_ne_zero.mpr hq2
+  have hqχ' : 1 - χ / q ≠ 0 := by
+    intro h
+    apply hqχ
+    have hmul : q * (1 - χ / q) = 0 := by rw [h, mul_zero]
+    field_simp [hq0] at hmul
+    exact hmul
+  field_simp [hq0, h1, h2, hqχ']
+  ring
+
+/-- Exact closed-form multi-block Riemann sum giving the sharp leading constant `e^γ / 2`
+in Theorem 2.10(2c): for every `J ≥ 1`, `∑_{j=2}^{J} (j - 1) = J * (J - 1) / 2`. -/
+theorem multiblock_riemann_sum_identity (J : ℕ) (hJ : 1 ≤ J) :
+    (∑ j ∈ Finset.Icc 2 J, ((j : ℝ) - 1)) = (J : ℝ) * ((J : ℝ) - 1) / 2 := by
+  induction J, hJ using Nat.le_induction with
+  | base =>
+    simp
+  | succ k hk ih =>
+    have hsplit : Finset.Icc 2 (k + 1) = insert (k + 1) (Finset.Icc 2 k) := by
+      ext x
+      simp only [Finset.mem_Icc, Finset.mem_insert]
+      omega
+    have hnotmem : k + 1 ∉ Finset.Icc 2 k := by
+      simp only [Finset.mem_Icc]
+      omega
+    rw [hsplit, Finset.sum_insert hnotmem, ih]
+    push_cast
+    ring
+
 end SingularSeries

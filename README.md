@@ -24,10 +24,10 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
    exact cancellation of the $O(h^{m-1})$ modular bias in the conditional cumulant $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m$, and the unconditional residue-class asymptotic $\binom{m}{2} - \binom{m+1}{2}(\gamma + \log(2\pi)) + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}(X^{-1/2+\varepsilon})$ for all $m \ge 1$.
 3. **Certified Cross-Prime Rank Inversions (Corollary 2.6):**
    Using 60-digit directed-rounding interval arithmetic (`code/certify_corollary23.py`), we certify the strict rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$, driven by exact $q=3$ vanishing for $(\cdot/7)$), and all $15$ even classes modulo $30$ (governed by the $\mathbb{Q}(\sqrt{-15})$ Kronecker symbol, $h(-15) = 2$, $c_{15} \in [0.411748, 0.411765]$).
-4. **Unconditional Super-$\log\log p_k$ Extremal Primorial Growth & Pointwise Unboundedness (Theorem 2.10, Section 8):**
-   Via an explicit single-prime sine-wave product probability measure $\mu_p(2m) = p^{-1}(1 + \sin(2\pi m/p))$ (Subsection 8.1) and a **band-limited dilated Fejér product probability measure** $\nu_p(2m) = \frac{1}{pA}\bigl|\sum_{b=0}^{A-1} e(b(\overline{Q}m - m_0)/p)\bigr|^2$ aligned with an auxiliary odd primorial $Q = \prod_{3 \le q \le y} q$ (Subsection 8.2), combined with generalized CRT Gauss-sum factorization, the functional equation of $L(s, \chi)$, Pólya–Vinogradov truncation, a uniform AM–GM shifted reciprocal bound, and martingale consistency (Corollary 2.5(3)), we break the $\log\log p_k$ barrier unconditionally along primorials $P_k = \prod_{p \le p_k} p$:
-   $$\max_{\substack{0 \le r < P_k \\ 2 \mid r}} \Delta_{P_k}^*(r) = -\min_{\substack{0 \le r < P_k \\ 2 \mid r}} \Delta_{P_k}^*(r) \ge \left(\frac{e^\gamma}{3\sqrt{2}\,\pi} - o(1)\right)(\log\log p_k)(\log\log\log p_k) \longrightarrow +\infty,$$
-   deducing unconditionally the two-sided pointwise unboundedness $\limsup_{2 \mid h} R(h) = +\infty$ and $\liminf_{2 \mid h} R(h) = -\infty$ for $R(h) := \Sigma_3(h) - h + \log h + \gamma + \log(2\pi)$ as well as super-$\log\log p_k$ primorial divergence of the Channel-2 secondary oscillation.
+4. **Unconditional Quadratic Double-Logarithmic Extremal Primorial Growth & Pointwise Unboundedness (Theorem 2.10, Proposition 2.8(3), Section 8):**
+   Progressing from a single-prime sine-wave product measure (Subsection 8.1, $\Omega(\log\log p_k)$) and a single-scale band-limited dilated Fejér product measure (Subsection 8.2, $\Omega((\log\log p_k)(\log\log\log p_k))$) to **CRT frequency counting** (reversing the summation order to eliminate the bandwidth $A$ from high-degree conductors $m > K$), **mixed-block coprime annihilation** ($d = st$ with $\gcd(Q_j b, s) = 1$), exact full-diagonal Fejér GCD sums $G_Q(v) = I(v)\frac{Q}{\varphi(Q)} + O_v(1)$, and **multi-block prime partitioning** $X_j = \exp(\exp(j T / J))$ (Subsection 8.3), combined with martingale consistency (Corollary 2.5(3)), we prove unconditionally along primorials $P_k = \prod_{p \le p_k} p$:
+   $$\liminf_{k \to \infty}\frac{\displaystyle\max_{0 \le r < P_k,\, 2 \mid r} \Delta_{P_k}^*(r)}{(\log\log p_k)^2} = \liminf_{k \to \infty}\frac{-\displaystyle\min_{0 \le r < P_k,\, 2 \mid r} \Delta_{P_k}^*(r)}{(\log\log p_k)^2} \ge \frac{e^\gamma}{2},$$
+   deducing unconditionally the two-sided pointwise unboundedness $\limsup_{2 \mid h} R(h) = +\infty$ and $\liminf_{2 \mid h} R(h) = -\infty$ for $R(h) := \Sigma_3(h) - h + \log h + \gamma + \log(2\pi)$ as well as $(\log\log p_k)^2$ primorial divergence of the Channel-2 secondary oscillation. In addition, **Proposition 2.8(3)** establishes the exact 2-term external-prime transfer operator $(T_q V)(m) = c_q(V(m) + V(q^{-1}m)/(q - 2))$ ($c_q = 1 - (q-1)^{-2}$) and its Bernoulli-walk limit $\lim_{z \to \infty} V_z(m) = \Delta_M^*(2m)$ starting from $V_0(m) = W_M(2m)$.
 5. **Exact 2D Shifted-Divisor Reciprocity & Sharpened Pointwise Bound at the 2D Korobov–Vinogradov Frontier (Theorem 2.11, Section 9):**
    Combining an exact 2D shifted-divisor reciprocity identity $\#\{1 \le y < m : d_1 \mid y,\; d_2 \mid (m - y)\} = \frac{m}{d_1 d_2} - \widetilde{\psi}_1(m\overline{d_1}/d_2) - \widetilde{\psi}_1(m\overline{d_2}/d_1)$ (machine-checked in Lean 4) with Vaaler extremal trigonometric polynomials, a unified Möbius–Dirichlet $\sigma = 1/\log\log m$ Rankin sieve, incomplete Weil Kloosterman bounds, van der Corput $q$-th derivative tests ($q \in \{2,3,4,5\}$), and Vinogradov's exponential-sum estimate, we break past the elementary $O((\log h)^2)$ pointwise barrier unconditionally for every even $h \ge 4$:
    $$\Sigma_3(h) = h + O\!\left((\log h)^{4/3}(\log\log h)^{5/3}\right).$$
@@ -37,9 +37,9 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
 7. **Four-Point 3D Harmonic Structure, Unconditional Channel Asymptotics, Channel-2 Modular Sign Reversal, and Effective-Length Law (Section 7):**
    Unconditionally establishes the all-order Dirichlet-character expansion of $f_{m+2,p}$, the exact 6-case 3D joint additive DFT & 15-term $\Pi_4$ Möbius expansion of $g_p$, the Universal Factorization Identity $\sum_b \widehat{g}_p(a,b,c) = \frac{p}{p-1}\widehat{f}_p(a,c)$, twisted Channel-2 factorization and shifted character-expansion laws, exact closed-form marginals $M_{1,p}, M_{2,p}, M_{3,p}$, a finite 3D inclusion–exclusion kernel identity for $E_2(2m)$, the unconditional 3-channel global Laplace singularity $\bigl(\frac{3}{4}+\frac{3}{4}+\frac{1}{2}\bigr)(\log(1/s))^2/s = 2(\log(1/s))^2/s$ (via de la Bretèche 2026 + Mellin contour analysis), and an unconditional $L^2$ bound for the 1D pair-sum remainder (Theorems 7.1 and 7.2). Moreover, **independently of de la Bretèche (2026)**, proves unconditionally for **every** even modulus $M \ge 2$ and every even residue $r \pmod M$ the exact Channel-2 modular sign-reversal law (Theorem 7.3):
    $$\mathcal{C}_2(s; M, r) = \frac{1}{2}\,\frac{(\log(1/s))^2}{s} + \bigl(c_2 - \Delta_M^*(r)\bigr)\frac{\log(1/s)}{s} + O_M\!\left(\frac{1}{s}\right),$$
-   establishing prime-power invariance, identical vanishing of all even $O(\log(1/s)/s)$ shifts, certified reversed cross-prime rank inversions modulo $10$, $14$, and $30$ on Channel 2, and super-$\log\log p_k$ primorial divergence (via Theorem 2.10(2)(b)). Formulates the conjectured Universal Effective-Length Law for conditional cumulants (Conjecture 7.4), corroborated numerically up to $h = 14{,}578$ and in real prime-gap data at $10^{10}$ and $10^{11}$.
+   establishing prime-power invariance, identical vanishing of all even $O(\log(1/s)/s)$ shifts, certified reversed cross-prime rank inversions modulo $10$, $14$, and $30$ on Channel 2, and $(\log\log p_k)^2$ primorial divergence (via Theorem 2.10(2)(c)). Formulates the conjectured Universal Effective-Length Law for conditional cumulants (Conjecture 7.4), corroborated numerically up to $h = 14{,}578$ and in real prime-gap data at $10^{10}$ and $10^{11}$.
 8. **Partial Lean 4 Formalization (`lean/SingularSeries/`):**
-   83 exported `theorem` declarations across 8 modules, verified via `lake build` and `#print axioms` with zero `sorry`, zero `admit`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See [`lean/README.md`](lean/README.md) for the exact scope boundary distinguishing unconditionally formalized theorems, conditional/abstract templates, and analytic proofs remaining in the LaTeX manuscript.
+   89 exported `theorem` declarations across 8 modules, verified via `lake build` and `#print axioms` with zero `sorry`, zero `admit`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See [`lean/README.md`](lean/README.md) for the exact scope boundary distinguishing unconditionally formalized theorems, conditional/abstract templates, and analytic proofs remaining in the LaTeX manuscript.
 
 ---
 
@@ -48,14 +48,14 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
 ```text
 .
 ├── paper/
-│   ├── sigma3_dirichlet_asymptotics.tex   # Full LaTeX source (74 pages)
+│   ├── sigma3_dirichlet_asymptotics.tex   # Full LaTeX source (79 pages)
 │   └── sigma3_dirichlet_asymptotics.pdf   # Compiled PDF preprint
 ├── lean/
 │   ├── README.md                          # Exact module/theorem map & scope boundary
 │   ├── lean-toolchain                     # leanprover/lean4:v4.20.0
 │   ├── lakefile.toml / lake-manifest.json # Pinned Mathlib v4.20.0
 │   ├── SingularSeries.lean                # Root library module
-│   ├── AxiomCheck.lean                    # #print axioms audit for all 83 theorems
+│   ├── AxiomCheck.lean                    # #print axioms audit for all 89 theorems
 │   └── SingularSeries/
 │       ├── HigherDFT.lean                 # Proposition 2.9(1)–(3) (incl. p = 2)
 │       ├── LocalFactors.lean              # Theorem 2.1(1)–(2) (incl. p = 2 & 2D DFT) + Thm 2.1(3) E_joint/W_joint mirror
@@ -64,7 +64,7 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
 │       ├── Theorem23Assembly.lean         # Conditional algebraic/finite-average assembly & binomial remainder (m >= 2)
 │       ├── FourPointDFT.lean              # Theorem 7.1(1)–(5), conditional IE identity of Thm 7.2(1), & twisted laws of Thm 7.3(1)
 │       ├── Unboundedness.lean             # Theorem 2.10 & Section 8.1 finite/elementary ingredients + abstract martingale_max_mono
-│       └── FrontierBounds.lean            # Thm 2.10(2b) Fejer/Q-Euler, Thm 2.11 2D reciprocity, Thm 2.12–2.13 Raabe/Euler/Bonferroni
+│       └── FrontierBounds.lean            # Thm 2.10(2b-c) Fejer/CRT/mixed-block, Prop 2.8(3) T_q, Thm 2.11 2D reciprocity, Thm 2.12–2.13
 ├── code/
 │   ├── Makefile                           # Builds all C verifiers
 │   ├── certify_corollary23.py             # 60-digit directed-rounding interval certifier (Corollary 2.6)
@@ -73,7 +73,7 @@ This archive contains the preprint manuscript, reproducible C/Python verificatio
 │   ├── verify_sigma5_theorem.c            # Theorem 2.3 (m = 3, k = 5) verification
 │   ├── verify_scale_extension.c           # Segmented-sieve prime-gap experiments up to 1.003e12 (Section 11)
 │   ├── probe_d2_exact.c                   # Truncated-Euler probe of D_2(h) - R_2(h) up to h = 14,578 (Section 7.4)
-│   └── verify_effective_length_primes.py  # 3D DFT / Mobius / IE, Thm 2.10–2.13 & z-rough checks, m = 3 cumulants, & real-prime checks
+│   └── verify_effective_length_primes.py  # 3D DFT / Mobius / IE, Thm 2.10–2.13 & Prop 2.8(3) checks, m = 3 cumulants, & real-prime checks
 ├── CITATION.cff
 ├── .zenodo.json
 └── LICENSE
@@ -98,7 +98,7 @@ make all
 python3 verify_effective_length_primes.py --skip-primes
 ```
 
-### 3. Lean 4 Formalization (83 Theorems, Zero `sorry`)
+### 3. Lean 4 Formalization (89 Theorems, Zero `sorry`)
 Requires [`elan`](https://github.com/leanprover/elan) (which automatically fetches Lean `v4.20.0` from `lean-toolchain`):
 ```bash
 cd lean
