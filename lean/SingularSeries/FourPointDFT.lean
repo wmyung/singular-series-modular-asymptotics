@@ -821,6 +821,30 @@ theorem g4Local_dft_axis_0b0 {p : ℕ} (b : ZMod p) :
   unfold g4Hat
   by_cases hb : b = 0 <;> simp [hb]
 
+/-- **Exact Additive Resonance-Plane Matching (`b = a + c`)** (Theorem 7.4(1)):
+    For every modulus `p` and all `a, c : ZMod p`, `\widehat{g}_p(a, a + c, c) = \widehat{g}_p(a, 0, c)`.
+    This collapses the complete additive resonance plane `β = α + γ` of the 3D kernel
+    to the translated second marginal `M₂`. -/
+theorem g4Local_dft_additive_plane {p : ℕ} (a c : ZMod p) :
+    g4Hat p a (a + c) c = g4Hat p a 0 c := by
+  unfold g4Hat
+  by_cases ha : a = 0
+  · subst ha
+    by_cases hc : c = 0 <;> simp [hc]
+  · by_cases hc : c = 0
+    · subst hc; simp [ha]
+    · by_cases hac : a = c
+      · subst hac; simp [ha]
+      · have haca : a + c ≠ a := by
+          intro h; apply hc
+          have := congr_arg (fun x => x - a) h
+          simpa using this
+        have hacc : a + c ≠ c := by
+          intro h; apply ha
+          have := congr_arg (fun x => x - c) h
+          simpa using this
+        simp [ha, hc, hac, haca, hacc, Ne.symm ha, Ne.symm hc]
+
 /-- **Universal Factorization Identity**:
     For every odd prime `p ≥ 3` and all `a, c : ZMod p`,
     `∑_{b : ZMod p} \widehat{g}_p(a, b, c) = (p / (p - 1)) · \widehat{f}_{3,p}(a, c)`. -/

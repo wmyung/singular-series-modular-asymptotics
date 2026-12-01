@@ -1349,6 +1349,395 @@ def verify_real_primes(results_dir):
         print(f"    Pointwise Pearson r(U2_emp, U2_pred) over h in [120, 1050]: r = {corr:.4f}")
 
 
+def verify_three_wall_breakthroughs():
+    print("\n=== [1g] Three-Wall Breakthroughs (Theorem 2.10(4), Theorem 2.11(2)-(3), Theorem 7.4) ===")
+
+    # (a) Wall A: 2D congruence-lattice packing bound |Gamma_lam cap D| <= 16 A B / M
+    max_lat_ratio = 0.0
+    lat_2d_cases = 0
+    for M in (15, 35, 77, 105):
+        for A, B in ((5, 4), (9, 6), (14, 9)):
+            for lam in range(1, M):
+                pts = []
+                for u in range(-A, A + 1):
+                    # v ≡ lam * u (mod M), |v| <= B
+                    r0 = (lam * u) % M
+                    k_min = (-B - r0 + M - 1) // M if (-B - r0) > 0 else -((B + r0) // M)
+                    # Simpler exact loop over v in [-B, B] with (v - lam*u) % M == 0
+                    first_v = -B + ((r0 - (-B)) % M)
+                    v = first_v
+                    while v <= B:
+                        pts.append((u, v))
+                        v += M
+                # Check if pts spans R^2
+                nz = [p for p in pts if p != (0, 0)]
+                if not nz:
+                    continue
+                u0, v0 = nz[0]
+                spans_2d = any(u0 * v - v0 * u != 0 for (u, v) in nz[1:])
+                if spans_2d:
+                    lat_2d_cases += 1
+                    bound = 16.0 * A * B / M
+                    ratio = len(pts) / bound
+                    if ratio > max_lat_ratio:
+                        max_lat_ratio = ratio
+                    assert len(pts) <= bound + 1e-12
+    print(f"  [Wall A] 2D lattice packing |Gamma_lam cap D| <= 16AB/M: {lat_2d_cases} 2D cases, max ratio = {max_lat_ratio:.4f} (PASS)")
+
+    # (b) Wall A: Self-contained prime reciprocal congruence bound I_2(Q) <= (32 N^3 / M + 1) * 2 * |Q|^2
+    def is_prime(n):
+        if n < 2:
+            return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                return False
+            d += 1
+        return True
+
+    max_bg_ratio = 0.0
+    bg_cases = 0
+    for M in (35, 77, 143, 221):
+        for N in (13, 19, 29):
+            Qset = [p for p in range(3, N + 1) if is_prime(p) and math.gcd(p, M) == 1]
+            invs = [pow(p, -1, M) for p in Qset]
+            counts = {}
+            for x in invs:
+                for y in invs:
+                    s = (x + y) % M
+                    counts[s] = counts.get(s, 0) + 1
+            I2 = sum(c * c for c in counts.values())
+            bound = (32.0 * (N ** 3) / M + 1.0) * 2.0 * (len(Qset) ** 2)
+            ratio = I2 / bound
+            if ratio > max_bg_ratio:
+                max_bg_ratio = ratio
+            bg_cases += 1
+            assert I2 <= bound + 1e-12
+    print(f"  [Wall A] Self-contained Bourgain-Garaev I_2(Q) bound: {bg_cases} cases, max ratio = {max_bg_ratio:.5f} (PASS)")
+
+    # (c) Wall A: Exact rational covariance bound (D2) for Theorem 2.11(3)
+    def psi_tilde_frac(num, den):
+        r = num % den
+        if r == 0:
+            return Fraction(0, 1)
+        return Fraction(r, den) - Fraction(1, 2)
+
+    def tau_int(n):
+        return sum(1 for d in range(1, n + 1) if n % d == 0)
+
+    cov_checks = 0
+    max_cov_ratio = 0.0
+    mod_list = (3, 5, 7, 15, 21, 35)
+    for q in mod_list:
+        for r in mod_list:
+            g = math.gcd(q, r)
+            L = q * r // g
+            rhs = Fraction(tau_int(q // g) * tau_int(r // g) * g * g, 4 * q * r)
+            a_rep = 1
+            b_rep = 2 if math.gcd(2, r) == 1 else 1
+            for with_coprime in (True, False):
+                tot = Fraction(0, 1)
+                for t in range(L):
+                    if with_coprime and (math.gcd(t, q) != 1 or math.gcd(t, r) != 1):
+                        continue
+                    tot += psi_tilde_frac(a_rep * t, q) * psi_tilde_frac(b_rep * t, r)
+                lhs = abs(tot / L)
+                assert lhs <= rhs
+                cov_checks += 1
+                ratio = float(lhs / rhs) if rhs > 0 else 0.0
+                if ratio > max_cov_ratio:
+                    max_cov_ratio = ratio
+    print(f"  [Wall A] Sawtooth covariance bound (D2): {cov_checks} exact rational pairs, max ratio = {max_cov_ratio:.4f} (PASS)")
+
+    # (d) Wall B: Single-prime additive diagonal multiplier k_Q(u) & ceiling pi*Q/(2*phi(Q))
+    def phi_int(n):
+        res = n
+        tmp = n
+        p = 2
+        while p * p <= tmp:
+            if tmp % p == 0:
+                while tmp % p == 0:
+                    tmp //= p
+                res = res // p * (p - 1)
+            p += 1
+        if tmp > 1:
+            res = res // tmp * (tmp - 1)
+        return res
+
+    def odd_primes_of(n):
+        ps = []
+        tmp = n
+        p = 3
+        while p * p <= tmp:
+            if tmp % p == 0:
+                ps.append(p)
+                while tmp % p == 0:
+                    tmp //= p
+            p += 2
+        if tmp > 1:
+            ps.append(tmp)
+        return ps
+
+    max_kQ_err = 0
+    for Q in (3, 15, 105):
+        ps = odd_primes_of(Q)
+        divs = [1]
+        for p in ps:
+            divs += [d * p for d in divs]
+        phiQ = phi_int(Q)
+        # Check sum_{d | Q} h(d) / d == phi(Q)
+        h_over_d = Fraction(0, 1)
+        for d in divs:
+            hd = 1
+            for p in odd_primes_of(d):
+                hd *= p * (p - 2)
+            h_over_d += Fraction(hd, d)
+        assert h_over_d == phiQ
+        # Check k_Q(u) divisor formula for u = 1..Q
+        for u in range(1, Q + 1):
+            g = math.gcd(u, Q)
+            lhs = Fraction(Q, phi_int(Q // g) ** 2)
+            rhs = Fraction(0, 1)
+            for d in divs:
+                if g % d == 0:
+                    hd = 1
+                    for p in odd_primes_of(d):
+                        hd *= p * (p - 2)
+                    rhs += hd
+            rhs *= Fraction(Q, phiQ * phiQ)
+            if lhs != rhs:
+                max_kQ_err += 1
+        # Check S_Q(t) ceiling approaches pi*Q/(2*phi(Q)) as t -> 0+
+        t_small = 1e-6
+        SQ_val = (math.pi * Q / (phiQ * phiQ)) * sum(
+            (math.prod(p * (p - 2) for p in odd_primes_of(d)) / d) * (0.5 - (d * t_small) % 1.0)
+            for d in divs
+        )
+        ceil_val = math.pi * Q / (2.0 * phiQ)
+        assert abs(SQ_val - ceil_val) < 1e-3
+    assert max_kQ_err == 0
+    print(f"  [Wall B] Single-prime diagonal multiplier k_Q(u) divisor identity EXACT and numerical S_Q(1e-6) ceiling check for Q=3,15,105 (PASS)")
+
+    # (e) Wall B: Composite-conductor h_d(t) DFT vs character formula for d = 15, 35, 77
+    small_primes = [p for p in range(3, 1500) if is_prime(p)]
+    max_hd_err = 0.0
+    hd_ratios = {}
+    for d in (15, 35, 77):
+        ps = odd_primes_of(d)
+        # Enumerate primitive odd characters mod d via CRT over p | d
+        gens = []
+        for p in ps:
+            # primitive root mod p
+            for g in range(2, p):
+                if len({pow(g, k, p) for k in range(p - 1)}) == p - 1:
+                    gens.append((p, g))
+                    break
+        # Build character tables on Z/dZ
+        dlog_maps = []
+        for p, g in gens:
+            mp = {}
+            cur = 1
+            for k in range(p - 1):
+                mp[cur] = k
+                cur = (cur * g) % p
+            dlog_maps.append((p, mp))
+        # Generate all tuples of exponents e_i in {1, ..., p_i - 2} (primitive) with sum e_i odd
+        exp_lists = [list(range(1, p - 1)) for p in ps]
+        prim_odd_chars = []
+        import itertools
+        for exps in itertools.product(*exp_lists):
+            if sum(exps) % 2 == 1:
+                table = [0j] * d
+                for x in range(1, d):
+                    if math.gcd(x, d) == 1:
+                        ang = 0.0
+                        for (p, mp), e_i in zip(dlog_maps, exps):
+                            ang += 2.0 * math.pi * e_i * mp[x % p] / (p - 1)
+                        table[x] = complex(math.cos(ang), math.sin(ang))
+                prim_odd_chars.append(table)
+        w_d = 1.0
+        for p in ps:
+            w_d *= p / ((p - 1.0) ** 2 * (p - 2.0))
+        # Compute L(0, chi), L(1, chi), A_{d, chi} (shared prime cutoff q < 1500)
+        char_data = []
+        for chi in prim_odd_chars:
+            L0 = -sum(chi[a] * (a / d - 0.5) for a in range(1, d))
+            tau_chi = sum(chi[a] * complex(math.cos(2.0 * math.pi * a / d), math.sin(2.0 * math.pi * a / d)) for a in range(1, d))
+            # Functional equation L(1, chi_bar) = i * pi * L(0, chi) / tau(chi) -> L(1, chi) = conj(L(1, chi_bar))
+            L1_bar = (1j * math.pi * L0) / tau_chi
+            L1 = L1_bar.conjugate()
+            A_chi = 2.0 * chi[2 % d] - chi[2 % d] ** 2
+            for q in small_primes:
+                if d % q != 0:
+                    cq = chi[q % d]
+                    A_chi *= 1.0 - ((1.0 - cq) ** 2) / ((q - 1.0) ** 2)
+            char_data.append((chi, L0, L1, A_chi))
+        # Reconstruct f_d(j) = Delta_{new, d}^*(2j)
+        fd = [0.0] * d
+        for j in range(d):
+            val = 0j
+            for chi, L0, L1, A_chi in char_data:
+                val += chi[(2 * j) % d].conjugate() * L0 * L1 * A_chi
+            fd[j] = (2.0 * w_d * val).real
+        for t in (1, 2, 3, 5):
+            hd_dft = sum(fd[j] * math.sin(2.0 * math.pi * t * j / d) for j in range(d)) / d
+            if math.gcd(t, d) > 1:
+                max_hd_err = max(max_hd_err, abs(hd_dft))
+            else:
+                hd_char = (2.0 * w_d / math.pi) * sum(
+                    chi[t % d] * (abs(L1) ** 2) * chi[2 % d].conjugate() * A_chi
+                    for chi, L0, L1, A_chi in char_data
+                )
+                max_hd_err = max(max_hd_err, abs(hd_dft - hd_char.real))
+                if t == 1:
+                    main_term = (2.0 / math.pi) * d / (phi_int(d) ** 2)
+                    hd_ratios[d] = hd_dft / main_term
+    assert max_hd_err < 1e-13
+    ratio_str = ", ".join(f"d={d}:{hd_ratios[d]:.4f}" for d in (15, 35, 77))
+    print(f"  [Wall B] Composite h_d(t) DFT vs character formula (d=15,35,77): max err = {max_hd_err:.2e}, h_d(1)/main = [{ratio_str}] (PASS)")
+
+    # (f) Wall C: Exact local additive-plane identity g4Hat(a, a+c, c) == g4Hat(a, 0, c)
+    def g4_hat_exact(p, a, b, c):
+        a %= p
+        b %= p
+        c %= p
+        if a == 0 and b == 0 and c == 0:
+            return Fraction(1, 1)
+        if a == c and a != 0:
+            return Fraction(0, 1)
+        if (b == 0 and c == 0) or (a == 0 and c == 0) or (a == 0 and b == 0) or (a == b and c == 0) or (b == c and a == 0):
+            return Fraction(1, (p - 1) ** 2)
+        if (c == 0 and a != 0 and b != 0 and b != a) or (a == 0 and b != 0 and c != 0 and b != c):
+            return Fraction(-1, (p - 1) ** 3)
+        if a != 0 and c != 0 and a != c and (b == a or b == c):
+            return Fraction(-1, (p - 1) ** 2 * (p - 2))
+        return Fraction(1, (p - 1) ** 3 * (p - 2))
+
+    plane_checks = 0
+    for p in (3, 5, 7, 11, 13):
+        for a in range(p):
+            for c in range(p):
+                assert g4_hat_exact(p, a, (a + c) % p, c) == g4_hat_exact(p, a, 0, c)
+                plane_checks += 1
+    print(f"  [Wall C] Exact local resonance-plane identity g4Hat(a,a+c,c) == g4Hat(a,0,c): {plane_checks} pairs across p=3..13 EXACT (PASS)")
+
+    # (g) Wall C: Exact finite-wheel odd variance-defect identity Z_Q^-(m) == -B * W_M(2m)
+    wheel_checked = 0
+    for Q in (3, 5, 15, 35):
+        M = 2 * Q
+        phiM = phi_int(M)
+        B = Fraction(M, phiM)
+        coprime = [1 if math.gcd(x, M) == 1 else 0 for x in range(M)]
+        Z = {}
+        W = {}
+        for m in range(1, Q + 1):
+            h = 2 * m
+            # U_h: count of coprime in {x+1..x+h} for x in 0..M-1
+            u_vals = [sum(coprime[(x + j) % M] for j in range(1, h + 1)) for x in range(M)]
+            mean_u = Fraction(sum(u_vals), M)
+            var_u = Fraction(sum((Fraction(v) - mean_u) ** 2 for v in u_vals), M)
+            R2_M = B * B * var_u - B * h
+            # N_h: count of coprime in {x+1..x+h-1} conditioned on coprime[x] and coprime[(x+h)%M]
+            n_vals = [
+                sum(coprime[(x + j) % M] for j in range(1, h))
+                for x in range(M)
+                if coprime[x] and coprime[(x + h) % M]
+            ]
+            mean_n = Fraction(sum(n_vals), len(n_vals))
+            var_n = Fraction(sum((Fraction(v) - mean_n) ** 2 for v in n_vals), len(n_vals))
+            Sig3_M = B * mean_n
+            D2_M = B * B * var_n - B * Sig3_M
+            Z[m % Q] = D2_M - R2_M
+            W[m % Q] = Sig3_M - h + B
+        for m in range(Q):
+            Z_odd = (Z[m] - Z[(-m) % Q]) / 2
+            assert Z_odd == -B * W[m]
+            wheel_checked += 1
+    print(f"  [Wall C] Exact finite-wheel odd variance defect Z_Q^-(m) == -B*W_M(2m): {wheel_checked} residues across Q=3,5,15,35 EXACT (PASS)")
+
+    # (h) Wall C: Exact rational finite-wheel odd Abel limits for Channels 1, 2, 3 (Theorem 7.4(3))
+    #     including proper divisors d | Q (Q=3,5,15; d=3,5,15) and periodic b_d extension
+    channel_abel_checked = 0
+    for primes_Q, primes_d in (
+        ((3,), (3,)),
+        ((5,), (5,)),
+        ((3, 5), (3,)),
+        ((3, 5), (5,)),
+        ((3, 5), (3, 5)),
+    ):
+        Q = 1
+        R = Fraction(1, 1)
+        for p in primes_Q:
+            Q *= p
+            R *= Fraction(p, p - 1)
+        d = 1
+        for p in primes_d:
+            d *= p
+        M = 2 * Q
+        B = 2 * R
+        coprime = [1 if math.gcd(x, M) == 1 else 0 for x in range(M)]
+        W_map = {}
+        for m in range(1, Q + 1):
+            h = 2 * m
+            n_vals = [
+                sum(coprime[(x + j) % M] for j in range(1, h))
+                for x in range(M)
+                if coprime[x] and coprime[(x + h) % M]
+            ]
+            W_map[m % Q] = B * Fraction(sum(n_vals), len(n_vals)) - h + B
+
+        def s_odd(ps, j):
+            res_s = Fraction(1, 1)
+            for p in ps:
+                res_s *= Fraction(p * (p - (1 if j % p == 0 else 2)), (p - 1) ** 2)
+            return res_s
+
+        def b_periodic(ps, m_val):
+            mod_p = 1
+            for p in ps:
+                mod_p *= p
+            rep = ((m_val - 1) % mod_p) + 1
+            return sum((s_odd(ps, j) - 1 for j in range(1, rep)), Fraction(0, 1))
+
+        def cond_local(gaps):
+            out = Fraction(1, 1)
+            for p in primes_Q:
+                offsets = [0]
+                for g in gaps:
+                    offsets.append((offsets[-1] + g) % p)
+                cnt = len(gaps) - 1
+                out *= Fraction(p ** cnt * (p - len(set(offsets))), (p - 1) ** cnt * (p - len({0, offsets[-1]})))
+            return out
+
+        pair_Q = [s_odd(primes_Q, b) for b in range(Q)]
+        three_Q = [[cond_local((a, b)) for b in range(Q)] for a in range(Q)]
+        bern_Q = [Fraction(Q - 2 * (j or Q), 2 * Q) for j in range(Q)]
+        res_ch = [[Fraction(0, 1)] * d for _ in range(3)]
+        scale_ch = Fraction(8 * d, Q)
+        for a in range(Q):
+            for b in range(Q):
+                for c in range(Q):
+                    r_mod = (a + b + c) % d
+                    K_val = cond_local((a, b, c)) - three_Q[a][(b + c) % Q] - three_Q[(a + b) % Q][c] - pair_Q[b] + 2
+                    res_ch[0][r_mod] += K_val * bern_Q[b] * bern_Q[c] * scale_ch
+                    res_ch[1][r_mod] += K_val * bern_Q[a] * bern_Q[c] * scale_ch
+                    res_ch[2][r_mod] += K_val * bern_Q[a] * bern_Q[b] * scale_ch
+
+        for r in range(d):
+            EdW = sum((W_map[m % Q] for m in range(1, Q + 1) if m % d == r), Fraction(0, 1)) / (Q // d)
+            Bd_delta = b_periodic(primes_d, r) - b_periodic(primes_d, -r)
+            Ed_bdiff = sum(
+                (b_periodic(primes_Q, m) - b_periodic(primes_Q, -m) for m in range(1, Q + 1) if m % d == r),
+                Fraction(0, 1),
+            ) / (Q // d)
+            assert Ed_bdiff == Bd_delta
+            odd_ch = [(res_ch[i][r] - res_ch[i][(-r) % d]) / 2 for i in range(3)]
+            assert odd_ch[0] == odd_ch[2] == -(2 * R - 3) * EdW
+            assert odd_ch[1] == -2 * (R - 1) * EdW + 4 * Bd_delta
+            channel_abel_checked += 1
+    print(f"  [Wall C] Exact finite-wheel odd Abel limits C_{{1,Q}}^-, C_{{2,Q}}^-, C_{{3,Q}}^- & E_d[b_Q-b_Q(-.)]=B_d^Delta: {channel_abel_checked} (Q,d,r) cases across Q=3,5,15 EXACT (PASS)")
+
+
 def main():
     args = sys.argv[1:]
     skip_primes = "--skip-primes" in args
@@ -1360,6 +1749,7 @@ def main():
     verify_frontier_bounds()
     verify_short_interval_and_sieve_bridge()
     verify_quadratic_primorial_and_transfer_op()
+    verify_three_wall_breakthroughs()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")

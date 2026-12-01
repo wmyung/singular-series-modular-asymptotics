@@ -707,4 +707,108 @@ theorem multiblock_riemann_sum_identity (J : ℕ) (hJ : 1 ≤ J) :
     push_cast
     ring
 
+/-!
+## 6. Three-Wall Frontier Identities (`v1.7.0`: 2D Lattice Packing & `10/9` Corner,
+Single-Prime Diagonal Ceiling & Composite-Conductor Euler Factors, and Wall-C Plane/Wheel Laws)
+-/
+
+/-- Exact 2D congruence-lattice determinant divisibility (Lemma 9.1 / Theorem 2.11(2)):
+if `(u₁, v₁)` and `(u₂, v₂)` lie in `Γ_λ = {(u, v) ∈ ℤ² : λ u ≡ v (mod M)}`, then
+`M ∣ (u₁ v₂ - v₁ u₂)`. -/
+theorem lattice_det_multiple_of_modulus (M lam u₁ v₁ u₂ v₂ : ℤ)
+    (h1 : M ∣ lam * u₁ - v₁) (h2 : M ∣ lam * u₂ - v₂) :
+    M ∣ u₁ * v₂ - v₁ * u₂ := by
+  rcases h1 with ⟨k₁, hk₁⟩
+  rcases h2 with ⟨k₂, hk₂⟩
+  refine ⟨u₂ * k₁ - u₁ * k₂, ?_⟩
+  linear_combination u₂ * hk₁ - u₁ * hk₂
+
+/-- Exact Case-2 slope injectivity in the self-contained Bourgain--Garaev prime reciprocal bound
+(Lemma 9.1 / Theorem 2.11(2)): if `(u₁, v₁) ∈ Γ_{λ₁}` and `(u₂, v₂) ∈ Γ_{λ₂}` satisfy
+`gcd(u₁, M) = gcd(u₂, M) = 1` and share the same rational slope `v₁ u₂ = v₂ u₁`, then
+`λ₁ ≡ λ₂ (mod M)`. -/
+theorem lattice_slope_injective (M lam₁ lam₂ u₁ v₁ u₂ v₂ : ℤ)
+    (h1 : M ∣ lam₁ * u₁ - v₁) (h2 : M ∣ lam₂ * u₂ - v₂)
+    (hcop1 : IsCoprime u₁ M) (hcop2 : IsCoprime u₂ M)
+    (hslope : v₁ * u₂ = v₂ * u₁) :
+    M ∣ lam₁ - lam₂ := by
+  have hprod : M ∣ (lam₁ - lam₂) * (u₁ * u₂) := by
+    rcases h1 with ⟨k₁, hk₁⟩
+    rcases h2 with ⟨k₂, hk₂⟩
+    refine ⟨u₂ * k₁ - u₁ * k₂, ?_⟩
+    linear_combination u₂ * hk₁ - u₁ * hk₂ + hslope
+  have hcop : IsCoprime (u₁ * u₂) M := hcop1.mul_left hcop2
+  exact hcop.symm.dvd_of_dvd_mul_right hprod
+
+/-- Exact prime-reciprocal multiplicity uniqueness (Lemma 9.1 / Theorem 2.11(2)):
+if a prime `p` divides `α - β` in `ℤ` and `|α - β| < p`, then `α = β`. -/
+theorem prime_reciprocal_coeff_unique (p : ℕ) (α β : ℤ)
+    (hdvd : (p : ℤ) ∣ α - β) (hsmall : |α - β| < (p : ℤ)) :
+    α = β := by
+  rcases hdvd with ⟨k, hk⟩
+  have hpk : |(p : ℤ) * k| < (p : ℤ) := by rwa [← hk]
+  rw [abs_mul] at hpk
+  have hp_nonneg : (0 : ℤ) ≤ (p : ℤ) := Nat.cast_nonneg p
+  rw [abs_of_nonneg hp_nonneg] at hpk
+  have hk0 : k = 0 := by
+    by_contra hk_ne
+    have habs_ge : (1 : ℤ) ≤ |k| := Int.one_le_abs hk_ne
+    have hmul : (p : ℤ) * 1 ≤ (p : ℤ) * |k| := mul_le_mul_of_nonneg_left habs_ge hp_nonneg
+    linarith
+  rw [hk0, mul_zero] at hk
+  linarith
+
+/-- Exact rational exponent bookkeeping for Theorem 2.11(2):
+the `10/9` pointwise exponent strictly beats the `4/3` Korobov--Vinogradov wall,
+and the `M₀ = d₁' m` trick in `T₂` sharpens the `log log h` exponent to `44/9`. -/
+theorem corner_exponent_10_over_9_arith :
+    (2 / 3 : ℚ) * (5 / 3) = 10 / 9 ∧
+    (5 / 9 : ℚ) + 7 / 3 + 1 + 1 = 44 / 9 ∧
+    (10 / 9 : ℚ) < 4 / 3 := by
+  norm_num
+
+/-- Exact local divisor-sum identities powering the single-prime additive diagonal ceiling
+`sup_t |S_Q(t)| = π Q / (2 φ(Q))` (Theorem 2.10(4a)):
+`(p - 1)² = 1 + p(p - 2)` and `1 + (p - 2) = p - 1`. -/
+theorem single_prime_diag_divisor_identity (p : ℝ) :
+    (p - 1) ^ 2 = 1 + p * (p - 2) ∧ 1 + (p - 2) = p - 1 := by
+  constructor <;> ring
+
+/-- Exact local Euler-factor identities for the composite-conductor first sine asymptotic
+`h_d(t) = (2/(π t)) d/φ(d)² + O_ε((1+t) d^{-13/12+ε})` and its total `log p_k` sum
+(Theorem 2.10(4b)). -/
+theorem composite_conductor_euler_identities (p : ℝ)
+    (hp0 : p ≠ 0) (hp1 : p ≠ 1) (hp2 : p ≠ 2) :
+    (p / ((p - 1) ^ 2 * (p - 2))) * (p - 2) = p / (p - 1) ^ 2 ∧
+    (1 - 1 / p) * (1 + p / (p - 1) ^ 2) = 1 + 1 / (p * (p - 1)) ∧
+    1 - (1 - 1 / p) ^ 2 / (p - 1) ^ 2 = 1 - 1 / p ^ 2 := by
+  have h1 : p - 1 ≠ 0 := sub_ne_zero.mpr hp1
+  have h2 : p - 2 ≠ 0 := sub_ne_zero.mpr hp2
+  refine ⟨?_, ?_, ?_⟩ <;> (field_simp [hp0, h1, h2]; ring)
+
+/-- Exact local pair-singular-series factorization and Dirichlet convolution identity
+used in the additive large-sieve proof of the Wall-C resonance plane bound `|P(s)| ≪ 1/s`
+(Theorem 7.4(1)): `S_p(n) = (1 - (p-1)^{-2})(1 + 1_{p ∣ n}/(p-2))` and
+`(1 + 1/((p-2)x))(1 - 1/(p x)) = 1 + 2/(p(p-2)x) - 1/(p(p-2)x²)`. -/
+theorem singular_series_pair_and_conv_identities (p x : ℝ)
+    (hp0 : p ≠ 0) (hp1 : p ≠ 1) (hp2 : p ≠ 2) (hx0 : x ≠ 0) :
+    1 + (p - 1) / (p - 1) ^ 2 = (1 - 1 / (p - 1) ^ 2) * (1 + 1 / (p - 2)) ∧
+    1 - 1 / (p - 1) ^ 2 = (1 - 1 / (p - 1) ^ 2) * (1 + 0 / (p - 2)) ∧
+    (1 + 1 / ((p - 2) * x)) * (1 - 1 / (p * x)) =
+      1 + 2 / (p * (p - 2) * x) - 1 / (p * (p - 2) * x ^ 2) := by
+  have h1 : p - 1 ≠ 0 := sub_ne_zero.mpr hp1
+  have h2 : p - 2 ≠ 0 := sub_ne_zero.mpr hp2
+  refine ⟨?_, ?_, ?_⟩
+  · field_simp [hp0, h1, h2]; ring
+  · simp
+  · field_simp [hp0, h1, h2, hx0]; ring
+
+/-- Exact finite-wheel odd Abel-limit channel coefficients (Theorem 7.4(3)):
+end channels give `8 * (-1/2) * ((R - 1) + (R - 2)) / 4 = -(2R - 3)` and subtracting both
+end channels from the total odd simplex coefficient `-(6R - 8)` leaves `-2(R - 1)` for Channel 2. -/
+theorem wheel_odd_abel_coeff_identity (R : ℝ) :
+    8 * (-(1 : ℝ) / 2) * ((R - 1) + (R - 2)) / 4 = -(2 * R - 3) ∧
+    -(6 * R - 8) - 2 * (-(2 * R - 3)) = -2 * (R - 1) := by
+  constructor <;> ring
+
 end SingularSeries

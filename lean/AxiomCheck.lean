@@ -71,6 +71,7 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.g4Local_dft_planar_ab
 #print axioms SingularSeries.g4Local_dft_planar_bc
 #print axioms SingularSeries.g4Local_dft_axis_0b0
+#print axioms SingularSeries.g4Local_dft_additive_plane
 #print axioms SingularSeries.g4Local_universal_factorization
 #print axioms SingularSeries.g4Local_universal_factorization_ne
 #print axioms SingularSeries.g4Local_twisted_sum_v
@@ -112,3 +113,11 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.diagonal_tau_euler_factor
 #print axioms SingularSeries.external_prime_transfer_factor
 #print axioms SingularSeries.multiblock_riemann_sum_identity
+#print axioms SingularSeries.lattice_det_multiple_of_modulus
+#print axioms SingularSeries.lattice_slope_injective
+#print axioms SingularSeries.prime_reciprocal_coeff_unique
+#print axioms SingularSeries.corner_exponent_10_over_9_arith
+#print axioms SingularSeries.single_prime_diag_divisor_identity
+#print axioms SingularSeries.composite_conductor_euler_identities
+#print axioms SingularSeries.singular_series_pair_and_conv_identities
+#print axioms SingularSeries.wheel_odd_abel_coeff_identity
