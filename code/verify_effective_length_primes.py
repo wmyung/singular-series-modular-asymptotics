@@ -16,6 +16,12 @@ Reproducible verifier for:
    vanishing to < 1e-14), finite single-prime p * E_{mu_p}[Delta_{2p}^*] values at p in {7, 23, 61}
    for consistency with 2/pi, and finite-grid check of the AM-GM shifted reciprocal bound
    (7 + 2*log(P_0))/P_0 (the uniform inequality itself is machine-checked in Lean 4).
+1d. Numerical consistency checks for v1.4.0 frontier theorems: exact band-limited dilated Fejer
+   measure E_{nu_p}[chi_bar] (all 27 non-principal chars, p=29, Q=3), generalized CRT Gauss-sum
+   factorization (d=15), exact Q-divisibility Euler factor q/(q-1)^2 and local totient ratio,
+   exact 2D Kloosterman reciprocity across all coprime pairs 2 <= d1, d2 <= 20 with d1, d2 not| h
+   (43,576 exact Fraction checks), and finite p*E_{nu_p}[Delta_{2p}^*] growth with Q in {1, 3, 15}
+   at p = 307 (shared q <= 3000 Euler truncation and independent log-series L(1,chi)).
 2. Exact 3D inclusion-exclusion kernel identity for E_2(2m) (truncated odd-prime product p <= 500)
    and truncated-Euler (p <= 10,000) m=3 factorial cumulant check (h <= 84).
 3. Empirical real-prime verification at 10^10 and 10^11 (W2_1e10_cond_interior.csv,
@@ -529,6 +535,142 @@ def verify_unboundedness_theorem():
     print(f"  Finite-grid AM-GM shifted reciprocal check <= (7+2*log(P0))/P0: PASS (max ratio={max_ratio:.4f})")
 
 
+def verify_frontier_bounds():
+    print("\n=== [1d] v1.4.0 Frontier Checks (Dilated Fejer Theorem 2.10(2b) & 2D Reciprocity Theorem 2.11) ===")
+
+    # (a) Exact Q-divisibility Euler factor == q/(q-1)^2 for odd primes q in {3, 5, 7, 11, 13}
+    for q in [3, 5, 7, 11, 13]:
+        c0 = Fraction(q * (q - 2), (q - 1) ** 2)
+        s0 = Fraction(q, q * q - 1)
+        s1 = Fraction(2, q * (q - 2)) * Fraction(q * q, q * q - 1)
+        s2 = -Fraction(1, q * (q - 2)) * Fraction(q, q * q - 1)
+        assert c0 * (s0 + s1 + s2) == Fraction(q, (q - 1) ** 2)
+        assert Fraction(1) + Fraction(q - 1, q) * Fraction(q, (q - 1) ** 2) == Fraction(q, q - 1)
+    print("  Exact Q-divisibility Euler factor & local totient ratio (q in {3,5,7,11,13}): EXACT")
+
+    # (b) Band-limited dilated Fejer measure E_{nu_p}[chi_bar] (even & odd, p=29, Q=3, A=12, m0=1)
+    p, Q, A, m0 = 29, 3, 12, 1
+    Qinv = pow(Q, -1, p)
+    nu = []
+    for m in range(p):
+        ang = 2.0 * math.pi * ((Qinv * m - m0) % p) / p
+        s = sum(cmath.exp(1j * b * ang) for b in range(A))
+        nu.append((abs(s) ** 2) / (p * A))
+    assert abs(sum(nu) - 1.0) < 1e-14 and min(nu) >= -1e-15
+    g = next(r for r in range(1, p) if len({pow(r, k, p) for k in range(p - 1)}) == p - 1)
+    dlog = {pow(g, k, p): k for k in range(p - 1)}
+    max_fejer_err = 0.0
+    for a in range(1, p - 1):
+        chi = [0j] * p
+        for x in range(1, p):
+            chi[x] = cmath.exp(2j * math.pi * a * dlog[x] / (p - 1))
+        direct = sum(nu[m] * chi[(2 * m) % p].conjugate() for m in range(p))
+        tau_bar = sum(chi[t].conjugate() * cmath.exp(2j * math.pi * t / p) for t in range(1, p))
+        unified = (chi[(2 * Q) % p].conjugate() * tau_bar / p) * sum(
+            (1.0 - abs(u) / A) * cmath.exp(-2j * math.pi * u * m0 / p) * chi[u % p]
+            for u in list(range(-A + 1, 0)) + list(range(1, A))
+        )
+        max_fejer_err = max(max_fejer_err, abs(direct - unified))
+    assert max_fejer_err < 1e-13
+    print(f"  Band-limited dilated Fejer E_nu[chi_bar] (p=29, Q=3, all 27 non-principal chars): max_err={max_fejer_err:.2e}")
+
+    # (c) Generalized CRT Gauss-sum factorization prod_j (chi_j(u_j) tau(chi_j_bar)) = chi(N_u) tau(chi_bar)
+    d_crt = 15
+    u1, u2 = 2, 3
+    N_u = u1 * 5 + u2 * 3
+    dlog3 = {pow(2, k, 3): k for k in range(2)}
+    dlog5 = {pow(2, k, 5): k for k in range(4)}
+    max_crt_err = 0.0
+    for a3 in range(1, 2):
+        for a5 in range(1, 4):
+            c3 = [0j] * 3
+            for x in range(1, 3):
+                c3[x] = cmath.exp(2j * math.pi * a3 * dlog3[x] / 2)
+            c5 = [0j] * 5
+            for x in range(1, 5):
+                c5[x] = cmath.exp(2j * math.pi * a5 * dlog5[x] / 4)
+            chi = [c3[x % 3] * c5[x % 5] for x in range(d_crt)]
+            t3 = sum(c3[x].conjugate() * cmath.exp(2j * math.pi * x / 3) for x in range(1, 3))
+            t5 = sum(c5[x].conjugate() * cmath.exp(2j * math.pi * x / 5) for x in range(1, 5))
+            td = sum(chi[x].conjugate() * cmath.exp(2j * math.pi * x / d_crt) for x in range(1, d_crt))
+            max_crt_err = max(max_crt_err, abs((c3[u1 % 3] * t3) * (c5[u2 % 5] * t5) - chi[N_u % d_crt] * td))
+    assert max_crt_err < 1e-13
+    print(f"  Generalized CRT Gauss-sum factorization (d=15, u=(2,3)): max_err={max_crt_err:.2e}")
+
+    # (d) Exact 2D Kloosterman reciprocity identity on all coprime 2 <= d1, d2 <= 20 with d1, d2 not| h
+    checked = 0
+    for d1 in range(2, 21):
+        for d2 in range(2, 21):
+            if math.gcd(d1, d2) != 1:
+                continue
+            u = pow(d1, -1, d2)
+            v = pow(d2, -1, d1)
+            for h in range(1, 2 * d1 * d2 + 1):
+                if h % d1 == 0 or h % d2 == 0:
+                    continue
+                lhs = sum(1 for j in range(d1, h, d1) if (h - j) % d2 == 0)
+                rhs = (
+                    Fraction(h, d1 * d2)
+                    - (Fraction((h * u) % d2, d2) - Fraction(1, 2))
+                    - (Fraction((h * v) % d1, d1) - Fraction(1, 2))
+                )
+                assert rhs == lhs, f"Reciprocity mismatch: d1={d1}, d2={d2}, h={h}"
+                checked += 1
+    print(f"  Exact 2D Kloosterman reciprocity (2 <= d1,d2 <= 20, {checked} exact Fraction checks): EXACT")
+
+    # (e) Finite single-prime growth of p * E_{nu_p}[Delta_{2p}^*] with Q in {1, 3, 15} at p = 307 (q <= 3000)
+    def make_primes(lim):
+        sieve = bytearray(lim + 1)
+        ps = []
+        for i in range(2, lim + 1):
+            if not sieve[i]:
+                ps.append(i)
+                if i * i <= lim:
+                    sieve[i * i :: i] = b"\x01" * ((lim - i * i) // i + 1)
+        return ps
+
+    ps_e = make_primes(3000)
+    p0 = 307
+    g0 = next(r for r in range(1, p0) if len({pow(r, k, p0) for k in range(p0 - 1)}) == p0 - 1)
+    dlog0 = {pow(g0, k, p0): k for k in range(p0 - 1)}
+    omega0 = p0 / ((p0 - 1.0) ** 2 * (p0 - 2.0))
+    vals0 = [0.0] * p0
+    for a in range(1, p0 - 1, 2):
+        chi = [0j] * p0
+        for x in range(1, p0):
+            chi[x] = cmath.exp(2j * math.pi * a * dlog0[x] / (p0 - 1))
+        L0 = -sum(x * chi[x] for x in range(1, p0)) / p0
+        tau_bar = sum(chi[t].conjugate() * cmath.exp(2j * math.pi * t / p0) for t in range(1, p0))
+        L1 = -(1.0 / tau_bar) * sum(
+            chi[x].conjugate() * cmath.log(1.0 - cmath.exp(2j * math.pi * x / p0)) for x in range(1, p0)
+        )
+        A_p = 2.0 * chi[2 % p0] - chi[2 % p0] ** 2
+        for q in ps_e[1:]:
+            if q == p0:
+                continue
+            cq = chi[q % p0]
+            A_p *= 1.0 - ((1.0 - cq) ** 2) / ((q - 1.0) ** 2)
+        coeff = 2.0 * omega0 * L0 * L1 * A_p
+        for m in range(1, p0):
+            vals0[m] += (coeff * chi[(2 * m) % p0].conjugate()).real
+    fejer_res = []
+    for Q0 in [1, 3, 15]:
+        A0 = 4 * Q0
+        m00 = p0 // (8 * Q0)
+        Qi = pow(Q0, -1, p0)
+        ex = 0.0
+        for m in range(1, p0):
+            ang = 2.0 * math.pi * ((Qi * m - m00) % p0) / p0
+            s = sum(cmath.exp(1j * b * ang) for b in range(A0))
+            ex += ((abs(s) ** 2) / (p0 * A0)) * vals0[m]
+        fejer_res.append((Q0, p0 * ex))
+    assert fejer_res[0][1] < fejer_res[1][1] < fejer_res[2][1]
+    print(
+        f"  Dilated Fejer p*E_{{nu_p}}[Delta_{{2p}}^*] at p={p0} (q<=3000): "
+        + ", ".join(f"Q={Q0}: {v:.4f}" for Q0, v in fejer_res)
+    )
+
+
 def verify_kernel_and_third_cumulant():
     print("\n=== [2] Exact 3D Inclusion-Exclusion Kernel Identity & m=3 Cumulant Check ===")
     # Use truncated odd-prime Euler product (p <= 500) to verify the exact finite algebraic
@@ -823,6 +965,7 @@ def main():
     verify_exact_algebra()
     verify_channel2_sign_reversal()
     verify_unboundedness_theorem()
+    verify_frontier_bounds()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")
