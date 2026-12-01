@@ -121,3 +121,59 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.composite_conductor_euler_identities
 #print axioms SingularSeries.singular_series_pair_and_conv_identities
 #print axioms SingularSeries.wheel_odd_abel_coeff_identity
+
+-- WallAFinite.lean (Bilinear Kloosterman Lemma 9.3 finite moment & autocorrelation inequalities)
+#print axioms SingularSeries.WallAFinite.weighted_power
+#print axioms SingularSeries.WallAFinite.double_holder
+#print axioms SingularSeries.WallAFinite.autocorrelation_le_zero
+#print axioms SingularSeries.WallAFinite.energy_moment
+#print axioms SingularSeries.WallAFinite.bilinear_from_moments
+
+-- WallABoundaries.lean (Section 9 dyadic box partitions, window spacing, cell classification, and cofactor uniqueness)
+#print axioms SingularSeries.WallABoundaries.unique_box
+#print axioms SingularSeries.WallABoundaries.term1_and_swapped_term2
+#print axioms SingularSeries.WallABoundaries.small_box_endpoint
+#print axioms SingularSeries.WallABoundaries.old_term_small_corner_overlap
+#print axioms SingularSeries.WallABoundaries.old_prime_supported_overlap
+#print axioms SingularSeries.WallABoundaries.ordered_distinct_count
+#print axioms SingularSeries.WallABoundaries.normalized_boundary_mass
+#print axioms SingularSeries.WallABoundaries.unique_cofactor
+#print axioms SingularSeries.WallABoundaries.cofactor_unmarked
+#print axioms SingularSeries.WallABoundaries.window_exponents
+#print axioms SingularSeries.WallABoundaries.window_gap
+#print axioms SingularSeries.WallABoundaries.unique_cell
+#print axioms SingularSeries.WallABoundaries.boundary_shell
+
+-- A3Moment.lean (Theorem 2.11(3) Phase 2 cutoff, weighted Cauchy-Schwarz, and annealed divisor-mixture moments)
+#print axioms SingularSeries.A3Moment.cutoff
+#print axioms SingularSeries.A3Moment.weighted_cauchy
+#print axioms SingularSeries.A3Moment.annealed_moment
+
+-- PrimorialNoise.lean (Theorem 2.10(5) Phase 3 CRT Bernoulli thinning, polynomial linear extraction, and shell exponents)
+#print axioms SingularSeries.PrimorialNoise.required_coordinates_survive
+#print axioms SingularSeries.PrimorialNoise.full_mask_survival
+#print axioms SingularSeries.PrimorialNoise.first_noise_coefficient
+#print axioms SingularSeries.PrimorialNoise.summed_shell_exponents
+
+-- WallC.lean (Theorem 7.5 Phase 4 endpoint centering, triangular pair defect, discrete second difference, shell E_2, normalized variance, and middle-coordinate local majorants)
+#print axioms SingularSeries.WallC.endpoint_centering
+#print axioms SingularSeries.WallC.partialSum_succ
+#print axioms SingularSeries.WallC.pairDefect_succ
+#print axioms SingularSeries.WallC.pairDefect_triangular
+#print axioms SingularSeries.WallC.pairDefect_square_secondDifference
+#print axioms SingularSeries.WallC.shell_E2
+#print axioms SingularSeries.WallC.normalized_variance
+#print axioms SingularSeries.WallC.middleMass_nondividing
+#print axioms SingularSeries.WallC.middleMass_dividing
+
+-- ChannelGap.lean (Theorem 7.5 Phase 4 CRT progression spread/error, pole normalization, isotropic log coefficient 6+c_2, slanted quotients, constant drift vanishing, and fibre box loss)
+#print axioms SingularSeries.WallCChannels.geometric_spread
+#print axioms SingularSeries.WallCChannels.progression_deviation
+#print axioms SingularSeries.WallCChannels.crt_error
+#print axioms SingularSeries.WallCChannels.pole_normalization
+#print axioms SingularSeries.WallCChannels.isotropic_log_coefficient
+#print axioms SingularSeries.WallCChannels.quotient_left_active
+#print axioms SingularSeries.WallCChannels.quotient_right_active
+#print axioms SingularSeries.WallCChannels.constant_drift_cancels
+#print axioms SingularSeries.WallCChannels.quotient_volume
+#print axioms SingularSeries.WallCChannels.fibre_box_loss

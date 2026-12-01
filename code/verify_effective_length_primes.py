@@ -1350,7 +1350,7 @@ def verify_real_primes(results_dir):
 
 
 def verify_three_wall_breakthroughs():
-    print("\n=== [1g] Three-Wall Breakthroughs (Theorem 2.10(4), Theorem 2.11(2)-(3), Theorem 7.4) ===")
+    print("\n=== [1g] Three-Wall Breakthroughs (Theorem 2.10(4), Theorem 2.11(2)-(3), Theorem 7.7) ===")
 
     # (a) Wall A: 2D congruence-lattice packing bound |Gamma_lam cap D| <= 16 A B / M
     max_lat_ratio = 0.0
@@ -1738,6 +1738,350 @@ def verify_three_wall_breakthroughs():
     print(f"  [Wall C] Exact finite-wheel odd Abel limits C_{{1,Q}}^-, C_{{2,Q}}^-, C_{{3,Q}}^- & E_d[b_Q-b_Q(-.)]=B_d^Delta: {channel_abel_checked} (Q,d,r) cases across Q=3,5,15 EXACT (PASS)")
 
 
+def verify_four_phase_breakthroughs():
+    import itertools
+    print("\n=== [1h] Four-Phase Breakthroughs (Theorem 2.10(5), Theorem 2.11(3)-(4), Theorem 7.8) ===")
+
+    def odd_primes_of(n):
+        ps = []
+        tmp = n
+        p = 3
+        while p * p <= tmp:
+            if tmp % p == 0:
+                ps.append(p)
+                while tmp % p == 0:
+                    tmp //= p
+            p += 2
+        if tmp > 1:
+            ps.append(tmp)
+        return ps
+
+    def is_odd_squarefree(n):
+        if n <= 0 or n % 2 == 0:
+            return False
+        p = 3
+        tmp = n
+        while p * p <= tmp:
+            if tmp % p == 0:
+                tmp //= p
+                if tmp % p == 0:
+                    return False
+            p += 2
+        return True
+
+    def psi_tilde_frac(num, den):
+        r = num % den
+        if r == 0:
+            return Fraction(0, 1)
+        return Fraction(r, den) - Fraction(1, 2)
+
+    def mu_sqfree(n):
+        return -1 if len(odd_primes_of(n)) % 2 == 1 else 1
+
+    def phi_int(n):
+        res = n
+        tmp = n
+        p = 2
+        while p * p <= tmp:
+            if tmp % p == 0:
+                while tmp % p == 0:
+                    tmp //= p
+                res = res // p * (p - 1)
+            p += 1
+        if tmp > 1:
+            res = res // tmp * (tmp - 1)
+        return res
+
+    # (a) Phase 2 (Theorem 2.11(3)): Exact boundary main-term identity M(m) == sum_{n<m} alpha_m(n, 1)
+    #     Verify identically (dropping the common global factor C_{m,5} > 0) for every m = 2..35
+    def g_weights(m, d):
+        if not is_odd_squarefree(d):
+            return (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+        ps = odd_primes_of(d)
+        has3 = 3 in ps
+        g1 = Fraction(1, 1)
+        g2 = Fraction(1, 1)
+        for p in ps:
+            if p == 3:
+                continue
+            if m % p == 0:
+                g1 *= Fraction(1, p - 2)
+                g2 = Fraction(0, 1)
+            else:
+                g1 *= Fraction(1, p - 3)
+                g2 *= Fraction(1, p - 3)
+        tg1 = g1  # tilde g1(3) = 1
+        tg2 = g2 if (not has3 or m % 3 != 0) else Fraction(0, 1)
+        if has3:
+            g1 = Fraction(0, 1)
+            g2 = Fraction(0, 1)
+        return g1, tg1, g2, tg2
+
+    def alpha_norm(m, d1, d2):
+        g1_1, tg1_1, _, _ = g_weights(m, d1)
+        _, _, g2_2, tg2_2 = g_weights(m, d2)
+        if m % 3 == 0:
+            return Fraction(3, 4) * tg1_1 * g2_2
+        return Fraction(3, 2) * ((tg1_1 - g1_1) * g2_2 + g1_1 * (tg2_2 - g2_2))
+
+    phase2_m_checked = 0
+    for m in range(2, 36):
+        omega_a = Fraction(0, 1)
+        omega_b = Fraction(0, 1)
+        rhs_sum = Fraction(0, 1)
+        for d1 in range(1, m):
+            a1 = alpha_norm(m, d1, 1)
+            rhs_sum += a1
+            omega_a += Fraction(1, 2) * a1 * (2 if m % d1 == 0 else 1)
+            if m % d1 == 0:
+                for d2 in range(2, m):
+                    if d1 * d2 < m and math.gcd(d1, d2) == 1 and math.gcd(d2, m) == 1:
+                        omega_b += Fraction(1, 2) * alpha_norm(m, d1, d2)
+        assert omega_a + omega_b == rhs_sum
+        phase2_m_checked += 1
+
+    # Exact Ramanujan-sawtooth kernel identity q*K_q(x) == sum_{d|q} mu(q/d) * psi_tilde(d*x)
+    kq_checked = 0
+    for q in (3, 5, 7, 15, 35):
+        divs = [d for d in range(1, q + 1) if q % d == 0]
+        units = [a for a in range(1, q) if math.gcd(a, q) == 1]
+        for num in range(0, 4 * q):
+            # Test both jump points (den = 2*q) and half-grid points (den = 4*q)
+            for den in (2 * q, 4 * q):
+                lhs = sum((psi_tilde_frac(num * q - a * den, q * den) for a in units), Fraction(0, 1))
+                rhs = sum((mu_sqfree(q // d) * psi_tilde_frac(d * num, den) for d in divs), Fraction(0, 1))
+                assert lhs == rhs
+                kq_checked += 1
+    print(f"  [Phase 2] Exact M(m)=sum_{{n<m}} alpha_m(n,1) (m=2..35, {phase2_m_checked} values) & K_q(x) kernel ({kq_checked} exact rational points) EXACT (PASS)")
+
+    # (b) Phase 3 (Theorem 2.10(5)): CRT Bernoulli thinning polynomial, GCD resonator & T_q commutation, cotangent eigenvalue
+    #     A = {3}, B = {5, 7}, N = 105; exact odd wave G(j) = W_210(2j) / 1
+    def exact_wheel_vals(Q):
+        M = 2 * Q
+        unit = [math.gcd(a, M) == 1 for a in range(M)]
+        reduced = [a for a, ok in enumerate(unit) if ok]
+        pref = [0]
+        for ok in unit * 2:
+            pref.append(pref[-1] + (1 if ok else 0))
+        B = Fraction(M, len(reduced))
+        out = [Fraction(0, 1)] * Q
+        for m in range(1, Q):
+            h = 2 * m
+            adm = [a for a in reduced if unit[(a + h) % M]]
+            cnt = sum(pref[a + h] - pref[a + 1] for a in adm)
+            out[m] = B * (Fraction(cnt, len(adm)) + 1) - h
+        return out
+
+    W105 = exact_wheel_vals(105)
+    y0 = 1
+    thin_checked = 0
+    for s in (Fraction(0, 1), Fraction(1, 5), Fraction(1, 2), Fraction(4, 5), Fraction(1, 1)):
+        # Direct K_s(j - y0) average on Z/105Z
+        K_sum = Fraction(0, 1)
+        direct_val = Fraction(0, 1)
+        for j in range(105):
+            diff = (j - y0) % 105
+            kval = Fraction(3 if diff % 3 == 0 else 0, 1)
+            for p in (5, 7):
+                kval *= (1 - s + (p * s if diff % p == 0 else 0))
+            K_sum += kval
+            direct_val += kval * W105[j]
+        assert K_sum == 105
+        direct_val /= 105
+        # Shell Bernoulli polynomial sum_{E subset {5,7}} s^|E| (1-s)^{2-|E|} E[W105 | 3*prod(E) fixed]
+        poly_val = Fraction(0, 1)
+        for mask in range(4):
+            mod_e = 3
+            cnt_e = 0
+            if mask & 1:
+                mod_e *= 5
+                cnt_e += 1
+            if mask & 2:
+                mod_e *= 7
+                cnt_e += 1
+            fib = [W105[j] for j in range(105) if (j - y0) % mod_e == 0]
+            poly_val += (s ** cnt_e) * ((1 - s) ** (2 - cnt_e)) * (sum(fib, Fraction(0, 1)) / len(fib))
+        assert direct_val == poly_val
+        thin_checked += 1
+
+    # GCD divisor-sum resonator |R_{s, y0}(j)|^2 == K_s(j - y0) and sum_{e,f} lam_e lam_f / lcm(e,f) == 1
+    s_gcd = 0.2
+    c5_0, c5_1 = math.sqrt(1.0 - s_gcd), math.sqrt(1.0 - s_gcd + 5.0 * s_gcd) - math.sqrt(1.0 - s_gcd)
+    c7_0, c7_1 = math.sqrt(1.0 - s_gcd), math.sqrt(1.0 - s_gcd + 7.0 * s_gcd) - math.sqrt(1.0 - s_gcd)
+    lam_gcd = {
+        3: math.sqrt(3.0) * c5_0 * c7_0,
+        15: math.sqrt(3.0) * c5_1 * c7_0,
+        21: math.sqrt(3.0) * c5_0 * c7_1,
+        105: math.sqrt(3.0) * c5_1 * c7_1,
+    }
+    gcd_qform = sum(
+        lam_gcd[e] * lam_gcd[f] / (e * f // math.gcd(e, f))
+        for e in lam_gcd
+        for f in lam_gcd
+    )
+    assert abs(gcd_qform - 1.0) < 1e-14
+    for j in range(105):
+        d = (j - y0) % 105
+        r_val = sum(v for e, v in lam_gcd.items() if d % e == 0)
+        k_val = (3.0 if d % 3 == 0 else 0.0) * (1.0 - s_gcd + (5.0 * s_gcd if d % 5 == 0 else 0.0)) * (
+            1.0 - s_gcd + (7.0 * s_gcd if d % 7 == 0 else 0.0)
+        )
+        assert abs(r_val * r_val - k_val) < 1e-12
+
+    # Exact full-operator commutation C_s T_q == T_q C_s on all 15 standard basis vectors (N = 15, q = 7, s = 2/5)
+    s_c = Fraction(2, 5)
+    q_t = 7
+    inv_qt = pow(q_t, -1, 15)
+    c_qt = Fraction(q_t * (q_t - 2), (q_t - 1) ** 2)
+
+    def apply_Cs15(vec):
+        out = [Fraction(0, 1)] * 15
+        for y in range(15):
+            acc = Fraction(0, 1)
+            for j in range(15):
+                d = (j - y) % 15
+                kv = Fraction(3 if d % 3 == 0 else 0, 1) * (1 - s_c + (5 * s_c if d % 5 == 0 else 0))
+                acc += kv * vec[j]
+            out[y] = acc / 15
+        return out
+
+    def apply_Tq15(vec):
+        return [c_qt * (vec[y] + vec[(inv_qt * y) % 15] / (q_t - 2)) for y in range(15)]
+
+    for basis_i in range(15):
+        e_vec = [Fraction(1 if j == basis_i else 0, 1) for j in range(15)]
+        assert apply_Cs15(apply_Tq15(e_vec)) == apply_Tq15(apply_Cs15(e_vec))
+
+    # Exact finite cotangent operator eigenvalue check on P_x = 30 (N = 15):
+    #   L(chi_bar(2j)) == lambda_chi * chi_bar(2j) with lambda_chi == L(1, chi) * prod_{p|30, p nmid d} (1 - chi(p)/p)
+    cot_max_err = 0.0
+    cot_chars = 0
+    M_cot = 30
+    N_cot = 15
+    units_30 = [a for a in range(1, M_cot) if math.gcd(a, M_cot) == 1]
+    for d in (3, 5, 15):
+        ps_d = odd_primes_of(d)
+        gens = []
+        for p in ps_d:
+            for g in range(2, p):
+                if len({pow(g, k, p) for k in range(p - 1)}) == p - 1:
+                    gens.append((p, g))
+                    break
+        dlogs = []
+        for p, g in gens:
+            mp = {}
+            cur = 1
+            for k in range(p - 1):
+                mp[cur] = k
+                cur = (cur * g) % p
+            dlogs.append((p, mp))
+        for exps in itertools.product(*[list(range(1, p - 1)) for p in ps_d]):
+            if sum(exps) % 2 == 1:
+                chi = [0j] * d
+                for x in range(1, d):
+                    if math.gcd(x, d) == 1:
+                        ang = sum(2.0 * math.pi * e_i * mp[x % p] / (p - 1) for (p, mp), e_i in zip(dlogs, exps))
+                        chi[x] = complex(math.cos(ang), math.sin(ang))
+                # Cotangent eigenvalue: (pi / (2*M)) * sum_{a mod M}^* cot(pi*a/M) * chi(a)
+                lam_cot = (math.pi / (2.0 * M_cot)) * sum(
+                    (math.cos(math.pi * a / M_cot) / math.sin(math.pi * a / M_cot)) * chi[a % d]
+                    for a in units_30
+                )
+                # Independent analytic L(1, chi) via functional equation
+                L0 = -sum(chi[a] * (a / d - 0.5) for a in range(1, d))
+                tau_c = sum(chi[a] * complex(math.cos(2.0 * math.pi * a / d), math.sin(2.0 * math.pi * a / d)) for a in range(1, d))
+                L1 = ((1j * math.pi * L0) / tau_c).conjugate()
+                euler_M = 1.0 + 0j
+                for p in (2, 3, 5):
+                    if d % p != 0:
+                        euler_M *= (1.0 - chi[p % d] / p)
+                lam_exact = L1 * euler_M
+                cot_max_err = max(cot_max_err, abs(lam_cot - lam_exact))
+                cot_chars += 1
+    assert cot_max_err < 1e-14
+    print(f"  [Phase 3] CRT Bernoulli polynomial ({thin_checked} s-values on N=105), C_s T_q = T_q C_s (full 15-basis matrix identity on N=15,q=7) EXACT, cotangent eigenvalue ({cot_chars} odd chars mod d|15, max_err={cot_max_err:.2e}) PASS")
+
+    # (c) Phase 4 (Theorem 7.5): Exact discrete second-difference & endpoint-centering shell identity,
+    #     exact local constant-drift vanishing sum_{a,c} g_hat_p(a-t, a+c-t, c-t) == 0,
+    #     and exact nonlinear variance defect E2_Q(2m) - (D2_Q(2m) - R2_Q(2m)) == (Sig3_Q(2m) - 2m)^2
+    def g4_hat_exact_local(p, a, b, c):
+        a %= p
+        b %= p
+        c %= p
+        if a == 0 and b == 0 and c == 0:
+            return Fraction(1, 1)
+        if a == c and a != 0:
+            return Fraction(0, 1)
+        if (b == 0 and c == 0) or (a == 0 and c == 0) or (a == 0 and b == 0) or (a == b and c == 0) or (b == c and a == 0):
+            return Fraction(1, (p - 1) ** 2)
+        if (c == 0 and a != 0 and b != 0 and b != a) or (a == 0 and b != 0 and c != 0 and b != c):
+            return Fraction(-1, (p - 1) ** 3)
+        if a != 0 and c != 0 and a != c and (b == a or b == c):
+            return Fraction(-1, (p - 1) ** 2 * (p - 2))
+        return Fraction(1, (p - 1) ** 3 * (p - 2))
+
+    drift_checks = 0
+    for p in (3, 5, 7, 11, 13):
+        for t in range(1, p):
+            tot = sum(
+                (g4_hat_exact_local(p, a - t, a + c - t, c - t) for a in range(p) for c in range(p)),
+                Fraction(0, 1),
+            )
+            assert tot == 0
+            drift_checks += 1
+
+    # Exact shell identity, discrete second-difference 4*u(m)*f(m) == Delta^2(f(m)^2) - 4*F(m)^2 - 4*F(m-1)^2,
+    # and exact nonlinear defect E2_Q(2m) - (D2_Q(2m) - R2_Q(2m)) == (Sig3_Q(2m) - 2m)^2 on Q = 3, 5, 15
+    phase4_shell_checks = 0
+    for Q in (3, 5, 15):
+        M = 2 * Q
+        ps_Q = odd_primes_of(Q)
+        B = Fraction(M, phi_int(M))
+        coprime = [1 if math.gcd(x, M) == 1 else 0 for x in range(M)]
+
+        def S_odd_Q(n):
+            res = Fraction(1, 1)
+            for p in ps_Q:
+                res *= Fraction(p * (p - (1 if n % p == 0 else 2)), (p - 1) ** 2)
+            return res
+
+        u_seq = [Fraction(0, 1)] + [S_odd_Q(n) - 1 for n in range(1, Q + 2)]
+        F_seq = [Fraction(0, 1)]
+        for n in range(1, Q + 2):
+            F_seq.append(F_seq[-1] + u_seq[n])
+        f_seq = [Fraction(0, 1)]
+        for m in range(1, Q + 2):
+            f_seq.append(2 * sum(((m - j) * u_seq[j] for j in range(1, m)), Fraction(0, 1)))
+
+        for m in range(1, Q + 1):
+            # Discrete second-difference identity
+            d2_f2 = f_seq[m + 1] ** 2 - 2 * f_seq[m] ** 2 + f_seq[m - 1] ** 2
+            assert 4 * u_seq[m] * f_seq[m] == d2_f2 - 4 * F_seq[m] ** 2 - 4 * F_seq[m - 1] ** 2
+
+            h = 2 * m
+            u_vals = [sum(coprime[(x + j) % M] for j in range(1, h + 1)) for x in range(M)]
+            mean_u = Fraction(sum(u_vals), M)
+            var_u = Fraction(sum((Fraction(v) - mean_u) ** 2 for v in u_vals), M)
+            R2_Q = B * B * var_u - B * h
+            assert R2_Q == 4 * f_seq[m] - 4 * m
+
+            n_vals = [
+                sum(coprime[(x + j) % M] for j in range(1, h))
+                for x in range(M)
+                if coprime[x] and coprime[(x + h) % M]
+            ]
+            mean_n = Fraction(sum(n_vals), len(n_vals))
+            mean_n2 = Fraction(sum(v * v for v in n_vals), len(n_vals))
+            var_n = mean_n2 - mean_n * mean_n
+            Sig3_Q = B * mean_n
+            two_Sig4_Q = B * B * (mean_n2 - mean_n)
+            D2_Q = B * B * var_n - B * Sig3_Q
+            E2_Q = two_Sig4_Q - 2 * h * Sig3_Q + h * h - R2_Q
+            assert E2_Q - (D2_Q - R2_Q) == (Sig3_Q - h) ** 2
+            phase4_shell_checks += 1
+    print(f"  [Phase 4] Exact local drift vanishing ({drift_checks} (p,t) pairs across p=3..13) & discrete 2nd-diff / R2=4f-4m / E2-(D2-R2)=(Sig3-2m)^2 ({phase4_shell_checks} wheel shells Q=3,5,15) EXACT (PASS)")
+
+
 def main():
     args = sys.argv[1:]
     skip_primes = "--skip-primes" in args
@@ -1750,6 +2094,7 @@ def main():
     verify_short_interval_and_sieve_bridge()
     verify_quadratic_primorial_and_transfer_op()
     verify_three_wall_breakthroughs()
+    verify_four_phase_breakthroughs()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")
