@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Dirichlet L-Function Asymptotics for Conditional Higher-Order Singular Series, Pointwise Cumulant Cancellation, and Certified Cross-Prime Modular Inversions"
+message: "If you use this preprint, code, or Lean 4 formalization, please cite it as below."
+type: software
+authors:
+  - family-names: Myung
+    given-names: Woojae
+    name-suffix: "MD, PhD"
+    email: wmyung@snu.ac.kr
+    affiliation: "Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea"
+repository-code: "https://github.com/wmyung/singular-series-modular-asymptotics"
+license: MIT
+keywords:
+  - Hardy-Littlewood singular series
+  - prime gaps
+  - Dirichlet L-functions
+  - Ramanujan sums
+  - modular bias
+  - jumping champions
+  - Lean 4
+date-released: "2026-12-01"
+version: "1.0.0"

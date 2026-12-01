@@ -1,0 +1,1153 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Dirichlet L-Function Asymptotics for Conditional Higher-Order Singular Series, Pointwise Cumulant Cancellation, and Certified Cross-Prime Modular Inversions},
+  pdfauthor={Woojae Myung, MD, PhD},
+  pdfkeywords={Hardy-Littlewood singular series, prime gaps, Dirichlet L-functions, Ramanujan sums, modular bias, jumping champions}]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Res}{Res}
+
+\newcommand{\Ssig}{\mathfrak{S}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\CMS}{C_{\mathrm{MS}}}
+\newcommand{\radodd}{\rad_{\mathrm{odd}}}
+
+\title[Conditional Higher-Order Singular Series Asymptotics]{%
+Dirichlet $L$-Function Asymptotics for Conditional Higher-Order Singular Series, Pointwise Cumulant Cancellation, and Certified Cross-Prime Modular Inversions}
+
+\author[W. Myung]{Woojae Myung, MD, PhD}
+\address{Department of Neuropsychiatry, Seoul National University Bundang Hospital, \newline 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea; Tel: +82-31-787-7430}
+\email{wmyung@snu.ac.kr}
+
+\date{\today}
+
+\subjclass[2020]{Primary 11N05; Secondary 11M06, 11N36, 11P32}
+\keywords{Hardy--Littlewood singular series, prime gaps, Dirichlet $L$-functions, Ramanujan sums, modular bias, jumping champions}
+
+\begin{document}
+
+\begin{abstract}
+For an even integer $h \ge 2$, let $\Ssig_k(\mathcal{D})$ denote the Hardy--Littlewood singular series of a finite set $\mathcal{D} \subset \Z$, and define $A_k(h) := \sum_{1 \le j_1 < \dots < j_{k-2} < h} \Ssig_k(\{0,j_1,\dots,j_{k-2},h\})$ and $\Sigma_k(h) := A_k(h)/\Ssig_2(\{0,h\})$. Addressing an open question of Odlyzko--Rubinstein--Wolf (1999) and Goldston--Ledoan (2015) on the lower-order asymptotics of $A_k(h)$, we prove unconditionally that for every even modulus $M \ge 2$, every even residue $r \pmod M$ with least positive representative $r_0 \in \{2,4,\dots,M\}$, every $\varepsilon > 0$, and all $X \ge r_0$,
+\[
+\frac{1}{N(X;M,r)} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \bigl(\Sigma_3(h) - h + \log h + \gamma + \log(2\pi)\bigr)
+= \Delta_M^*(r) + O_{M,\varepsilon}\bigl(X^{-1/2+\varepsilon}\bigr),
+\]
+where $\Delta_M^*(r)$ is an explicit odd finite linear combination of $L(0,\chi)L(1,\chi)A_{d,\chi}$ over primitive odd Dirichlet characters $\chi \pmod d$ ($d \mid \radodd(M)$, $d > 1$, $(d,r)=1$), with $A_{d,\chi} := \prod_{q \nmid d}\bigl(1 - (1-\chi(q))^2/(q-1)^2\bigr)$. For odd primes $p \nmid r$, this yields $\Delta_{2p}^*(r) = \frac{2p}{(p-1)(p-2)} C(r;p)$ linking directly to the prime-modulus bias function $C(r;p)$ of Lemke Oliver--Soundararajan (2020), while generalizing it unconditionally to arbitrary even composite moduli $M$.
+
+Second, via an elementary divisor-sum argument and an exact closed-form $m$-dimensional discrete Fourier expansion of the conditional local factor $f_{m+2,p}(j_1,\dots,j_m;h)$ combined with the Montgomery--Vaughan orthogonality inequality, we prove unconditionally $|\Sigma_3(h) - h| \ll (\log h)^2$ and, for \emph{every} fixed $m \ge 2$ ($k = m+2 \ge 4$), the pointwise reduction
+\[
+m!\,\Sigma_{m+2}(h) = m\,h^{m-1}\,\Sigma_3(h) - (m-1)h^m + \binom{m}{2} h^{m-2} R_2(h) + O_{m,\varepsilon}\bigl(h^{m-3/2+\varepsilon}\bigr),
+\]
+the pointwise cumulant cancellation $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m = \binom{m}{2}h^{m-2}(-h\log h + (1 - \gamma - \log(2\pi))h) + O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ (proving zero $O(h^{m-1})$ modular bias at every order $m \ge 2$), and the unconditional residue-class asymptotic for all $m \ge 1$:
+\begin{align*}
+&\frac{1}{N(X;M,r)} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \frac{m!\,\Sigma_{m+2}(h) - h^m + \binom{m+1}{2} h^{m-1}\log h}{h^{m-1}} \\
+&\qquad = \binom{m}{2} - \binom{m+1}{2}(\gamma + \log(2\pi)) + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}\bigl(X^{-1/2+\varepsilon}\bigr).
+\end{align*}
+
+For $M = 30$, the sole non-additive cross-prime interaction is governed by $\Q(\sqrt{-15})$ ($h(-15) = 2$), with amplitude $c_{15} = \frac{5\pi}{8\sqrt{15}} \prod_{q \ge 7,\, (\frac{-15}{q})=-1}(1 - 4/(q-1)^2) \in [0.411748, 0.411765]$. Using $60$-digit directed-rounding interval arithmetic, we certify the cross-prime rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$), and modulo $30$. We also prove a Parseval $L^2$ variance identity for $\Delta_M^*$, Riesz and truncated-Euler formulas for $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and local identities for $\Sigma_{m+2}(h)$, alongside numerical checks up to $h \le 200{,}000$ and prime-gap experiments up to $1.003 \times 10^{12}$.
+\end{abstract}
+
+\maketitle
+\newpage
+
+\section{Introduction}
+
+For a finite set of distinct integers $\mathcal{D} = \{d_1,\dots,d_k\}$, the Hardy--Littlewood singular series is defined by the absolutely convergent Euler product
+\begin{equation}\label{eq:S_def}
+\Ssig_k(\mathcal{D}) := \prod_{p} \left(1 - \frac{1}{p}\right)^{-k}\left(1 - \frac{\nu_p(\mathcal{D})}{p}\right),
+\end{equation}
+where $\nu_p(\mathcal{D}) := \#\{d \bmod p : d \in \mathcal{D}\}$. Under the quantitative Hardy--Littlewood prime $k$-tuple conjecture, the count of $n \le x$ for which $n + d_1, \dots, n + d_k$ are simultaneously prime is asymptotic to $\Ssig_k(\mathcal{D})\, x / (\log x)^k$.
+
+In the study of prime gaps, jumping champions, and lag-$k$ prime gap counts $H_k(x; h) := \#\{p_n \le x : p_{n+k} - p_n = h\}$, inclusion--exclusion over interior primes in $(p, p + h)$ leads directly to the endpoint-fixed singular series sums
+\begin{equation}\label{eq:Ak_def}
+A_k(h) := \sum_{1 \le j_1 < \dots < j_{k-2} < h} \Ssig_k(\{0, j_1, \dots, j_{k-2}, h\}), \qquad
+\Sigma_k(h) := \frac{A_k(h)}{\Ssig_2(\{0,h\})},
+\end{equation}
+defined for every even integer $h \ge 2$ (for which $\Ssig_2(\{0,h\}) > 0$). When $k = 3$,
+\begin{equation}\label{eq:Sigma3_def}
+\Sigma_3(h) = \frac{A_3(h)}{\Ssig_2(\{0,h\})} = \sum_{1 \le j < h} w_h(j), \qquad w_h(j) := \frac{\Ssig_3(\{0,j,h\})}{\Ssig_2(\{0,h\})}.
+\end{equation}
+Heuristically, under the Hardy--Littlewood $k$-tuple conjecture, $\Sigma_3(h)/\log x$ approximates the conditional expectation $\E[\pi(p+h-1)-\pi(p) \mid p, p+h \text{ prime}]$ of the number of interior primes strictly between two primes separated by $h$.
+
+While the \emph{unconditioned} averages of $\Ssig_k(\mathcal{D})$ over all distinct $k$-tuples in $[1, h]$ are classical---initiated by Gallagher \cite{Gallagher1976}, refined for $k=2$ by Goldston \cite{Goldston1990} and Friedlander--Goldston \cite{FriedlanderGoldston1995}, and extended to general $k$ by Montgomery--Soundararajan \cite{MontgomerySoundararajan2004}---much less has been proved for the endpoint-fixed sums $A_k(h)$. Odlyzko, Rubinstein, and Wolf \cite{OdlyzkoRubinsteinWolf1999} proved $A_k(h) = \Ssig_2(h)\frac{h^{k-2}}{(k-2)!} + O_k(h^{k-2}/\log\log h)$ and gave numerical evidence for a remainder $O_k(\Ssig_2(h) h^{k-3}\log h)$. Goldston and Ledoan \cite[Section~5]{GoldstonLedoan2015} (see also \cite{GoldstonLedoan2013,FengWu2012}) improved the remainder to $O_k(h^{k-3+\varepsilon})$ and explicitly remarked that it would be interesting to determine whether the method of Montgomery and Soundararajan can be made to apply to $A_k(h)$. Recent breakthroughs have substantially advanced the unconditioned theory: Kuperberg \cite{Kuperberg2025a,Kuperberg2025b} and Bloom--Kuperberg \cite{BloomKuperberg2025} established near-optimal bounds for unconditioned odd moments $R_k(h)$ and smoothly weighted progression averages; Leung \cite{Leung2024a,Leung2024b} analyzed unconditioned singular series averages along arithmetic progressions and lattices to large moduli; de la Bret\`eche \cite{delaBreteche2026} proved the exact asymptotic $R_3(h) = \frac{9}{4}h(\log h)^2(1 + O((\log\log h)^{12}/\log h))$ for the unconditioned third centered moment; and, conditionally on a sufficiently uniform Hardy--Littlewood prime $k$-tuple conjecture, Freiberg \cite{Freiberg2026} (see also \cite{FunkhouserGoldstonLedoan2018}) derived second-order Poisson biases for primes in unconditioned short intervals via finite-sieve inclusion--exclusion. However, none of these works treats the endpoint-conditioned ratios $\Sigma_k(h) = A_k(h)/\Ssig_2(h)$ ($k \ge 3$) in residue classes.
+
+Independently, in the study of consecutive primes in arithmetic progressions modulo a prime $q$, Lemke Oliver and Soundararajan \cite{LOS2016,LOS2020} (see also Holt \cite{Holt2016}) analyzed the second-order transition bias constant $c_2(q; (a,b))$ under the Hardy--Littlewood conjecture. For prime $q$ and $a \not\equiv b \pmod q$, they introduced \cite[eqs.~(1.2)--(1.4)]{LOS2020} the absolutely convergent Euler product
+\begin{equation}\label{eq:Aqchi_def}
+A_{q,\chi} := \prod_{p \nmid q} \left(1 - \frac{(1 - \chi(p))^2}{(p - 1)^2}\right)
+\end{equation}
+and the odd-character bias function
+\begin{equation}\label{eq:Ckq_def}
+C(k; q) := \frac{1}{\varphi(q)} \sum_{\chi \neq \chi_0 \pmod q} \overline{\chi}(k)\, L(0,\chi)\, L(1,\chi)\, A_{q,\chi}.
+\end{equation}
+
+The primary purpose of this paper is to prove unconditional asymptotic formulas with square-root error terms for $\Sigma_{m+2}(h)$ modulo \emph{every} even integer $M \ge 2$ and for \emph{every} fixed order $m \ge 1$ ($k = m + 2 \ge 3$), together with pointwise structural identities (Theorems~\ref{thm:main} and~\ref{thm:sigma4}). This simultaneously:
+\begin{enumerate}
+\item resolves the exact logarithmic term $-\log h$, global constant $-(\gamma + \log(2\pi))$, and exact residue-class $O(1)$ bias $\Delta_M^*(r)$ of $\Sigma_3(h)$ in residue-class average, while sharpening Goldston--Ledoan's pointwise bound for $k = 3$ from $O_\varepsilon(h^\varepsilon)$ to $|\Sigma_3(h) - h| \ll (\log h)^2$;
+\item uncovers an exact structural bridge for every odd prime $p$ and even $r \not\equiv 0 \pmod p$:
+\[
+\Delta_{2p}^*(r) = \frac{2p}{(p-1)(p-2)}\, C(r; p),
+\]
+linking the endpoint-fixed singular series average $A_3(h)/\Ssig_2(h)$ directly to the Lemke Oliver--Soundararajan bias function \eqref{eq:Ckq_def}, and generalizing it unconditionally to arbitrary even composite moduli $M \ge 2$;
+\item proves unconditionally for \emph{all} $m \ge 2$ ($k = m + 2 \ge 4$) (Theorem~\ref{thm:sigma4}) the pointwise reduction $m!\,\Sigma_{m+2}(h) = m\,h^{m-1}\,\Sigma_3(h) - (m-1)h^m + \binom{m}{2}h^{m-2}R_2(h) + O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$, the exact pointwise cancellation $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m = \binom{m}{2}h^{m-2}R_2(h) + O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ showing zero $O(h^{m-1})$ modular bias at every order $m \ge 2$, and the unconditional residue-class asymptotic with bias $m\,\Delta_M^*(r)$ for every $m \ge 1$;
+\item proves rigorously, via end-to-end $60$-digit directed-rounding interval arithmetic on the strictly nonzero Euler tail, the counterintuitive cross-prime modular rank inversions ($2 > 6 > 0 > 4 > 8$ modulo $10$, $6 > 2 > 4 > 0 > 10 > 12 > 8$ modulo $14$, and the full $15$-class ordering modulo $30$ driven by $\Q(\sqrt{-15})$ of class number $h(-15) = 2$); and
+\item establishes exact structural identities (Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}) for the Parseval $L^2$ variance of $\Delta_M^*$, the truncated-Euler and Riesz representations of $W_P(r)$ and $\Delta_P^*(r) - W_P(r)$, and the complete closed-form $m$-dimensional Fourier transform of $f_{m+2,p}(j_1,\dots,j_m;h)$ for all $m \ge 1$.
+\end{enumerate}
+
+\begin{remark}[Epistemic scope]
+Theorems~\ref{thm:local}--\ref{thm:sigma4}, Corollaries~\ref{cor:global}--\ref{cor:certified}, and Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local} are \emph{unconditional} statements about the arithmetic functions $\Sigma_k(h)$ ($k \ge 3$) and $\Delta_M^*(r)$. The pointwise lower-order behavior of $R(h) := \Sigma_3(h) - h + \log h - \CMS$ (including unconditional unboundedness along primorials; Section~\ref{sec:numerics}) remains open, and the bridge to actual lag-$k$ prime gap counts $H_k(I;h)/\Ssig_2(h)$ in Section~\ref{sec:empirical} is conditional on the Hardy--Littlewood $k$-tuple heuristic and on the interior-count models specified there. Our literature discussion reflects direct inspection of the cited primary sources \cite{Gallagher1976,Goldston1990,FriedlanderGoldston1995,OdlyzkoRubinsteinWolf1999,MontgomerySoundararajan2004,FengWu2012,GoldstonLedoan2013,GoldstonLedoan2015,LOS2016,Holt2016,FunkhouserGoldstonLedoan2018,LOS2020,Leung2024a,Leung2024b,BloomKuperberg2025,Kuperberg2025a,Kuperberg2025b,delaBreteche2026,Freiberg2026} (supplemented by arXiv and Google Scholar searches through November 2026) and does not purport to certify exhaustively every uncited work. Appendix~\ref{app:ai} records AI assistance, provenance, and verification status.
+\end{remark}
+
+\section{Statement of Main Results}
+
+Throughout, $e(x) := e^{2\pi i x}$, $\|x\| := \min_{n \in \Z} |x - n|$, $\gamma$ denotes the Euler--Mascheroni constant, and
+\[
+\CMS := -(\gamma + \log(2\pi)) = -2.415092731317\dots
+\]
+For any prime $p$ and integer $n$, let $c_p(n) := \sum_{a=1}^{p-1} e(an/p) = p\1_{p \mid n} - 1$ be the Ramanujan sum, and let $\Ssig_{2,p}(n) := 1 + c_p(n)/(p-1)^2$ denote the local $p$-factor of $\Ssig_2(\{0,n\})$. For any positive integer $M$, write $\rad(M) := \prod_{p \mid M} p$ and $\radodd(M) := \prod_{p \mid M,\, p \ge 3} p$.
+
+\begin{theorem}[Exact local representations and finite-primorial antisymmetry]\label{thm:local}
+Let $h \ge 2$ be even, $1 \le j < h$, and $k := h - j$.
+\begin{enumerate}
+\item \emph{(Local Euler factor)} The quotient $w_h(j) = \Ssig_3(\{0,j,h\})/\Ssig_2(\{0,h\}) = \prod_p f_p(j;h)$ satisfies $f_2(j;h) = 1 + c_2(j) = 2\1_{2 \mid j}$ and, for every odd prime $p \ge 3$,
+\begin{equation}\label{eq:fp_local}
+f_p(j;h) = \begin{cases}
+1 + \dfrac{c_p(j)}{(p-1)^2} = \Ssig_{2,p}(j), & \text{if } p \mid h, \\[3mm]
+1 + \dfrac{c_p(j) + c_p(h-j)}{(p-1)(p-2)} = \Ssig_{2,p}(j) + \dfrac{p}{(p-1)^2(p-2)} \displaystyle\sum_{\substack{\chi_p \bmod p \\ \chi_p \ne \chi_{0,p}}} \overline{\chi_p}(h)\,\chi_p(j), & \text{if } p \nmid h,
+\end{cases}
+\end{equation}
+where the character identity holds identically for every $j \in \Z$ (including $p \mid j$).
+
+\item \emph{(Exact $2\mathrm{D}$ additive Fourier expansion)} For every odd prime $p \ge 3$ and all $j, k \in \Z$,
+\begin{equation}\label{eq:fp_2d}
+f_p(j; j+k) = 1 + \frac{c_p(j) + c_p(k)}{(p-1)^2} - \frac{c_p(j)\,c_p(k) - c_p(j+k)}{(p-1)^2(p-2)} = \sum_{a, b \bmod p} \widehat{f}_p(a,b)\, e\!\left(\frac{aj + bk}{p}\right),
+\end{equation}
+with exact Fourier coefficients
+\begin{equation}\label{eq:fhat_p}
+\widehat{f}_p(a,b) = \begin{cases}
+1, & a \equiv b \equiv 0 \pmod p, \\[1mm]
+\dfrac{1}{(p-1)^2}, & \text{exactly one of } a, b \text{ is } \not\equiv 0 \pmod p, \\[2.5mm]
+0, & a \equiv b \not\equiv 0 \pmod p, \\[1mm]
+-\dfrac{1}{(p-1)^2(p-2)}, & a \not\equiv 0,\; b \not\equiv 0,\; a \not\equiv b \pmod p.
+\end{cases}
+\end{equation}
+
+\item \emph{(Exact finite-primorial mirror antisymmetry)} For any even squarefree integer $P \ge 2$, let $\Sigma_{3,P}(h) := \sum_{j=1}^{h-1} \prod_{p \mid P} f_p(j;h)$. Then $\Sigma_{3,P}(h) = \frac{P}{\varphi(P)} E_{\mathrm{joint}}(h;P)$, where $E_{\mathrm{joint}}(h;P)$ is the mean number of reduced residues modulo $P$ strictly between $a$ and $a+h$ over all admissible $a \bmod P$ with $\gcd(a(a+h),P) = 1$. Moreover, setting $W_P(h) := \Sigma_{3,P}(h) - h + P/\varphi(P)$, one has $W_P(P) = 0$ and
+\begin{equation}\label{eq:mirror_odd}
+W_P(h) + W_P(P - h) = 0 \qquad (2 \le h \le P - 2,\; 2 \mid h).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional residue-class asymptotic for $\Sigma_3(h)$]\label{thm:main}
+Let $M \ge 2$ be any even integer, let $r$ be any even residue modulo $M$, and let $r_0 \in \{2,4,\dots,M\}$ be the unique even representative of $r \pmod M$. For every $X \ge r_0$, set $N(X;M,r) := \#\{2 \le h \le X : h \equiv r \pmod M\} \ge 1$. Then for every $\varepsilon > 0$ and all $X \ge r_0$,
+\begin{equation}\label{eq:main_asymp}
+\frac{1}{N(X;M,r)} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \bigl(\Sigma_3(h) - h + \log h + \gamma + \log(2\pi)\bigr)
+= \Delta_M^*(r) + O_{M,\varepsilon}\!\left(X^{-1/2+\varepsilon}\right),
+\end{equation}
+where $\Delta_M^*(r)$ is given explicitly by
+\begin{equation}\label{eq:DeltaM_def}
+\Delta_M^*(r) := 2 \sum_{\substack{d \mid \radodd(M),\; d > 1 \\ (d,r) = 1}} \omega(d) \sum_{\substack{\chi \bmod d \\ \chi \text{ primitive, odd}}} \overline{\chi}(r)\, L(0,\chi)\, L(1,\chi)\, A_{d,\chi},
+\end{equation}
+with $\omega(d) := \prod_{p \mid d} \frac{p}{(p-1)^2(p-2)}$ and the absolutely convergent Euler product
+\begin{equation}\label{eq:Adchi_def}
+A_{d,\chi} := \prod_{\substack{q \text{ prime} \\ q \nmid d}} \left(1 - \frac{(1 - \chi(q))^2}{(q - 1)^2}\right)
+= \bigl(2\chi(2) - \chi(2)^2\bigr) \prod_{\substack{q \text{ odd prime} \\ q \nmid d}} \left(1 - \frac{(1 - \chi(q))^2}{(q - 1)^2}\right).
+\end{equation}
+In particular, for any odd prime $p$ and even $r \not\equiv 0 \pmod p$,
+\begin{equation}\label{eq:LOS_bridge}
+\Delta_{2p}^*(r) = \frac{2p}{(p-1)(p-2)}\, C(r;p),
+\end{equation}
+where $C(r;p)$ is the Lemke Oliver--Soundararajan bias function \eqref{eq:Ckq_def}.
+\end{theorem}
+
+\begin{theorem}[Pointwise $\Sigma_3$ bound, pointwise reduction and cumulant cancellation for all $m \ge 2$, and unconditional residue-class asymptotics for all $k = m + 2 \ge 3$]\label{thm:sigma4}
+Let $R_2(h) := 2\sum_{d=1}^{h-1}(h - d)\Ssig_2(\{0,d\}) - h^2$ denote the unconditioned pair-singular-series defect.
+\begin{enumerate}
+\item \emph{(Pointwise $\Sigma_3$ bound)} For every even integer $h \ge 2$,
+\begin{equation}\label{eq:pointwise_sigma3}
+\Sigma_3(h) = h + O\bigl((\log h)^2\bigr).
+\end{equation}
+\item \emph{(Pointwise reduction and cumulant cancellation for all $m \ge 2$)} For every fixed integer $m \ge 2$, every even integer $h \ge 2$, and every $\varepsilon > 0$,
+\begin{equation}\label{eq:pointwise_sigma4}
+m!\,\Sigma_{m+2}(h) = m\,h^{m-1}\,\Sigma_3(h) - (m - 1)h^m + \binom{m}{2} h^{m-2} R_2(h) + O_{m,\varepsilon}\!\left(h^{m - 3/2 + \varepsilon}\right),
+\end{equation}
+and consequently, unconditionally and pointwise for every even $h \ge 2$,
+\begin{equation}\label{eq:pointwise_D2}
+\begin{split}
+m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m
+&= \binom{m}{2} h^{m-2} R_2(h) + O_{m,\varepsilon}\!\left(h^{m - 3/2 + \varepsilon}\right) \\
+&= \binom{m}{2} h^{m-2}\bigl(-h\log h + (1 + \CMS)h\bigr) + O_{m,\varepsilon}\!\left(h^{m - 3/2 + \varepsilon}\right).
+\end{split}
+\end{equation}
+In particular, at $m = 2$, the conditional second factorial cumulant $D_2(h) := 2\Sigma_4(h) - \Sigma_3(h)^2$ satisfies $D_2(h) = R_2(h) + O_\varepsilon(h^{1/2+\varepsilon})$, exhibiting zero $O(h)$ modular bias.
+\item \emph{(Unconditional residue-class asymptotic for all $k = m + 2 \ge 3$)} For every fixed integer $m \ge 1$, every even modulus $M \ge 2$, every even residue $r \pmod M$ with least positive representative $r_0 \in \{2,4,\dots,M\}$, every $\varepsilon > 0$, and all $X \ge r_0$,
+\begin{equation}\label{eq:sigma4_asymp}
+\begin{split}
+&\frac{1}{N(X;M,r)} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}}
+\frac{m!\,\Sigma_{m+2}(h) - h^m + \binom{m+1}{2} h^{m-1}\log h}{h^{m-1}} \\
+&\qquad = \binom{m}{2} + \binom{m+1}{2}\CMS + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}\!\left(X^{-1/2+\varepsilon}\right).
+\end{split}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Global average]\label{cor:global}
+Taking $M = 2$ and $r = 0$ ($\radodd(2) = 1$, so $\Delta_2^*(0) = 0$) yields, for every $\varepsilon > 0$ and all $X \ge 2$,
+\[
+\frac{1}{\lfloor X/2 \rfloor} \sum_{\substack{2 \le h \le X \\ 2 \mid h}} \bigl(\Sigma_3(h) - h + \log h\bigr)
+= -\gamma - \log(2\pi) + O_\varepsilon\!\left(X^{-1/2+\varepsilon}\right).
+\]
+\end{corollary}
+
+\begin{corollary}[Antisymmetry, radical invariance, and martingale consistency]\label{cor:symmetry}
+For every even integer $M \ge 2$ and even residue $r \pmod M$:
+\begin{enumerate}
+\item $\Delta_M^*(-r) = -\Delta_M^*(r)$ and $\Delta_M^*(0) = 0$;
+\item $\Delta_M^*(r)$ depends only on $r \bmod \radodd(M)$; in particular, $\Delta_{2^a}^*(r) = 0$ for all $a \ge 1$ and $\Delta_{2^a 3^b}^*(r) = \Delta_6^*(r \bmod 6)$ for all $a, b \ge 1$;
+\item whenever $M_1 \mid M_2$ are even, for every even residue $r \pmod{M_1}$,
+\[
+\frac{M_1}{M_2} \sum_{\substack{r' \bmod M_2 \\ r' \equiv r \pmod{M_1}}} \Delta_{M_2}^*(r') = \Delta_{M_1}^*(r).
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Closed forms and verified interval-arithmetic rank inversions]\label{cor:certified}
+Using the elementary tail bound on the strictly nonzero tail product $T_P(\chi)$ (Section~\ref{sec:proof_cors}) evaluated at $P = 50{,}000$ in end-to-end $60$-digit directed-rounding interval arithmetic:
+\begin{enumerate}
+\item \emph{($M = 6$)} For $\chi_3 = (\frac{\cdot}{3})$,
+\[
+\Delta_6^*(2) = -\Delta_6^*(4) = \frac{\pi}{2\sqrt{3}} \prod_{\substack{q \equiv 2 \pmod 3 \\ q \ge 5}} \left(1 - \frac{4}{(q-1)^2}\right) \in [0.626072,\, 0.626098].
+\]
+\item \emph{($M = 10$)} $\Delta_{10}^*(2) \in [0.543279, 0.543369]$, $\Delta_{10}^*(6) \in [0.184710, 0.184800]$, $\Delta_{10}^*(0) = 0$, $\Delta_{10}^*(4) = -\Delta_{10}^*(6)$, and $\Delta_{10}^*(8) = -\Delta_{10}^*(2)$. Every adjacent gap exceeds the sum of the two certified interval half-widths by a factor $\ge 4{,}030$, certifying the rank inversion
+\[
+\Delta_{10}^*(2) > \Delta_{10}^*(6) > \Delta_{10}^*(0) > \Delta_{10}^*(4) > \Delta_{10}^*(8),
+\]
+in contrast to the single-prime model $W_{10}(r) = (5-r)/6$ ($2 > 4 > 0 > 6 > 8$).
+\item \emph{($M = 14$)} Among the three odd characters modulo $7$, the quadratic character $(\frac{\cdot}{7})$ has $A_{7,(\cdot/7)} = 0$ identically due to the $q = 3$ factor. The remaining conjugate pair yields
+\[
+\Delta_{14}^*(6) \in [0.313413,\, 0.313456],\quad
+\Delta_{14}^*(2) \in [0.180608,\, 0.180665],\quad
+\Delta_{14}^*(4) \in [0.132769,\, 0.132827],
+\]
+with odd reflections for $r = 8, 10, 12$. Every adjacent gap exceeds the sum of the two certified half-widths by a factor $\ge 845$, certifying the rank inversion
+\[
+\Delta_{14}^*(6) > \Delta_{14}^*(2) > \Delta_{14}^*(4) > \Delta_{14}^*(0) > \Delta_{14}^*(10) > \Delta_{14}^*(12) > \Delta_{14}^*(8),
+\]
+in contrast to $W_{14}(r) = (7-r)/15$ ($2 > 4 > 6 > 0 > 8 > 10 > 12$).
+\item \emph{($M = 30$ and $\Q(\sqrt{-15})$ class-number decomposition)} For every even $r \pmod{30}$,
+\begin{equation}\label{eq:mod30_decomp}
+\Delta_{30}^*(r) = \Delta_6^*(r) + \Delta_{10}^*(r) + c_{15}\,\chi_{-15}(r),
+\end{equation}
+where $\chi_{-15}(n) = \bigl(\frac{-15}{n}\bigr) = \bigl(\frac{n}{3}\bigr)\bigl(\frac{n}{5}\bigr)$ is the unique primitive odd character modulo $15$ (Kronecker symbol of $\Q(\sqrt{-15})$, class number $h(-15) = 2$, unit group order $w(-15) = 2$), with
+\[
+c_{15} = \frac{5\pi}{8\sqrt{15}} \prod_{\substack{q \ge 7 \\ (\frac{-15}{q}) = -1}} \left(1 - \frac{4}{(q-1)^2}\right) \in [0.411748,\, 0.411765] \subset [0.41174,\, 0.41177].
+\]
+All $15$ even classes modulo $30$ are strictly ordered as $2 > 20 > 12 > 8 > 26 > 6 > 14 > 0 > 16 > 24 > 4 > 22 > 18 > 10 > 28$ with certified minimum gap/half-width-sum ratio $\ge 444$.
+\end{enumerate}
+\end{corollary}
+
+We also record three exact structural extensions proved unconditionally alongside Theorem~\ref{thm:main}.
+
+\begin{proposition}[Exact Parseval $L^2$ variance identity]\label{prop:parseval}
+For every even integer $M \ge 2$ with $M_{\mathrm{odd}} := \radodd(M)$,
+\begin{equation}\label{eq:parseval}
+\Var(\Delta_M^*) := \frac{2}{M} \sum_{\substack{0 \le r < M \\ 2 \mid r}} \bigl(\Delta_M^*(r)\bigr)^2
+= 4 \sum_{\substack{d \mid M_{\mathrm{odd}} \\ d > 1}} \frac{\varphi(d)}{d}\,\omega(d)^2 \sum_{\substack{\chi \bmod d \\ \chi \text{ primitive, odd}}} \bigl|L(0,\chi)\, L(1,\chi)\, A_{d,\chi}\bigr|^2.
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[Exact Riesz and truncated-Euler identities for $W_M(r)$ and $\Delta_M^*(r) - W_M(r)$]\label{prop:riesz_diff}
+Let $M \ge 2$ be any even squarefree integer.
+\begin{enumerate}
+\item For every even residue $r$ with $2 \le r \le M - 2$, write $w_{r,M}(j) := \prod_{p \mid M} f_p(j;r)$, $\Ssig_{2,M}(j) := \prod_{p \mid M} \Ssig_{2,p}(j)$, and $\Ssig_2^{(M)}(j) := \prod_{p \nmid M} \Ssig_{2,p}(j)$. Then
+\[
+\lim_{Y \to \infty} \frac{2}{Y} \sum_{j=1}^{Y} (Y - j)\bigl(w_{r,M}(j) - \Ssig_{2,M}(j)\bigr) = W_M(r),
+\]
+and consequently
+\[
+\Delta_M^*(r) - W_M(r) = \lim_{Y \to \infty} \frac{2}{Y} \sum_{j=1}^{Y} (Y - j)\bigl(w_{r,M}(j) - \Ssig_{2,M}(j)\bigr)\bigl(\Ssig_2^{(M)}(j) - 1\bigr).
+\]
+\item For every even integer $r \ge 2$ (in particular $r \in \{2,4,\dots,M\}$), $W_M(r)$ depends only on $r \bmod M$ and equals the exact Euler-product truncation of $\Delta_M^*(r)$ to the primes dividing $M$:
+\begin{equation}\label{eq:WM_trunc_euler}
+W_M(r) = 2 \sum_{\substack{d \mid M_{\mathrm{odd}},\; d > 1 \\ (d,r) = 1}} \omega(d) \sum_{\substack{\chi \bmod d \\ \chi \text{ primitive, odd}}} \overline{\chi}(r)\, L(0,\chi) \prod_{\substack{p \mid M \\ p \nmid d}} \left(1 - \frac{\chi(p)}{p}\right)^{-1}\!\left(1 - \frac{(1 - \chi(p))^2}{(p - 1)^2}\right).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Local identities and complete $m$-dimensional DFT for $\Sigma_{m+2}(h)$]\label{prop:sigma4_local}
+For $m \ge 1$ and any prime $p$, define the slot-indexed local $(m+1)$-point factor (allowing repeated entries) and conditional $(m+2)$-point factor by
+\[
+\widetilde{\Ssig}_{m+1,p}(0,j_1,\dots,j_m) := \left(1 - \frac{1}{p}\right)^{-(m+1)}\left(1 - \frac{\nu_p(\{0,j_1,\dots,j_m\})}{p}\right),
+\]
+\[
+f_{m+2,p}(j_1,\dots,j_m; h) := \frac{p^m\bigl(p - \nu_p(\{0,j_1,\dots,j_m,h\})\bigr)}{(p-1)^m\bigl(p - \nu_p(\{0,h\})\bigr)},
+\]
+noting that $\widetilde{\Ssig}_{m+1,p}(0,j_1,\dots,j_m)$ agrees with the local $p$-factor of $\Ssig_{m+1}(\{0,j_1,\dots,j_m\})$ whenever $0, j_1, \dots, j_m$ are pairwise distinct.
+\begin{enumerate}
+\item \emph{(Marginal projection)} For every prime $p$ and all $j_1,\dots,j_{m-1}, h \in \Z$ (with $2 \mid h$ if $p = 2$),
+\[
+\frac{1}{p} \sum_{j_m \bmod p} f_{m+2,p}(j_1,\dots,j_m; h) = f_{m+1,p}(j_1,\dots,j_{m-1}; h).
+\]
+\item \emph{(Endpoint averaging)} For every odd prime $p \ge 3$ and all $j_1,\dots,j_m \in \Z$,
+\[
+\frac{1}{p} \sum_{h \bmod p} f_{m+2,p}(j_1,\dots,j_m; h) = \widetilde{\Ssig}_{m+1,p}(0,j_1,\dots,j_m).
+\]
+\item \emph{(Complete $m$-dimensional Fourier transform for all $m \ge 1$)} For every $m \ge 1$, every odd prime $p \ge 3$, every $h \in \Z$, and all $\mathbf{a} = (a_1,\dots,a_m) \in (\Z/p\Z)^m$, let $t := \#\{i \in \{1,\dots,m\} : a_i \not\equiv 0 \pmod p\}$ and $A := a_1 + \dots + a_m \pmod p$. Then the $m$-dimensional discrete Fourier transform
+\[
+\widehat{f_{m+2,p}}(\mathbf{a};h) := \frac{1}{p^m}\sum_{j_1,\dots,j_m \bmod p} f_{m+2,p}(j_1,\dots,j_m;h)\, e\!\left(-\frac{a_1 j_1 + \dots + a_m j_m}{p}\right)
+\]
+is given identically (independent of $m$ once $t$ and $A$ are fixed) by
+\begin{equation}\label{eq:f4_dft}
+\widehat{f_{m+2,p}}(\mathbf{a};h) = \begin{cases}
+\dfrac{(-1)^t}{(p-1)^t}, & A \equiv 0 \pmod p, \\[2.5mm]
+\dfrac{(-1)^{t-1}}{(p-1)^{t+1}}, & A \not\equiv 0 \pmod p,\; p \mid h, \\[2.5mm]
+\dfrac{(-1)^{t-1}\bigl(1 + e(-Ah/p)\bigr)}{(p-1)^t(p-2)}, & A \not\equiv 0 \pmod p,\; p \nmid h.
+\end{cases}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\section{Proof of Theorem~\ref{thm:local}}\label{sec:proof_local}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+(1) Since $h \ge 2$ is even, $\nu_2(\{0,h\}) = 1 < 2$, and for every odd prime $p$, $\nu_p(\{0,h\}) \in \{1,2\} < p$. Thus $\Ssig_2(\{0,h\}) > 0$ and $w_h(j) = \prod_p f_p(j;h)$ converges absolutely with
+\[
+f_p(j;h) = \frac{(1-1/p)^{-3}(1-\nu_p(\{0,j,h\})/p)}{(1-1/p)^{-2}(1-\nu_p(\{0,h\})/p)}
+= \frac{p\bigl(p - \nu_p(\{0,j,h\})\bigr)}{(p-1)\bigl(p - \nu_p(\{0,h\})\bigr)}.
+\]
+At $p = 2$, $\nu_2(\{0,h\}) = 1$ gives $f_2(j;h) = 2(2 - \nu_2(\{0,j,h\})) = 2\1_{2 \mid j} = 1 + c_2(j)$.
+
+For an odd prime $p \mid h$, $\nu_p(\{0,h\}) = 1$; then $\nu_p(\{0,j,h\}) = 1$ if $p \mid j$ (yielding $\frac{p}{p-1} = 1 + \frac{p-1}{(p-1)^2}$) and $\nu_p(\{0,j,h\}) = 2$ if $p \nmid j$ (yielding $\frac{p(p-2)}{(p-1)^2} = 1 - \frac{1}{(p-1)^2}$), both equal to $1 + c_p(j)/(p-1)^2 = \Ssig_{2,p}(j)$.
+
+For an odd prime $p \nmid h$, $\nu_p(\{0,h\}) = 2$, and $p \mid j$ and $p \mid (h-j)$ are mutually exclusive. If $p \mid j$ or $p \mid (h-j)$, then $\nu_p(\{0,j,h\}) = 2$ and $f_p = \frac{p}{p-1} = 1 + \frac{(p-1)+(-1)}{(p-1)(p-2)}$; otherwise $\nu_p(\{0,j,h\}) = 3$ and $f_p = \frac{p(p-3)}{(p-1)(p-2)} = 1 + \frac{-2}{(p-1)(p-2)}$ (valid also at $p = 3$, where $f_3 = 0$). This gives the Ramanujan representation. For the character identity when $p \nmid h$, character orthogonality modulo $p$ gives
+\[
+\sum_{\substack{\chi_p \bmod p \\ \chi_p \ne \chi_{0,p}}} \overline{\chi_p}(h)\,\chi_p(j)
+= \begin{cases}
+0, & p \mid j,\\
+p - 2, & j \equiv h \pmod p,\\
+-1, & p \nmid j,\; j \not\equiv h \pmod p.
+\end{cases}
+\]
+Comparing $f_p(j;h) - \Ssig_{2,p}(j)$ on the same three cases gives $0$, $\frac{p}{p-1} - \frac{p(p-2)}{(p-1)^2} = \frac{p}{(p-1)^2} = \frac{p(p-2)}{(p-1)^2(p-2)}$, and $\frac{p(p-3)}{(p-1)(p-2)} - \frac{p(p-2)}{(p-1)^2} = \frac{-p}{(p-1)^2(p-2)}$, verifying \eqref{eq:fp_local}.
+
+(2) Fix an odd prime $p \ge 3$ and let $h = j + k$. Evaluating
+\[
+F_p(j,k) := 1 + \frac{c_p(j) + c_p(k)}{(p-1)^2} - \frac{c_p(j)\,c_p(k) - c_p(j+k)}{(p-1)^2(p-2)}
+\]
+on the four orbit types in $(\Z/p\Z)^2$ gives:
+\begin{itemize}
+\item $(j,k) \equiv (0,0)$: $1 + \frac{2}{p-1} - \frac{(p-1)(p-2)}{(p-1)^2(p-2)} = \frac{p}{p-1} = f_p(0;0)$;
+\item $j \equiv 0, k \not\equiv 0$ (and symmetrically $k \equiv 0, j \not\equiv 0$): $1 + \frac{p-2}{(p-1)^2} - \frac{-(p-2)}{(p-1)^2(p-2)} = \frac{p}{p-1} = f_p(0;k)$;
+\item $j + k \equiv 0, j \not\equiv 0$: $1 - \frac{2}{(p-1)^2} - \frac{-(p-2)}{(p-1)^2(p-2)} = \frac{p(p-2)}{(p-1)^2} = f_p(j;0)$;
+\item $j, k, j+k \not\equiv 0$: $1 - \frac{2}{(p-1)^2} - \frac{2}{(p-1)^2(p-2)} = \frac{p(p-3)}{(p-1)(p-2)} = f_p(j;j+k)$.
+\end{itemize}
+Since $c_p(j)c_p(k) - c_p(j+k) = \sum_{a \not\equiv 0,\, b \not\equiv 0,\, a \not\equiv b} e((aj+bk)/p)$, reading off the coefficients of $e((aj+bk)/p)$ yields \eqref{eq:fp_2d}--\eqref{eq:fhat_p}.
+
+(3) Let $P \ge 2$ be even and squarefree. By the Chinese Remainder Theorem (CRT),
+\[
+\frac{\#\{a \bmod P : \gcd(a(a+j)(a+h), P) = 1\}}{\#\{a \bmod P : \gcd(a(a+h), P) = 1\}}
+= \prod_{p \mid P} \frac{p - \nu_p(\{0,j,h\})}{p - \nu_p(\{0,h\})}
+= \frac{\varphi(P)}{P} \prod_{p \mid P} f_p(j;h).
+\]
+Summing over $1 \le j < h$ gives $E_{\mathrm{joint}}(h;P) = \frac{\varphi(P)}{P}\Sigma_{3,P}(h)$. For $2 \le h \le P - 2$ even, $a \bmod P$ satisfies $\gcd(a(a+h),P) = 1$ if and only if $a' := a + h \bmod P$ satisfies $\gcd(a'(a' + P - h),P) = 1$. The interval $(a, a + P)$ contains $\varphi(P) - 1$ integers coprime to $P$, one of which is $a + h$; the remaining $\varphi(P) - 2$ are partitioned disjointly between $(a, a+h)$ and $(a+h, a+P)$. Averaging over admissible $a \bmod P$ yields $E_{\mathrm{joint}}(h;P) + E_{\mathrm{joint}}(P - h;P) = \varphi(P) - 2$. Multiplying by $P/\varphi(P)$ and subtracting $h + (P - h) = P$ proves \eqref{eq:mirror_odd}. At $h = P$, every reduced residue $a \bmod P$ is admissible and $(a, a+P)$ contains $\varphi(P)-1$ reduced residues, so $\Sigma_{3,P}(P) = P - P/\varphi(P)$ and $W_P(P) = 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof_main}
+
+Fix an even integer $M \ge 2$ and an even residue $r \pmod M$, with least positive even representative $r_0 \in \{2,4,\dots,M\}$. For $r_0 \le X < \max(M,4)$, $N(X;M,r) \ge 1$ and the set of $h$ is finite, so \eqref{eq:main_asymp} holds trivially by choosing the implied constant depending on $M$. Assume henceforth that $X \ge \max(M,4)$.
+
+Set $P_M := \rad(M)$, $M_{\mathrm{odd}} := \radodd(M) = P_M/2$, $N := N(X;M,r) = \lfloor(X - r_0)/M\rfloor + 1$, and $h_{\max} := r_0 + M(N - 1) \in (X - M, X]$. Since $X \ge \max(M,4)$, we have $1 \le N \le 1 + X/M \le 2X/M \le X$. Define
+\[
+S(X;M,r) := \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \Sigma_3(h) = \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \sum_{1 \le j < h} w_h(j).
+\]
+
+\subsection{Step 1: Uniform primorial truncation}
+Set $y := \max(M, X^3)$, $P := \prod_{p \le y} p$, and $P_{\mathrm{odd}} := P/2$, noting $\log y \ll_M \log X$. For every $1 \le j < h \le X$, no prime $p > y$ divides $j$, $h-j$, or $h$, so $f_p(j;h) = 1 - \frac{2}{(p-1)(p-2)}$ for all $p > y$, giving
+\[
+\prod_{p > y} f_p(j;h) = \exp\!\left(-2 \sum_{p > y} \frac{1}{p^2} + O(y^{-2})\right) = 1 + O\!\left(\frac{1}{y\log y}\right)
+\]
+uniformly in $1 \le j < h \le X$. Since $w_h(j) \le 2 \prod_{p \mid j}\frac{p}{p-1}\prod_{p \mid (h-j)}\frac{p}{p-1} \ll (\log\log X)^2$, we have $\sum_{h \le X} \Sigma_3(h) \ll X^2(\log\log X)^2$, whence
+\begin{equation}\label{eq:step1}
+S(X;M,r) = S_P(X;M,r) + O\!\left(\frac{(\log\log X)^2}{X\log X}\right),
+\end{equation}
+where $S_P(X;M,r) := \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \sum_{\substack{j+k=h \\ 2\mid j,\, 2\mid k,\, j,k \ge 2}} W_P(j,k)$ and $W_P(j,k) := 2\prod_{3 \le p \le y} f_p(j;j+k)$.
+
+\subsection{Step 2: Finite \texorpdfstring{$2\mathrm{D}$}{2D} Fourier expansion and regime splitting}
+By Theorem~\ref{thm:local}(2) and CRT across all $p \mid P_{\mathrm{odd}}$, $W_P(j,k)$ expands as a finite sum over all divisors $q_1, q_2 \mid P_{\mathrm{odd}}$:
+\begin{equation}\label{eq:WP_fourier}
+W_P(j,k) = 2 \sum_{q_1, q_2 \mid P_{\mathrm{odd}}} \widehat{W}(q_1,q_2) \sum_{\substack{(a_1,q_1)=1,\; (a_2,q_2)=1 \\ \forall p \mid g:\; a_1 q_2' \not\equiv a_2 q_1' \pmod p}} e\!\left(\frac{a_1 j}{q_1} + \frac{a_2 k}{q_2}\right),
+\end{equation}
+where $g := \gcd(q_1,q_2)$, $q_1' := q_1/g$, $q_2' := q_2/g$ are pairwise coprime divisors of $P_{\mathrm{odd}}$, and
+\[
+\widehat{W}(q_1,q_2) = \frac{\mu(g)}{\varphi(q_1')^2\,\varphi(q_2')^2\,\varphi(g)^2 \prod_{p \mid g}(p - 2)}.
+\]
+For every valid pair $(a_1,a_2)$, putting $\alpha := a_1/q_1$ and $\beta := a_2/q_2$, the fraction $2(\alpha - \beta) = \frac{2(a_1 q_2' - a_2 q_1')}{g q_1' q_2'}$ is in lowest terms with exact denominator $L := \lcm(q_1,q_2) = g q_1' q_2'$: no prime dividing $q_1'$, $q_2'$, or $g$ can divide $a_1 q_2' - a_2 q_1'$, and $L$ is odd. In particular, $2(\alpha - \beta) \notin \Z$ whenever $(q_1,q_2) \neq (1,1)$.
+
+Partition the finite index set $(q_1,q_2) \in D(P_{\mathrm{odd}})^2$ into two disjoint regimes:
+\begin{itemize}
+\item \textbf{Regime A}: $q_1 \nmid M_{\mathrm{odd}}$ and $q_2 \nmid M_{\mathrm{odd}}$ (equivalently $q_1 \nmid M$ and $q_2 \nmid M$, since $q_1,q_2$ are odd squarefree);
+\item \textbf{Regime B}: $q_1 \mid M_{\mathrm{odd}}$ or $q_2 \mid M_{\mathrm{odd}}$.
+\end{itemize}
+Write $S_P(X;M,r) = S_A(X;M,r) + S_B(X;M,r)$ accordingly.
+
+\subsection{Step 3: Square-root bound for Regime A over all divisors of \texorpdfstring{$P_{\mathrm{odd}}$}{P-odd}}
+
+We isolate two elementary lemmas requiring no size cutoff on the divisors of $P_{\mathrm{odd}}$.
+
+\begin{lemma}[Uniform bound for the triangle sum]\label{lem:T_bound}
+For all $X \ge r_0$ and $(\alpha,\beta) \in \R^2$ with $2(\alpha-\beta) \notin \Z$, let $N := N(X;M,r)$ and
+\[
+T(\alpha,\beta;X,M,r) := \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \sum_{\substack{j+k=h \\ 2\mid j,\, 2\mid k,\, j,k \ge 2}} e(\alpha j + \beta k)
+= \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} e(\beta h) \sum_{m=1}^{h/2 - 1} e\bigl(2(\alpha-\beta)m\bigr).
+\]
+Then (with $1/(2\|0\|) := +\infty$)
+\[
+|T(\alpha,\beta;X,M,r)| \le \min\!\left(X,\; \frac{1}{2\|2(\alpha-\beta)\|}\right)
+\left[\min\!\left(N,\; \frac{1}{2\|M\alpha\|}\right) + \min\!\left(N,\; \frac{1}{2\|M\beta\|}\right)\right].
+\]
+\end{lemma}
+
+\begin{proof}
+If $\|2(\alpha-\beta)\| \ge 1/X$, evaluating the inner geometric series gives
+\[
+T(\alpha,\beta;X,M,r) = \frac{e(2(\alpha-\beta))}{1 - e(2(\alpha-\beta))} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} e(\beta h) - \frac{1}{1 - e(2(\alpha-\beta))} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} e(\alpha h).
+\]
+Each outer sum has $N$ terms in step $M$, hence modulus at most $\min(N, \frac{1}{2\|M\theta\|})$ via $|1 - e(M\theta)| = 2|\sin(\pi M\theta)| \ge 4\|M\theta\|$. Since $|1 - e(2(\alpha-\beta))| \ge 4\|2(\alpha-\beta)\|$ and $\frac{1}{4\|2(\alpha-\beta)\|} \le \min(X, \frac{1}{2\|2(\alpha-\beta)\|})$, the claim follows.
+
+If $\|2(\alpha-\beta)\| < 1/X$, interchanging summation directly yields
+\[
+T(\alpha,\beta;X,M,r) = \sum_{1 \le m < X/2} e\bigl(2(\alpha-\beta)m\bigr) \sum_{\substack{2m+2 \le h \le X \\ h \equiv r \pmod M}} e(\beta h).
+\]
+For every $m$, the inner geometric progression has at most $N$ terms, giving $|T| \le \frac{X}{2}\min(N, \frac{1}{2\|M\beta\|})$. Since $\|2(\alpha-\beta)\| < 1/X$ implies $\min(X, \frac{1}{2\|2(\alpha-\beta)\|}) \ge X/2$, the inequality holds in this case as well.
+\end{proof}
+
+\begin{lemma}[Uniform Mertens and truncated harmonic bounds]\label{lem:mertens}
+\begin{enumerate}
+\item For \emph{every} divisor $d \mid P_{\mathrm{odd}}$ (regardless of the magnitude of $d$),
+\[
+\frac{d}{\varphi(d)} \le \prod_{3 \le p \le y} \frac{p}{p-1} \ll \log y, \qquad
+\frac{d}{\prod_{p \mid d}(p-2)} \le \prod_{3 \le p \le y} \frac{p}{p-2} \ll (\log y)^2,
+\]
+and consequently, for all pairwise coprime $g, q_1', q_2' \mid P_{\mathrm{odd}}$,
+\[
+|\widehat{W}(g q_1', g q_2')| \ll \frac{(\log y)^8}{(q_1' q_2')^2\, g^3}, \qquad
+\sum_{d \mid P_{\mathrm{odd}}} \frac{1}{d} = \prod_{3 \le p \le y}\left(1 + \frac{1}{p}\right) \ll \log y.
+\]
+\item For every integer $Q \ge 1$ and every real $Z \ge 2$,
+\[
+\sum_{c=1}^{Q} \min\!\left(Z,\; \frac{Q}{c}\right) \le Q(2 + \log Z).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every factor $\frac{p}{p-1}$ and $\frac{p}{p-2}$ ($p \ge 3$) exceeds $1$, so each product over $p \mid d$ is bounded by the full product over $3 \le p \le y$, which is controlled by Mertens' theorem. Multiplying the bounds for $(q_1'/\varphi(q_1'))^2$, $(q_2'/\varphi(q_2'))^2$, $(g/\varphi(g))^2$, and $g/\prod_{p\mid g}(p-2)$ gives $|\widehat{W}| \ll (\log y)^8 (q_1' q_2')^{-2} g^{-3}$.
+
+(2) If $Q \le Z$, then $\sum_{c=1}^{Q} Q/c \le Q(1 + \log Q) \le Q(1 + \log Z)$. If $Q > Z$, put $c_0 := \lfloor Q/Z \rfloor \ge 1$; since $c_0 \ge Q/(2Z)$,
+\[
+\sum_{c=1}^{c_0} Z + \sum_{c=c_0+1}^{Q} \frac{Q}{c} \le c_0 Z + Q\int_{c_0}^{Q} \frac{dt}{t} \le Q + Q\log(2Z) \le Q(2 + \log Z).\qedhere
+\]
+\end{proof}
+
+By symmetry between $(q_1,a_1)$ and $(q_2,a_2)$ and Lemma~\ref{lem:T_bound}, bounding $S_A(X;M,r)$ reduces to bounding
+\[
+\mathcal{E}_A(X) := \sum_{\substack{q_1, q_2 \mid P_{\mathrm{odd}} \\ q_1 \nmid M,\; q_2 \nmid M}} |\widehat{W}(q_1,q_2)| \sum_{\substack{(a_1,q_1)=1,\; (a_2,q_2)=1 \\ \text{valid}}} \min\!\left(X,\; \frac{1}{2\|2(\alpha-\beta)\|}\right) \min\!\left(N,\; \frac{1}{2\|M\alpha\|}\right).
+\]
+Recall $N \le X$. For each valid triple $(g,q_1',q_2')$ with $q_1 = g q_1' \nmid M$ and $q_2 = g q_2' \nmid M$, split the inner $(a_1,a_2)$ sum into \textbf{Set B} ($\|2(\alpha-\beta)\| \ge \frac{1}{4Mq_2}$) and \textbf{Set A} ($\|2(\alpha-\beta)\| < \frac{1}{4Mq_2}$).
+
+\medskip\noindent\textbf{Set B.} For each fixed $a_1 \in (\Z/q_1\Z)^*$, the points $2(\alpha-\beta) \bmod 1$ are distinct and spaced by at least $1/q_2$. At most two points lie in $[\frac{1}{4Mq_2}, \frac{1}{2q_2}]$ (each contributing $\le 2Mq_2$), and the remaining points satisfy $\|2(\alpha-\beta)\| \ge k/(2q_2)$ for $1 \le k \le \lfloor q_2/2 \rfloor$, so Lemma~\ref{lem:mertens}(2) bounds the $a_2$-sum by $\ll q_2(M + \log X)$. For $a_1$, write $d_1 := \gcd(M,q_1)$ and $q_1^* := q_1/d_1 \ge 2$ (as $q_1 \nmid M$); each nonzero $c/q_1^*$ occurs at most $d_1$ times, so Lemma~\ref{lem:mertens}(2) gives
+\[
+\sum_{(a_1,q_1)=1} \min\!\left(N,\; \frac{1}{2\|M a_1/q_1\|}\right) \le 2 d_1 \sum_{1 \le c \le q_1^*/2} \min\!\left(X,\; \frac{q_1^*}{c}\right) \ll q_1(2 + \log X).
+\]
+Summing over \emph{all} $g,q_1',q_2' \mid P_{\mathrm{odd}}$ via Lemma~\ref{lem:mertens}(1) gives
+\[
+\mathcal{E}_{A,\mathrm{Set\,B}}(X) \ll (\log y)^8(M + \log X)(\log X)\left(\sum_{d \mid P_{\mathrm{odd}}}\frac{1}{d}\right)^3 \ll_M (\log X)^{13}.
+\]
+
+\medskip\noindent\textbf{Set A.} Since $M$ is even, $\|M(\alpha-\beta)\| \le \frac{M}{2}\|2(\alpha-\beta)\| < \frac{1}{8q_2}$, while $q_2 \nmid M$ implies $\|M\beta\| \ge 1/q_2$. Hence $\|M\alpha\| \ge \|M\beta\| - \frac{1}{8q_2} \ge \frac{7}{8}\|M\beta\| > \frac{1}{2}\|M\beta\|$. Moreover, $q_1 \nmid M$ implies $\|M\alpha\| \ge 1/q_1$. Thus on Set A,
+\[
+\min\!\left(N,\; \frac{1}{2\|M\alpha\|}\right) \le \min\!\left(q_1,\; N,\; \frac{1}{\|M\beta\|}\right).
+\]
+Fix $a_2 \in (\Z/g q_2'\Z)^*$ and let $b \in (-L/2, L/2]$ represent $2(a_1 q_2' - a_2 q_1') \pmod L$. Then $b \neq 0$, $\|2(\alpha-\beta)\| = |b|/L$, and $b$ determines $a_1 \pmod{q_1}$ uniquely (since $(2q_2', g q_1') = 1$).
+
+\smallskip\noindent\emph{Subcase $q_2' = 1$ ($q_2 = g$, $L = g q_1'$).} By Lemma~\ref{lem:mertens}(2), for each fixed $a_2$,
+\[
+\sum_{1 \le |b| \le g q_1'} \min\!\left(X,\; \frac{g q_1'}{|b|}\right) \ll g q_1' \log X,
+\qquad
+\sum_{(a_2,g)=1} \min\!\left(N,\; \frac{1}{\|M a_2/g\|}\right) \ll g \log X.
+\]
+Summing over all $g, q_1' \mid P_{\mathrm{odd}}$ via Lemma~\ref{lem:mertens}(1) gives
+\[
+\ll (\log y)^8 (\log X)^2 \Bigl(\sum_{d \mid P_{\mathrm{odd}}} \frac{1}{d}\Bigr)^2 \ll_M (\log X)^{12}.
+\]
+
+\smallskip\noindent\emph{Subcase $q_2' > 1$.} Here $b \equiv -2 a_2 q_1' \pmod{q_2'}$. Let $b_0(a_2) \in (-q_2'/2, q_2'/2]$ represent $-2 a_2 q_1' \pmod{q_2'}$. Since $(2q_1', q_2') = (a_2, q_2') = 1$, $b_0(a_2) \neq 0$, and as $a_2$ runs over $(\Z/g q_2'\Z)^*$, each $b_0 \in (\Z/q_2'\Z)^*$ occurs exactly $\varphi(g) \le g$ times. Every $b \in (-L/2, L/2]$ has the form $b = b_0(a_2) + k q_2'$ for a unique integer $k$ with $|k| \le g q_1'$.
+
+\begin{itemize}
+\item \emph{Terms with $k \neq 0$:} Since $|b_0 + k q_2'| \ge \frac{1}{2}|k| q_2'$, Lemma~\ref{lem:mertens}(2) bounds the $k$-sum by
+\[
+\sum_{1 \le |k| \le g q_1'} \min\!\left(X,\; \frac{2g q_1'}{|k|}\right) \ll g q_1' \log X,
+\]
+while the $a_2$-sum is $\ll g q_2' \log X$. Summing over all $g, q_1', q_2' \mid P_{\mathrm{odd}}$ via Lemma~\ref{lem:mertens}(1) gives a bound $\ll (\log y)^{11}(\log X)^2 \ll_M (\log X)^{13}$.
+
+\item \emph{Terms with $k = 0$:} Applying Cauchy--Schwarz over $a_2 \in (\Z/g q_2'\Z)^*$:
+\begin{enumerate}
+\item[(i)] Since each $b_0 \in (\Z/q_2'\Z)^*$ occurs at most $g$ times,
+\[
+\sum_{a_2} \min\!\left(X,\; \frac{L}{|b_0(a_2)|}\right)^2 \le 2 g \sum_{1 \le b \le q_2'/2} \min\!\left(X,\; \frac{L}{b}\right)^2 \ll g \min\!\left(q_2' X^2,\; L X,\; L^2\right).
+\]
+\item[(ii)] Putting $K := \min(q_1, N) \le \min(q_1, X)$, $d_2 := \gcd(M,q_2)$, and $q_2^* := q_2/d_2 \ge 2$,
+\[
+\sum_{a_2} \min\!\left(K,\; \frac{1}{\|M a_2/q_2\|}\right)^2 \le 2 d_2 \sum_{1 \le c \le q_2^*/2} \min\!\left(K,\; \frac{q_2^*}{c}\right)^2 \ll q_2 \min(q_1, q_2, X).
+\]
+\end{enumerate}
+Multiplying the two square roots by Lemma~\ref{lem:mertens}(1) yields the per-triple bound
+\[
+B(g,q_1',q_2') := (\log y)^8 \frac{\sqrt{g\min(q_2' X^2,\, L X,\, L^2)} \cdot \sqrt{g q_2' \min(g q_1',\, g q_2',\, X)}}{g^3 (q_1' q_2')^2}.
+\]
+Summing $B(g,q_1',q_2')$ over \emph{all} $g,q_1',q_2' \mid P_{\mathrm{odd}}$ across six exhaustive regions:
+\begin{itemize}
+\item $L \le X$, $q_1' \le q_2'$: $B \ll (\log y)^8 L^{-1/2}$, so summing over $n = g q_1' q_2' \le X$ gives $\ll (\log y)^8 X^{1/2}(\log X)^2$.
+\item $L \le X$, $q_2' < q_1'$: $B \ll (\log y)^8 g^{-1/2}(q_1')^{-1}$; since $g(q_2')^2 < X$, summing over $q_1' \le X/(g q_2')$, $q_2' < \sqrt{X/g}$, and $g \le X$ gives $\ll (\log y)^8 X^{1/2}(\log X)^2$.
+\item $q_1' \le q_2'$, $g q_1' \le X < L$: $B \ll (\log y)^8 X^{1/2}(g q_1' q_2')^{-1}$, summing over all $g,q_1',q_2' \mid P_{\mathrm{odd}}$ via Lemma~\ref{lem:mertens}(1) to $\ll (\log y)^{11} X^{1/2}$.
+\item $q_1' \le q_2'$, $g q_1' > X$: $B \ll (\log y)^8 X^{3/2}(g q_1')^{-2}(q_2')^{-1}$; combining $\sum_{n > X} \tau(n)/n^2 \ll (\log X)/X$ with Lemma~\ref{lem:mertens}(1) for $q_2' \mid P_{\mathrm{odd}}$ yields $\ll (\log y)^9 X^{1/2}\log X$.
+\item $q_2' < q_1'$, $g q_2' \le X < L$: if $g q_1' \le X$, $B \ll (\log y)^8 X^{1/2} g^{-1}(q_1')^{-3/2}(q_2')^{-1/2}$ sums to $\ll (\log y)^8 X^{1/2}(\log X)^2$; if $g q_1' > X$, $B \ll (\log y)^8 X g^{-3/2}(q_1')^{-2}(q_2')^{-1/2}$ sums over $q_1' > X/g$, $q_2' \le X/g$, $g \le X$ to $\ll (\log y)^8 X^{1/2}\log X$.
+\item $q_2' < q_1'$, $g q_2' > X$: $B \ll (\log y)^8 X^{3/2}(g q_1')^{-2}(q_2')^{-1}$; since $g q_1' > g q_2' > X$, summing over $n = g q_1' > X$ and $q_2' \mid P_{\mathrm{odd}}$ gives $\ll (\log y)^9 X^{1/2}\log X$.
+\end{itemize}
+\end{itemize}
+
+Collecting all cases and using $\log y \ll_M \log X$ proves
+\begin{equation}\label{eq:SA_bound}
+S_A(X;M,r) \ll_M X^{1/2}(\log X)^{13} \ll_{M,\varepsilon} X^{1/2+\varepsilon}.
+\end{equation}
+
+\subsection{Step 4: Inclusion--exclusion Master Identity for Regime B}
+
+In Regime B ($q_1 \mid M_{\mathrm{odd}}$ or $q_2 \mid M_{\mathrm{odd}}$), finite inclusion--exclusion gives
+\[
+\sum_{\substack{q_1 \mid M_{\mathrm{odd}} \text{ or } q_2 \mid M_{\mathrm{odd}}}}
+= \sum_{\substack{q_1 \mid M_{\mathrm{odd}} \\ q_2 \mid P_{\mathrm{odd}}}}
++ \sum_{\substack{q_1 \mid P_{\mathrm{odd}} \\ q_2 \mid M_{\mathrm{odd}}}}
+- \sum_{\substack{q_1 \mid M_{\mathrm{odd}} \\ q_2 \mid M_{\mathrm{odd}}}}.
+\]
+For $2 \mid j$, $2 \mid k$, $j + k = h \equiv r \pmod M$:
+\begin{itemize}
+\item In the first sum ($q_1 \mid M_{\mathrm{odd}}$, $q_2 \mid P_{\mathrm{odd}}$), every $p \mid M_{\mathrm{odd}}$ keeps all $(a_1,a_2) \bmod p$ and recovers $f_p(j;r)$, while every odd $p \le y$ with $p \nmid M$ forces $a_1 \equiv 0 \pmod p$ and recovers $\sum_{b \bmod p} \widehat{f}_p(0,b)e(bk/p) = 1 + c_p(k)/(p-1)^2 = \Ssig_{2,p}(k)$. Including $p = 2$, the kernel equals $w_{r,M}(k)\,\Ssig_{2,P}^{(M)}(k)$ (since $w_{r,M}(j) = w_{r,M}(r-k) = w_{r,M}(k)$), where $w_{r,M}(n) := \prod_{p \mid P_M} f_p(n;r)$ and $\Ssig_{2,P}^{(M)}(n) := \prod_{p \le y,\, p \nmid M} \Ssig_{2,p}(n)$.
+\item By symmetry $j \leftrightarrow k$, the second sum equals the first sum identically.
+\item The third sum ($q_1, q_2 \mid M_{\mathrm{odd}}$) recovers $w_{r,M}(j)$ and hence $\sum_{1 \le j < h} w_{r,M}(j) = \Sigma_{3,P_M}(h) =: \Sigma_{3,M}(h)$.
+\end{itemize}
+Since $\Ssig_{2,P}^{(M)}(j) = \bigl(1 + O((y\log y)^{-1})\bigr)\Ssig_2^{(M)}(j)$ uniformly for $1 \le j \le X < y$, combining \eqref{eq:step1} and \eqref{eq:SA_bound} establishes the \textbf{Master Identity}:
+\begin{equation}\label{eq:master}
+S(X;M,r) = 2 \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \sum_{1 \le j < h} w_{r,M}(j)\,\Ssig_2^{(M)}(j)
+- \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \Sigma_{3,M}(h) + O_{M,\varepsilon}\!\left(X^{1/2+\varepsilon}\right).
+\end{equation}
+
+\subsection{Step 5: Riesz--periodic decomposition and contour integration}
+
+Interchanging summation in the first term of \eqref{eq:master} for $a(j) := w_{r,M}(j)\,\Ssig_2^{(M)}(j)$ and $h_{\max} = r_0 + M(N-1)$: for every $1 \le j \le h_{\max} - 1$, write $h_{\max} - j - 1 = qM + t_r(j)$ with $t_r(j) := (r_0 - 1 - j) \bmod M \in \{0,\dots,M-1\}$. Since $r_0 \le M$ and $j \ge 1$, $h_{\max} - j - 1 \le MN - 2 < MN$, so $0 \le q \le N - 1$ always holds and $\#\{j < h \le h_{\max} : h \equiv r \pmod M\} = q + 1 = \frac{h_{\max}-j}{M} + \lambda_{M,r_0}(j)$, where $\lambda_{M,r_0}(j) := 1 - \frac{1 + t_r(j)}{M}$. At $j = h_{\max}$, $\frac{h_{\max}-j}{M} + \lambda_{M,r_0}(h_{\max}) = 0$. Hence identically
+\begin{equation}\label{eq:riesz_split}
+2 \sum_{m=0}^{N-1} \sum_{1 \le j < r_0 + Mm} a(j)
+= \underbrace{\frac{2}{M} \sum_{j=1}^{h_{\max}} (h_{\max} - j)\, a(j)}_{\text{Term I}}
++ \underbrace{2 \sum_{j=1}^{h_{\max}} \lambda_{M,r_0}(j)\, a(j)}_{\text{Term II}}.
+\end{equation}
+
+\medskip\noindent\textbf{Evaluation of Term I.} Let $Q := \prod_{p \mid M_{\mathrm{odd}},\, p \nmid r} p$. Expanding $\prod_{p \mid Q} f_p(j;r)$ via Theorem~\ref{thm:local}(1) gives the exact finite identity
+\[
+a(j) = \Ssig_2(j) + \sum_{\substack{d \mid Q \\ d > 1}} \omega(d) \sum_{\substack{\chi \bmod d \\ \chi \text{ primitive}}} \overline{\chi}(r)\,\chi(j)\,\Ssig_2^{(d)}(j).
+\]
+For $d = 1$, Goldston \cite{Goldston1990} / Montgomery--Soundararajan \cite[eq.~(47)]{MontgomerySoundararajan2004} gives
+\begin{equation}\label{eq:d1_riesz}
+\frac{2}{M} \sum_{j=1}^{h_{\max}} (h_{\max} - j)\,\Ssig_2(j)
+= \frac{h_{\max}^2}{M} - \frac{h_{\max}}{M}\log h_{\max} + \frac{1 + \CMS}{M}\, h_{\max} + O_\varepsilon\!\left(h_{\max}^{1/2+\varepsilon}\right).
+\end{equation}
+
+For each odd squarefree $d > 1$ and primitive $\chi \pmod d$, define the Dirichlet series $F^{(d)}(s,\chi) := \sum_{j=1}^\infty \chi(j)\Ssig_2^{(d)}(j) j^{-s}$ for $\Re(s) > 1$. Setting $j = 2m$ and $C_2^{(d)} := \prod_{q \text{ odd},\, q \nmid d} \frac{q(q-2)}{(q-1)^2}$, Euler product factorization yields
+\[
+F^{(d)}(s,\chi) = \frac{2\chi(2)}{2^s}\left(1 - \frac{\chi(2)}{2^{s+1}}\right) L(s,\chi)\, L(s+1,\chi)\, G_d(s,\chi),
+\]
+where each odd prime $q \nmid d$ contributes the exact local factor
+\[
+\frac{q(q-2)}{(q-1)^2}\left(1 - \frac{\chi(q)}{q^{s+1}}\right)\left(1 + \frac{\chi(q)}{(q-2)q^s}\right)
+= 1 - \frac{\bigl(1 - \chi(q)q^{-s}\bigr)^2}{(q-1)^2}.
+\]
+Thus $G_d(s,\chi) := \prod_{q \text{ odd},\, q \nmid d}\bigl(1 - (1-\chi(q)q^{-s})^2/(q-1)^2\bigr)$ converges absolutely and is bounded by $O_\varepsilon(1)$ uniformly on every half-plane $\Re(s) \ge -\frac{1}{2} + \varepsilon$.
+
+By the Riesz--Perron formula (absolutely convergent on $\Re(s) = 2$),
+\[
+\sum_{1 \le j \le Y} (Y - j)\,\chi(j)\,\Ssig_2^{(d)}(j) = \frac{1}{2\pi i} \int_{(2)} F^{(d)}(s,\chi)\,\frac{Y^{s+1}}{s(s+1)}\, ds.
+\]
+Since $d > 1$ and $\chi$ is primitive, both $L(s,\chi)$ and $L(s+1,\chi)$ are entire, so the integrand is meromorphic in $\Re(s) > -\frac{1}{2}$ with at most a simple pole at $s = 0$ (removable when $\chi$ is even) of residue $F^{(d)}(0,\chi) Y$. Shifting the contour to $\Re(s) = -\frac{1}{2} + \varepsilon$ ($\varepsilon \in (0, 1/8)$):
+\begin{itemize}
+\item By Phragm\'en--Lindel\"of convexity bounds for Dirichlet $L$-functions (see \cite[Chapter~5]{IwaniecKowalski2004} and \cite[Chapter~10]{MontgomeryVaughan2007}), $|L(\sigma+it,\chi)L(\sigma+1+it,\chi)| \ll_{d,\varepsilon} (1+|t|)^{5/4}$ uniformly for $\sigma \in [-\frac{1}{2}+\varepsilon, 2]$, so the horizontal segments at $t = \pm T$ are $O_{d,\varepsilon}(Y^3 T^{-3/4}) \to 0$ as $T \to \infty$.
+\item On $\Re(s) = -\frac{1}{2} + \varepsilon$, the functional equation and Stirling's formula (\cite[Chapter~10]{MontgomeryVaughan2007}) yield $|L(-\frac{1}{2}+\varepsilon+it,\chi)| \ll_{d,\varepsilon} (1+|t|)^{1-\varepsilon}$, while combining the approximate functional equation (\cite[Theorem~5.3]{IwaniecKowalski2004}) with the mean-value theorem for Dirichlet polynomials (\cite[Chapter~9]{IwaniecKowalski2004}) gives $\int_T^{2T} |L(\frac{1}{2}+\varepsilon+it,\chi)|^2\, dt \ll_{d,\varepsilon} T$. By Cauchy--Schwarz on each dyadic block $[T, 2T]$ ($T = 2^k \ge 2$),
+\[
+\int_T^{2T} \frac{|F^{(d)}(-\frac{1}{2}+\varepsilon+it,\chi)|}{|s(s+1)|}\, dt \ll_{d,\varepsilon} \frac{T^{1-\varepsilon}}{T^2} \cdot T^{1/2} \cdot T^{1/2} = T^{-\varepsilon},
+\]
+which sums over $T = 2^k$ to $O_{d,\varepsilon}(1)$. Thus the vertical integral is $O_{d,\varepsilon}(Y^{1/2+\varepsilon})$.
+\end{itemize}
+For even primitive $\chi$, $L(0,\chi) = 0$ so $F^{(d)}(0,\chi) = 0$; for odd primitive $\chi$, \eqref{eq:Adchi_def} gives $F^{(d)}(0,\chi) = L(0,\chi)L(1,\chi)A_{d,\chi}$. Combining with \eqref{eq:d1_riesz} gives
+\begin{equation}\label{eq:termI}
+\text{Term I} = \frac{h_{\max}^2}{M} - \frac{h_{\max}}{M}\log h_{\max} + \frac{1 + \CMS + \Delta_M^*(r)}{M}\, h_{\max} + O_{M,\varepsilon}\!\left(X^{1/2+\varepsilon}\right).
+\end{equation}
+
+\medskip\noindent\textbf{Evaluation of Term II.} Since $2 \mid M$, every prime $p \nmid M$ is odd, so expanding $\frac{p-1}{p-2} = 1 + \frac{1}{p-2}$ yields $\Ssig_2^{(M)}(j) = C_2^{(M)} \sum_{d \mid j,\, (d,M)=1} \mu^2(d)/\varphi_2(d)$, where $\varphi_2(d) := \prod_{p \mid d}(p-2)$. For any residue $b \pmod M$, interchanging summation and using CRT gives
+\begin{align*}
+\sum_{\substack{1 \le j \le Y \\ j \equiv b \pmod M}} \Ssig_2^{(M)}(j)
+&= C_2^{(M)} \sum_{\substack{1 \le d \le Y \\ (d,M)=1}} \frac{\mu^2(d)}{\varphi_2(d)}\left(\frac{Y}{Md} + O(1)\right) \\
+&= \frac{Y}{M} \cdot C_2^{(M)} \prod_{p \nmid M}\left(1 + \frac{1}{p(p-2)}\right) + O(\log Y)
+= \frac{Y}{M} + O(\log Y).
+\end{align*}
+Hence $\text{Term II} = \frac{h_{\max}}{M}\bigl(2\sum_{j=1}^M \lambda_{M,r_0}(j) w_{r,M}(j)\bigr) + O_M(\log X)$. Noting $\lambda_{M,r_0}(j) = 1 - \frac{r_0-j}{M}$ on $1 \le j \le r_0-1$ and $\frac{j-r_0}{M}$ on $r_0 \le j \le M$, pairing $j \leftrightarrow r_0 - j$ on $[1, r_0 - 1]$ (weight sum $2 - r_0/M$) and $j \leftrightarrow M + r_0 - j$ on $[r_0 + 1, M - 1]$ together with $j \in \{r_0, M\}$ (weight sum $1 - r_0/M$, using $w_{r,M}(r_0 - j) = w_{r,M}(j)$ and $\sum_{j=1}^M w_{r,M}(j) = M$, valid also when $r_0 = M$) yields
+\[
+2 \sum_{j=1}^{M} \lambda_{M,r_0}(j)\, w_{r,M}(j) = \left(2 - \frac{r_0}{M}\right)\Sigma_{3,M}(r_0) + \left(1 - \frac{r_0}{M}\right)\bigl(M - \Sigma_{3,M}(r_0)\bigr) = \Sigma_{3,M}(r_0) + M - r_0,
+\]
+and therefore
+\begin{equation}\label{eq:termII}
+\text{Term II} = \frac{h_{\max}}{M}\bigl(\Sigma_{3,M}(r_0) + M - r_0\bigr) + O_M(\log X).
+\end{equation}
+
+\subsection{Step 6: Final assembly and cancellation}
+
+Since $\Sigma_{3,M}(r_0 + Mm) = Mm + \Sigma_{3,M}(r_0)$, the subtracted term in \eqref{eq:master} equals $\frac{MN(N-1)}{2} + N\Sigma_{3,M}(r_0)$. Using $h_{\max} + M - r_0 = MN$ (so $h_{\max}/M - N = -(1 - r_0/M) = O(1)$):
+\begin{enumerate}
+\item $\bigl(\frac{h_{\max}}{M} - N\bigr)\Sigma_{3,M}(r_0) = O_M(1)$;
+\item $\frac{h_{\max}^2}{M} + \frac{h_{\max}}{M}(M - r_0) - \frac{MN(N-1)}{2} = N h_{\max} - \frac{MN(N-1)}{2} = Nr_0 + \frac{MN(N-1)}{2} = \sum_{m=0}^{N-1}(r_0 + Mm)$;
+\item by Euler--Maclaurin, $\sum_{m=0}^{N-1}\log(r_0 + Mm) = N\log h_{\max} - N + O_M(\log N) = \frac{h_{\max}}{M}\log h_{\max} - \frac{h_{\max}}{M} + O_M(\log X)$;
+\item $\frac{h_{\max}}{M}\bigl(\CMS + \Delta_M^*(r)\bigr) = N\bigl(\CMS + \Delta_M^*(r)\bigr) + O_M(1)$.
+\end{enumerate}
+Substituting \eqref{eq:termI} and \eqref{eq:termII} into \eqref{eq:master} yields
+\[
+\sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \bigl(\Sigma_3(h) - h + \log h - \CMS\bigr) = N\,\Delta_M^*(r) + O_{M,\varepsilon}\!\left(X^{1/2+\varepsilon}\right).
+\]
+Dividing by $N \asymp X/M$ proves \eqref{eq:main_asymp}. Finally, for $M = 2p$ ($p$ odd prime, $p \nmid r$), only $d = p$ occurs in \eqref{eq:DeltaM_def} with $2\omega(p) = \frac{2p}{(p-1)^2(p-2)} = \frac{2p}{(p-1)(p-2)}\frac{1}{\varphi(p)}$, and even characters satisfy $L(0,\chi) = 0$, giving \eqref{eq:LOS_bridge}. This completes the proof of Theorem~\ref{thm:main}. \hfill\qedsymbol
+
+\section{Proofs of Corollaries~\ref{cor:global}--\ref{cor:certified} and Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}}\label{sec:proof_cors}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:global}--\ref{cor:certified}]
+Corollary~\ref{cor:global} is the special case $M = 2, r = 0$ of Theorem~\ref{thm:main}. In Corollary~\ref{cor:symmetry}, (1) follows from $\overline{\chi}(-r) = -\overline{\chi}(r)$ for odd $\chi$ and $(d,0) > 1$ for $d > 1$; (2) is immediate because \eqref{eq:DeltaM_def} depends only on $d \mid \radodd(M)$ and $r \bmod d$; and (3) holds because for any $d \mid \radodd(M_2)$ with $d \nmid \radodd(M_1)$, there is an odd prime $p \mid d$ with $p \nmid M_1$, so the non-principal component $\chi_p \pmod p$ averages to $0$ over $r' \equiv r \pmod{M_1}$.
+
+For Corollary~\ref{cor:certified}, the algebraic formulas for $M = 6$ and $M = 30$ follow from direct evaluation:
+\begin{itemize}
+\item At $d = 3$: $\omega(3) = 3/4$, $\chi_3(2) = -1 \implies 2\chi_3(2) - \chi_3(2)^2 = -3$, $L(0,\chi_3) = 1/3$, $L(1,\chi_3) = \pi/(3\sqrt{3})$, and $2\overline{\chi_3}(2) = -2$, yielding $\Delta_6^*(2) = \frac{\pi}{2\sqrt{3}}\prod_{q \equiv 2 \pmod 3,\, q \ge 5}(1 - 4/(q-1)^2)$.
+\item At $d = 15$: any primitive odd character $\chi = \chi_3\chi_5$ must pair the unique odd $\chi_3 \pmod 3$ with the unique even non-principal character $\chi_5 = (\frac{\cdot}{5})$, so $\chi = \chi_{-15} = (\frac{-15}{\cdot})$ is unique, with $\chi_{-15}(2) = 1$, $L(0,\chi_{-15}) = h(-15) = 2$, $L(1,\chi_{-15}) = \frac{2\pi h(-15)}{w(-15)\sqrt{15}} = \frac{2\pi}{\sqrt{15}}$, and $2\omega(15) = 2\cdot\frac{3}{4}\cdot\frac{5}{48} = \frac{5}{32}$, giving $c_{15} = \frac{5\pi}{8\sqrt{15}}\prod_{q \ge 7,\, (\frac{-15}{q})=-1}(1 - 4/(q-1)^2)$.
+\item For any odd primitive $\chi \pmod d$, Euler's reflection formula gives $L(0,\chi) = -\frac{1}{d}\sum_{a=1}^{d-1} a\chi(a)$ and $L(1,\chi) = \frac{\pi}{2d}\sum_{a=1}^{d-1}\chi(a)\cot(\pi a/d)$.
+\end{itemize}
+To certify the intervals without assuming the Prime Number Theorem and without taking logarithms of zero factors, let $P \ge 6$ be even and factor $A_{d,\chi} = A_{d,\chi,P}\, T_P(\chi)$, where
+\[
+A_{d,\chi,P} := \prod_{\substack{q \le P \\ q \nmid d}} \left(1 - \frac{(1-\chi(q))^2}{(q-1)^2}\right), \qquad
+T_P(\chi) := \prod_{\substack{q > P \\ q \nmid d}} \left(1 - \frac{(1-\chi(q))^2}{(q-1)^2}\right).
+\]
+For $d = 7$ and $\chi = (\frac{\cdot}{7})$, $\chi(3) = -1$ gives $1 - (1-(-1))^2/(3-1)^2 = 0$, so $A_{7,(\cdot/7),P} = A_{7,(\cdot/7)} = 0$ identically. By contrast, for every odd prime $q > P \ge 6$, $z_q := (1-\chi(q))^2/(q-1)^2$ satisfies $|z_q| \le 4/(q-1)^2 \le 4/P^2 < 1/9$, so $T_P(\chi) \neq 0$ always. Writing $q - 1 = 2m$ ($m \ge P/2$) and using $|\log(1-z)| \le |z|/(1-|z|)$, summing over all odd integers $2m+1 > P$ yields
+\[
+|\log T_P(\chi)| \le \frac{4}{1 - 4/P^2}\sum_{m=P/2}^{\infty} \frac{1}{4m^2}
+\le \frac{4}{1 - 4/P^2}\left(\frac{1}{P^2} + \frac{1}{2P}\right) =: \delta_{\log}(P).
+\]
+Since $|e^w - 1| \le e^{|w|} - 1$ for all $w \in \C$, we obtain
+\[
+|T_P(\chi) - 1| \le e^{\delta_{\log}(P)} - 1, \qquad
+|A_{d,\chi} - A_{d,\chi,P}| = |A_{d,\chi,P}|\,|T_P(\chi) - 1| \le |A_{d,\chi,P}|\bigl(e^{\delta_{\log}(P)} - 1\bigr),
+\]
+valid identically even when $A_{d,\chi,P} = 0$, and giving the rectangular complex enclosure $T_P(\chi) \in 1 + [-\epsilon_P, \epsilon_P] + i[-\epsilon_P, \epsilon_P]$ with $\epsilon_P := e^{\delta_{\log}(P)} - 1$. For real odd characters ($\chi_3$ and $\chi_{-15}$), $(1 - \chi(q))^2 \in \{0, 4\}$ implies $0 < 1 - (1-\chi(q))^2/(q-1)^2 \le 1$ for every odd prime $q > P \ge 6$; hence $0 < T_P(\chi) \le 1$ and $-\log T_P(\chi) \le \delta_{\log}(P)$, yielding the sharper one-sided real enclosure
+\[
+T_P(\chi) \in \bigl[e^{-\delta_{\log}(P)},\, 1\bigr] \subset \Bigl[1 - \delta_{\log}(P) + \tfrac{1}{2}\delta_{\log}(P)^2 - \tfrac{1}{6}\delta_{\log}(P)^3,\; 1\Bigr],
+\]
+where the lower inequality holds for all $\delta \ge 0$ by Taylor's theorem with positive remainder $\frac{\delta^4}{24}e^{-\xi}$. Evaluating at $P = 50{,}000$ ($5{,}133$ primes, $\delta_{\log}(P) \le 4.0001601 \times 10^{-5}$, $\epsilon_P \le 4.0002401 \times 10^{-5}$) in end-to-end $60$-digit directed-rounding interval arithmetic (\texttt{certify\_corollary23.py}: explicit \texttt{ROUND\_FLOOR}/\texttt{ROUND\_CEILING} at every arithmetic operation, Machin's formula for $\pi$ with alternating-series remainder, Taylor series with proved Lagrange remainders for $\sin, \cos, \cot$, and $e^{\delta}-1$, square roots self-certified by exact squaring in extended precision, explicit exact-zero handling at $q=3$ for $(\frac{\cdot}{7})$, and zero unproved guard terms) proves all stated intervals and strict rank inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:parseval}]
+By Corollary~\ref{cor:symmetry}(2), $\Delta_M^*(r)$ depends only on $r \bmod M_{\mathrm{odd}}$, and since $\gcd(2, M_{\mathrm{odd}}) = 1$, as $t$ runs over $0 \le t < M/2$, the even integer $r = 2t$ visits each residue modulo $M_{\mathrm{odd}}$ exactly $M/(2M_{\mathrm{odd}})$ times; thus
+\[
+\frac{2}{M}\sum_{\substack{0 \le r < M \\ 2 \mid r}} \bigl(\Delta_M^*(r)\bigr)^2 = \frac{1}{M_{\mathrm{odd}}} \sum_{u \bmod M_{\mathrm{odd}}} \bigl(\Delta_M^*(u)\bigr)^2.
+\]
+Distinct pairs $(d_1,\chi_1) \neq (d_2,\chi_2)$ with $d_i \mid M_{\mathrm{odd}}$ and $\chi_i \pmod{d_i}$ primitive are orthogonal over $u \bmod M_{\mathrm{odd}}$ (if $d_1 \neq d_2$, a prime dividing exactly one of $d_1,d_2$ produces a non-principal local component averaging to $0$; if $d_1 = d_2$, orthogonality on $(\Z/d\Z)^*$ yields $0$). For $(d_1,\chi_1) = (d_2,\chi_2)$, $\frac{1}{M_{\mathrm{odd}}}\sum_{u \bmod M_{\mathrm{odd}}} |\chi(u)|^2 = \frac{\varphi(d)}{d}$, giving \eqref{eq:parseval}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:riesz_diff}]
+(1) For any mean-zero $M$-periodic function $g$, $\lim_{Y\to\infty}\frac{2}{Y}\sum_{j=1}^Y (Y-j)g(j) = \frac{2}{M}\sum_{n=1}^M \sum_{j=1}^n g(j) = -\frac{2}{M}\sum_{j=1}^M j\, g(j)$. For $g_1(j) = w_{r,M}(j) - 1$ ($2 \le r \le M-2$), pairing $j \leftrightarrow r-j$ on $[1,r-1]$ and $j \leftrightarrow M+r-j$ on $[r+1,M-1]$ while separating $j \in \{r,M\}$ (where $w_{r,M}(r) = w_{r,M}(M) = M/\varphi(M)$) gives
+\begin{align*}
+2\sum_{j=1}^M j\, w_{r,M}(j)
+&= r\,\Sigma_{3,M}(r) + (M+r)\!\left(M - \Sigma_{3,M}(r) - \frac{2M}{\varphi(M)}\right) + 2(r+M)\frac{M}{\varphi(M)} \\
+&= M\bigl(M + r - \Sigma_{3,M}(r)\bigr).
+\end{align*}
+Subtracting $2\sum_{j=1}^M j = M(M+1)$ and multiplying by $-1/M$ yields $\Sigma_{3,M}(r) - r + 1 = W_M(r) - \frac{M}{\varphi(M)} + 1$. Similarly, for $g_2(j) = \Ssig_{2,M}(j) - 1$, pairing $j \leftrightarrow M-j$ on $[1,M-1]$ plus $j=M$ gives $2\sum_{j=1}^M j\,\Ssig_{2,M}(j) = M^2 + M^2/\varphi(M)$ and hence $-\frac{2}{M}\sum_{j=1}^M j\, g_2(j) = -\frac{M}{\varphi(M)} + 1$. Subtracting the two gives $W_M(r)$. Finally, since $w_{r,M}(j)\Ssig_2^{(M)}(j) - \Ssig_2(j) = (w_{r,M}(j) - \Ssig_{2,M}(j))\Ssig_2^{(M)}(j)$ and Step 5 of Theorem~\ref{thm:main} implies $\Delta_M^*(r) = \lim_{Y\to\infty}\frac{2}{Y}\sum_{j=1}^Y (Y-j)(w_{r,M}(j)\Ssig_2^{(M)}(j) - \Ssig_2(j))$, subtracting $W_M(r)$ completes part (1).
+
+(2) Since $\Sigma_{3,M}(r + M) = M + \Sigma_{3,M}(r)$, $W_M(r) = \Sigma_{3,M}(r) - r + M/\varphi(M)$ is $M$-periodic on even integers $r \ge 2$, reducing to $r \in \{2,4,\dots,M\}$. When $r = M$, both sides of \eqref{eq:WM_trunc_euler} vanish by Theorem~\ref{thm:local}(3). For $2 \le r \le M - 2$ even, let $Q := \prod_{p \mid M_{\mathrm{odd}},\, p \nmid r} p$. By Theorem~\ref{thm:local}(1),
+\[
+w_{r,M}(j) - \Ssig_{2,M}(j) = \sum_{\substack{d \mid Q \\ d > 1}} \omega(d) \sum_{\substack{\chi \bmod d \\ \chi \text{ prim}}} \overline{\chi}(r)\,\chi(j)\,\Ssig_{2,M/d}(j),
+\]
+where $\Ssig_{2,M/d}(j) = 2\1_{2\mid j}\prod_{p \mid M_{\mathrm{odd}}/d}\bigl(\frac{p(p-2)}{(p-1)^2} + \frac{p}{(p-1)^2}\1_{p\mid j}\bigr)$. For each $d > 1$ and primitive $\chi \pmod d$, the Dirichlet series $F_M^{(d)}(s,\chi) := \sum_{j=1}^\infty \chi(j)\Ssig_{2,M/d}(j) j^{-s}$ ($\Re(s) > 1$) factors over $j = 2m$ and the finite set of odd primes $p \mid (M_{\mathrm{odd}}/d)$ as
+\[
+F_M^{(d)}(s,\chi) = \frac{2\chi(2)}{2^s}\, L(s,\chi) \prod_{\substack{p \mid M_{\mathrm{odd}} \\ p \nmid d}} \frac{p(p-2) + p\chi(p)p^{-s}}{(p-1)^2}.
+\]
+Because this product is finite and $L(s,\chi)$ is entire, the integrand $F_M^{(d)}(s,\chi)\frac{Y^{s+1}}{s(s+1)}$ has at most a simple pole in $\Re(s) > -\frac{1}{2}$ at $s = 0$ (removable when $\chi$ is even) of residue $F_M^{(d)}(0,\chi) Y$, and the functional equation, Stirling's formula, and Phragm\'en--Lindel\"of (\cite[Chapter~10]{MontgomeryVaughan2007}) yield $|F_M^{(d)}(\sigma+it,\chi)| \ll_{M,\varepsilon} (1+|t|)^{1-\varepsilon}$ uniformly for $\sigma \in [-\frac{1}{2}+\varepsilon, 2]$ ($\varepsilon \in (0, 1/4)$). Shifting the Riesz--Perron integral $\frac{1}{2\pi i}\int_{(2)} F_M^{(d)}(s,\chi)\frac{Y^{s+1}}{s(s+1)}\,ds$ to $\Re(s) = -\frac{1}{2}+\varepsilon$ (horizontal decay $O_{M,\varepsilon}(Y^3 T^{-1-\varepsilon}) \to 0$, vertical integral $O_{M,\varepsilon}(Y^{1/2+\varepsilon})$) yields $\lim_{Y\to\infty}\frac{2}{Y}\sum_{j=1}^Y (Y-j)\chi(j)\Ssig_{2,M/d}(j) = 2F_M^{(d)}(0,\chi)$. For even $\chi$, $L(0,\chi) = 0$; for odd $\chi$, using the algebraic identities $2\chi(2) = (1 - \chi(2)/2)^{-1}(2\chi(2) - \chi(2)^2)$ and $(1 - \chi(p)/p)\frac{p(p-2+\chi(p))}{(p-1)^2} = 1 - \frac{(1-\chi(p))^2}{(p-1)^2}$ for every odd $p \nmid d$ yields \eqref{eq:WM_trunc_euler}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sigma4_local}]
+(1) Let $\nu := \nu_p(\{0,j_1,\dots,j_{m-1},h\})$. As $j_m$ runs over $\Z/p\Z$, $\nu$ residues preserve $\nu_p = \nu$ and $p - \nu$ residues increase $\nu_p$ to $\nu + 1$, giving $\sum_{j_m \bmod p}(p - \nu_p) = \nu(p-\nu) + (p-\nu)(p-\nu-1) = (p-1)(p-\nu)$. Multiplying by $\frac{1}{p}\cdot\frac{p}{p-1}$ yields $f_{m+1,p}$.
+
+(2) Let $\nu := \nu_p(\{0,j_1,\dots,j_m\})$. For $h \equiv 0 \pmod p$, $\nu_p(\{0,h\}) = 1$ and $\nu_p(\{0,j_1,\dots,j_m,h\}) = \nu$, contributing $\frac{p-\nu}{p-1}$. For $h \not\equiv 0 \pmod p$, $\nu-1$ nonzero residues keep $\nu_p = \nu$ and $p-\nu$ residues give $\nu_p = \nu+1$, all with denominator $p-2$; their sum is $\frac{(\nu-1)(p-\nu)+(p-\nu)(p-\nu-1)}{p-2} = p-\nu$. Adding $\frac{p-\nu}{p-1}$ gives $\frac{p(p-\nu)}{p-1}$, and multiplying by $\frac{1}{p}\frac{p^m}{(p-1)^m}$ yields $\widetilde{\Ssig}_{m+1,p}(0,j_1,\dots,j_m)$.
+
+(3) For any odd prime $p \ge 3$ and any $j_1,\dots,j_m,h \in \Z$, counting residues $x \in \Z/p\Z$ omitted by $\{0,j_1,\dots,j_m,h\}$ gives the exact indicator identity
+\[
+p - \nu_p(\{0,j_1,\dots,j_m,h\}) = \sum_{\substack{x \bmod p \\ x \not\equiv 0,\; x \not\equiv h}} \prod_{i=1}^{m} \bigl(1 - \1_{j_i \equiv x \pmod p}\bigr).
+\]
+For each fixed $x \bmod p$, the $1\mathrm{D}$ Fourier transform of $1 - \1_{j_i \equiv x}$ at $a_i \bmod p$ is $\1_{a_i \equiv 0} - p^{-1}e(-a_i x/p)$, which equals $(p-1)/p$ if $a_i \equiv 0 \pmod p$ and $-p^{-1}e(-a_i x/p)$ if $a_i \not\equiv 0 \pmod p$. Multiplying over $i = 1,\dots,m$ and multiplying by $p^m/((p-1)^m(p-\nu_p(\{0,h\})))$ yields
+\[
+\widehat{f_{m+2,p}}(\mathbf{a};h) = \frac{(-1)^t}{(p-1)^t\bigl(p - \nu_p(\{0,h\})\bigr)} \sum_{\substack{x \bmod p \\ x \not\equiv 0,\; x \not\equiv h}} e\!\left(-\frac{A x}{p}\right).
+\]
+If $A \equiv 0 \pmod p$, the inner sum equals $p - \nu_p(\{0,h\})$, cancelling the denominator to give $(-1)^t/(p-1)^t$. If $A \not\equiv 0 \pmod p$ (which forces $t \ge 1$), orthogonality $\sum_{x \bmod p} e(-Ax/p) = 0$ evaluates the inner sum as $-1$ when $p \mid h$ (with $p - \nu_p(\{0,h\}) = p - 1$) and as $-\bigl(1 + e(-Ah/p)\bigr)$ when $p \nmid h$ (with $p - \nu_p(\{0,h\}) = p - 2$), proving \eqref{eq:f4_dft} in all cases.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sigma4}}\label{sec:proof_sigma4}
+
+\subsection{Part (1): Elementary divisor proof of \texorpdfstring{$\Sigma_3(h) = h + O((\log h)^2)$}{Sigma3(h) = h + O((log h) squared)}}
+
+At $h = 2$, $\Sigma_3(2) = 0$ and \eqref{eq:pointwise_sigma3} holds trivially. Fix an even integer $h \ge 4$. Define $\varphi_3(d) := \prod_{p \mid d}(p - 3)$ for integers $d$ with $(d,6) = 1$, and put
+\[
+K(h) := \prod_{\substack{p \mid h \\ p \ge 5}} \frac{p(p-2)}{(p-1)^2} \prod_{\substack{p \nmid h \\ p \ge 5}} \frac{p(p-3)}{(p-1)(p-2)}
+= K_5 \prod_{\substack{p \mid h \\ p \ge 5}} \left(1 + \frac{1}{(p-1)(p-3)}\right) \asymp 1,
+\]
+where $K_5 := \prod_{p \ge 5} \frac{p(p-3)}{(p-1)(p-2)} > 0$. By Theorem~\ref{thm:local}(1), for every integer $j \in [1, h-1]$:
+\begin{itemize}
+\item $f_2(j;h) = 2\1_{2\mid j}$;
+\item $f_3(j;h) = \frac{3}{4}(1 + \1_{3\mid j})$ if $3 \mid h$, and $f_3(j;h) = \frac{3}{2}(\1_{3\mid j} + \1_{3\mid (h-j)})$ if $3 \nmid h$;
+\item for $p \ge 5$ with $p \mid h$, $f_p(j;h) = \frac{p(p-2)}{(p-1)^2}\bigl(1 + \frac{1}{p-2}\1_{p\mid j}\bigr)$;
+\item for $p \ge 5$ with $p \nmid h$, $f_p(j;h) = \frac{p(p-3)}{(p-1)(p-2)}\bigl(1 + \frac{1}{p-3}\1_{p\mid j} + \frac{1}{p-3}\1_{p\mid (h-j)}\bigr)$ (since $p \mid j$ and $p \mid (h-j)$ are mutually exclusive).
+\end{itemize}
+Expanding $\prod_{p \ge 5} f_p(j;h)$ for each $j \in [1, h-1]$ (a finite sum since $d_0 d_1 \mid j \implies d_0 d_1 < h$ and $d_2 \mid (h-j) \implies d_2 < h$) and summing over $1 \le j \le h-1$ gives
+\[
+\Sigma_3(h) = K(h) \sum_{\substack{d_0 \mid h,\; (d_0,6)=1 \\ (d_1 d_2, 6h)=1,\; (d_1,d_2)=1 \\ d_0 d_1 < h,\; d_2 < h}} \frac{\mu^2(d_0 d_1 d_2)}{\varphi_2(d_0)\,\varphi_3(d_1)\,\varphi_3(d_2)}\, N_3(h; d_0 d_1, d_2),
+\]
+where $N_3(h; n, d_2)$ equals $\frac{3}{2}\bigl(\#\{j \in (0,h) : 2n \mid j,\; d_2 \mid (h-j)\} + \#\{j \in (0,h) : 6n \mid j,\; d_2 \mid (h-j)\}\bigr)$ if $3 \mid h$, and $3\bigl(\#\{j \in (0,h) : 6n \mid j,\; d_2 \mid (h-j)\} + \#\{j \in (0,h) : 2n \mid j,\; 3d_2 \mid (h-j)\}\bigr)$ if $3 \nmid h$. Because the moduli are pairwise coprime, each count is over a single residue class in an interval of $h - 1$ integers and therefore equals $h/Q + O(1)$, giving
+\[
+N_3(h; d_0 d_1, d_2) = \frac{h}{d_0 d_1 d_2} + O(1)
+\]
+in both cases (using $\frac{3}{2}(\frac{1}{2} + \frac{1}{6}) = 1$ and $3(\frac{1}{6} + \frac{1}{6}) = 1$). Extending the main term $h/(d_0 d_1 d_2)$ to all $(d_0, d_1, d_2)$ yields an Euler product whose local factor at every prime $p \ge 5$ equals $1$: $\frac{p(p-2)}{(p-1)^2}(1 + \frac{1}{p(p-2)}) = 1$ for $p \mid h$ and $\frac{p(p-3)}{(p-1)(p-2)}(1 + \frac{2}{p(p-3)}) = 1$ for $p \nmid h$.
+
+To bound both the omitted tail ($d_0 d_1 \ge h$ or $d_2 \ge h$) and the $O(1)$ error, observe that for $S(x) := \sum_{n \le x,\, (n,6)=1} \frac{\mu^2(n)\, n}{\varphi_3(n)}$, expanding $\frac{n}{\varphi_3(n)} = \prod_{p \mid n}(1 + \frac{3}{p-3}) = \sum_{a \mid n} \frac{3^{\omega(a)}}{\varphi_3(a)}$ gives
+\[
+S(x) \le \sum_{\substack{a \le x \\ (a,6)=1}} \frac{\mu^2(a)\, 3^{\omega(a)}}{\varphi_3(a)} \left\lfloor \frac{x}{a} \right\rfloor
+\le x \prod_{p \ge 5} \left(1 + \frac{3}{p(p-3)}\right) =: C_3 x \qquad (x \ge 1).
+\]
+By partial summation,
+\[
+\sum_{\substack{1 \le n < h \\ (n,6)=1}} \frac{\mu^2(n)}{\varphi_3(n)} \le C_3(1 + \log h) \ll \log h,
+\qquad
+\sum_{\substack{n \ge h \\ (n,6)=1}} \frac{\mu^2(n)}{n\,\varphi_3(n)} \le \frac{2 C_3}{h} \ll \frac{1}{h}.
+\]
+Because $n := d_0 d_1$ determines $d_0 = \gcd(n,h)$ and $d_1 = n/d_0$ uniquely with $\varphi_2(d_0)\varphi_3(d_1) \ge \varphi_3(n)$, the omitted tail of the main term is $\ll h \cdot h^{-1} \cdot 1 = O(1)$, while the $O(1)$ error summed over $n < h$ and $d_2 < h$ is
+\[
+\ll \left(\sum_{\substack{1 \le n < h \\ (n,6)=1}} \frac{\mu^2(n)}{\varphi_3(n)}\right) \left(\sum_{\substack{1 \le d_2 < h \\ (d_2,6)=1}} \frac{\mu^2(d_2)}{\varphi_3(d_2)}\right) \ll (\log h)^2.
+\]
+Hence $\Sigma_3(h) = h + O((\log h)^2)$, proving \eqref{eq:pointwise_sigma3}.
+
+\subsection{Part (2): Pointwise reduction and cumulant cancellation for all \texorpdfstring{$m \ge 2$}{m >= 2}}
+
+We first record a self-contained proof of the Montgomery--Vaughan orthogonality inequality (compare \cite[Lemma~1]{MontgomerySoundararajan2004}).
+
+\begin{lemma}[Montgomery--Vaughan inequality]\label{lem:MV}
+Let $r_1, \dots, r_k \ge 1$ be squarefree integers with $r := \lcm(r_1,\dots,r_k)$ such that every prime dividing $r$ divides at least two of $r_1, \dots, r_k$. Then for any complex-valued functions $G_1, \dots, G_k$ on $\R/\Z$,
+\[
+\left|\sum_{\substack{b_1 \bmod r_1,\, \dots,\, b_k \bmod r_k \\ \sum_{i=1}^k b_i/r_i \in \Z}} \prod_{i=1}^{k} G_i\!\left(\frac{b_i}{r_i}\right)\right|
+\le \frac{1}{r} \prod_{i=1}^{k} \left(r_i \sum_{b_i \bmod r_i} \left|G_i\!\left(\frac{b_i}{r_i}\right)\right|^2\right)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expressing $\1_{\sum b_i/r_i \in \Z} = r^{-1}\sum_{n \bmod r} \prod_{i=1}^k e(n b_i / r_i)$ gives
+\[
+\text{LHS} = \left|\frac{1}{r} \sum_{n \bmod r} \prod_{i=1}^{k} \widehat{G}_i(n \bmod r_i)\right|,
+\qquad
+\widehat{G}_i(m) := \sum_{b_i \bmod r_i} G_i\!\left(\frac{b_i}{r_i}\right) e\!\left(\frac{m b_i}{r_i}\right).
+\]
+We claim by induction on $\omega(r)$ that for any nonnegative functions $F_i : \Z/r_i\Z \to [0,\infty)$,
+\[
+\sum_{n \bmod r} \prod_{i=1}^{k} F_i(n \bmod r_i) \le \prod_{i=1}^{k} \left(\sum_{m \bmod r_i} F_i(m)^2\right)^{1/2}.
+\]
+For $\omega(r) = 0$ ($r = 1$), both sides equal $\prod_{i=1}^k F_i(0)$. For $\omega(r) \ge 1$, pick a prime $p \mid r$, write $r = p r'$ ($p \nmid r'$), set $I_p := \{i : p \mid r_i\}$ (so $|I_p| \ge 2$), and put $r_i' := r_i/p$ for $i \in I_p$ and $r_i' := r_i$ for $i \notin I_p$. Identifying $n \bmod r$ with $(n_p \bmod p,\, n' \bmod r')$ via CRT, generalized H\"older's inequality and the monotonicity $\|\cdot\|_{|I_p|} \le \|\cdot\|_2$ (since $|I_p| \ge 2$) give, for every fixed $n' \bmod r'$,
+\begin{align*}
+\sum_{n_p \bmod p} \prod_{i \in I_p} F_i(n_p, n' \bmod r_i')
+&\le \prod_{i \in I_p} \left(\sum_{n_p \bmod p} F_i(n_p, n' \bmod r_i')^{|I_p|}\right)^{1/|I_p|} \\
+&\le \prod_{i \in I_p} \left(\sum_{n_p \bmod p} F_i(n_p, n' \bmod r_i')^2\right)^{1/2}.
+\end{align*}
+Applying the induction hypothesis to $H_i(m') := (\sum_{n_p \bmod p} F_i(n_p, m')^2)^{1/2}$ ($i \in I_p$) and $H_i := F_i$ ($i \notin I_p$) proves the claim. Setting $F_i(m) := |\widehat{G}_i(m)|$ and using Parseval's identity,
+\[
+\sum_{m \bmod r_i} |\widehat{G}_i(m)|^2 = r_i \sum_{b_i \bmod r_i} \left|G_i\!\left(\frac{b_i}{r_i}\right)\right|^2,
+\]
+completes the proof.
+\end{proof}
+
+Now fix $m \ge 2$. Since even integers $2 \le h \le 2m$ form a finite set depending only on $m$, we may assume $h \ge 2m + 2$ is even, so $J := \{2,4,\dots,h-2\}$ has cardinality $K := h/2 - 1 \ge m$. Set $y := h^{m+1}$, $P := \prod_{p \le y} p$, and $P_{\mathrm{odd}} := P/2$, noting $\log y = (m+1)\log h \ll_m \log h$.
+
+\medskip\noindent\textbf{Step A: Uniform truncation to $P$.} For pairwise distinct $j_1,\dots,j_m \in [1, h-1]$, no prime $p > y = h^{m+1}$ divides any pairwise difference in $\{0, j_1, \dots, j_m, h\}$, so $\nu_p(\{0,j_1,\dots,j_m,h\}) = m + 2$ and
+\[
+f_{m+2,p}(j_1,\dots,j_m;h) = \frac{p^m(p - m - 2)}{(p-1)^m(p-2)} = 1 - \frac{\binom{m+2}{2} - 1}{p^2} + O_m(p^{-3}),
+\]
+giving $\prod_{p > y} f_{m+2,p}(j_1,\dots,j_m;h) = 1 + O_m((h^{m+1}\log h)^{-1})$ uniformly. Moreover, let $\Delta := \prod_{i=1}^m j_i(h-j_i) \prod_{1 \le i < i' \le m} (j_{i'} - j_i) < h^{\binom{m+2}{2}}$. For every odd prime $p \nmid \Delta$, Bernoulli's inequality yields $(1 - 1/p)^{m+1} \ge 1 - (m+1)/p$ (when $p \mid h$) and $(1 - 1/p)^m(1 - 2/p) \ge 1 - (m+2)/p$ (when $p \nmid h$), so $f_{m+2,p} \le 1$; for $p \mid \Delta$, $f_{m+2,p} \le (p/(p-1))^m$. Hence $\prod_p f_{m+2,p} \ll_m (\log\log h)^m$ and $m!\,\Sigma_{m+2}(h) \ll_m h^m(\log\log h)^m$, yielding
+\begin{align*}
+m!\,\Sigma_{m+2}(h) &= m!\,\Sigma_{m+2,P}(h) + O_m\!\left(\frac{(\log\log h)^m}{h\log h}\right), \\
+m!\,\Sigma_{m+2,P}(h) &:= 2^m \sum_{\substack{j_1,\dots,j_m \in J \\ \text{pairwise distinct}}} \prod_{3 \le p \le y} f_{m+2,p}(j_1,\dots,j_m;h),
+\end{align*}
+since $f_{m+2,2}(j_1,\dots,j_m;h) = 2^m\prod_{i=1}^m \1_{2\mid j_i}$. Likewise, $\Sigma_3(h) - \Sigma_{3,P}(h) \ll_m (\log\log h)^2/(h^m\log h)$ and $R_2(h) - R_{2,P}(h) \ll_m (\log\log h)^2/(h^{m-1}\log h)$.
+
+\medskip\noindent\textbf{Step B: Fourier expansion by active coordinate count $r$.} Expanding the finite product $\prod_{3 \le p \le y} f_{m+2,p}(j_1,\dots,j_m;h)$ via Proposition~\ref{prop:sigma4_local}(3) over all frequency vectors $\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_m)$ with $\alpha_i = \sum_{3 \le p \le y} a_{i,p}/p \pmod 1$, partition all modes by the number $r := \#\{i \in \{1,\dots,m\} : 2\alpha_i \notin \Z\} \in \{0,1,\dots,m\}$ of active coordinates. Whenever $m - r$ coordinates are inactive ($a_{i,p} \equiv 0 \pmod p$ for all $3 \le p \le y$), summing those $m - r$ distinct coordinates over $J$ with the $r$ active coordinates fixed contributes $(K - r)(K - r - 1)\cdots(K - m + 1)$ identically, while by \eqref{eq:f4_dft} the Fourier coefficient depends only on the $r$ active coordinates and equals $\widehat{f_{r+2,p}}$. Letting $C_r^*(h)$ denote the $r$-dimensional active sum
+\begin{align*}
+C_r^*(h) &:= 2^r \sum_{\substack{\boldsymbol{\alpha} = (\alpha_1,\dots,\alpha_r) \\ \forall i \in \{1,\dots,r\}:\; 2\alpha_i \notin \Z}} \widehat{W}_r(\boldsymbol{\alpha};h)\, S_r(\alpha_1,\dots,\alpha_r), \\
+S_r(\alpha_1,\dots,\alpha_r) &:= \sum_{\substack{j_1,\dots,j_r \in J \\ \text{pairwise distinct}}} e(\alpha_1 j_1 + \dots + \alpha_r j_r),
+\end{align*}
+with $C_0^*(h) := 1$, symmetry across all $\binom{m}{r}$ subsets of active coordinates yields the exact identity
+\begin{equation}\label{eq:all_m_decomp}
+m!\,\Sigma_{m+2,P}(h) = \sum_{r=0}^{m} \binom{m}{r} \left(\prod_{l=r+1}^{m} (h - 2l)\right) C_r^*(h).
+\end{equation}
+
+\medskip\noindent\textbf{Step C: Exact evaluation of $r = 0, 1, 2$ and linear cancellation.}
+\begin{itemize}
+\item For $r = 0$: $\prod_{l=1}^{m}(h - 2l) = h^m - m(m+1)h^{m-1} + O_m(h^{m-2})$.
+\item For $r = 1$: $C_1^*(h) = \Sigma_{3,P}(h) - (h - 2) = O((\log h)^2)$ by \eqref{eq:pointwise_sigma3}, so the $r = 1$ term equals
+\[
+m\Bigl(h^{m-1} + O_m(h^{m-2})\Bigr)\bigl(\Sigma_{3,P}(h) - h + 2\bigr)
+= m\,h^{m-1}\,\Sigma_3(h) - m h^m + 2m h^{m-1} + O_m\bigl(h^{m-2}(\log h)^2\bigr).
+\]
+\item For $r = 2$: Write $S_2(\alpha_1,\alpha_2) = E(\alpha_1)E(\alpha_2) - E(\alpha_1+\alpha_2)$, where $E(\theta) := \sum_{n=1}^{K} e(2\theta n)$. By Proposition~\ref{prop:sigma4_local}(3), the active primes $3 \le p \le y$ partition into four pairwise coprime squarefree divisors $(q_1', q_2', g_0, g_1)$ of $P_{\mathrm{odd}}$:
+\begin{itemize}
+\item $p \mid q_1'$: mode $(a_1',0)$ with $a_1' \not\equiv 0$, weight $|\widehat{f_{4,p}}| \le \frac{2}{(p-1)(p-2)}$;
+\item $p \mid q_2'$: mode $(0,a_2')$ with $a_2' \not\equiv 0$, weight $|\widehat{f_{4,p}}| \le \frac{2}{(p-1)(p-2)}$;
+\item $p \mid g_0$: anti-diagonal mode $(a_0,-a_0)$ with $a_0 \not\equiv 0$, weight $\frac{1}{(p-1)^2}$;
+\item $p \mid g_1$: mixed mode $(b_1,b_2)$ with $b_1,b_2,b_1+b_2 \not\equiv 0$, weight $|\widehat{f_{4,p}}| \le \frac{2}{(p-1)^2(p-2)}$.
+\end{itemize}
+By Lemma~\ref{lem:mertens}(1), every $r = 2$ Fourier coefficient satisfies
+\begin{equation}\label{eq:W4_bound}
+|\widehat{W}_2(q_1',q_2',g_0,g_1)| \ll (\log y)^{12} \frac{\tau(q_1')\,\tau(q_2')\,\tau(g_1)}{(g_0 q_1' q_2')^2\, g_1^3}.
+\end{equation}
+Here $2\alpha_1 = 2(a_0/g_0 + a_1'/q_1' + b_1/g_1)$, $2\alpha_2 = 2(-a_0/g_0 + a_2'/q_2' + b_2/g_1)$, and $2(\alpha_1+\alpha_2) = 2(a_1'/q_1' + a_2'/q_2' + (b_1+b_2)/g_1)$ have exact odd denominators $g_0 q_1' g_1$, $g_0 q_2' g_1$, and $q_1' q_2' g_1$. The active $r = 2$ modes ($2\alpha_1, 2\alpha_2 \notin \Z$) split into two disjoint sets:
+\begin{itemize}
+\item \emph{Anti-diagonal modes ($g_0 > 1$, $q_1' = q_2' = g_1 = 1$):} Here $S_2(\alpha_1,-\alpha_1) = |E(\alpha_1)|^2 - K = \sum_{1 \le n_1 \neq n_2 \le K} e(2\alpha_1(n_1 - n_2))$. Summing $4\, c_{g_0}(2|n_1-n_2|)/\varphi(g_0)^2$ over $g_0 \mid P_{\mathrm{odd}}$, $g_0 > 1$ yields
+\begin{align*}
+2\sum_{d=1}^{h-2}(h - 2 - d)\Ssig_{2,P}(d) - (h-2)(h-4)
+&= R_{2,P}(h) + h^2 - 4\sum_{d=1}^{h-1}\Ssig_{2,P}(d) - (h-2)(h-4) \\
+&= R_2(h) + 2h + O_m(\log h),
+\end{align*}
+using $\Ssig_{2,P}(h-1) = 0$ and $\sum_{d=1}^{h-1}\Ssig_{2,P}(d) = h + O(\log h)$ (Step 5 of Theorem~\ref{thm:main} at $M = 2$).
+\item \emph{Non-anti-diagonal modes (all remaining $r = 2$ tuples):} Here $2\alpha_1$, $2\alpha_2$, and $2(\alpha_1+\alpha_2)$ are all non-integers. Putting $u := 2\|2\alpha_1\|$, $v := 2\|2\alpha_2\|$, and $w := 2\|2(\alpha_1+\alpha_2)\|$, the inequality $u + v \ge w$ implies $\min(h,u^{-1})\min(h,v^{-1}) \le 2\min(h,w^{-1})[\min(h,u^{-1}) + \min(h,v^{-1})]$, hence
+\[
+|S_2(\alpha_1,\alpha_2)| \le 2\min\!\left(h, \frac{1}{w}\right)\!\left[\min\!\left(h, \frac{1}{u}\right) + \min\!\left(h, \frac{1}{v}\right) + 1\right].
+\]
+For the $+1$ term, $w$ is independent of $a_0 \bmod g_0$ ($\le g_0$ choices) and each residue of $2(\alpha_1+\alpha_2)$ modulo $q_1' q_2' g_1$ occurs at most $g_1$ times, so Lemma~\ref{lem:mertens}(2) bounds its residue sum by $\ll g_0 g_1^2 q_1' q_2' \log h$; multiplying by \eqref{eq:W4_bound} and summing over $g_0, q_1', q_2', g_1 \mid P_{\mathrm{odd}}$ gives $\ll (\log y)^{19}\log h$.
+
+By symmetry $1 \leftrightarrow 2$, it remains to bound \eqref{eq:W4_bound} times $\min(h,w^{-1})\min(h,u^{-1})$ across three exhaustive regions:
+\begin{enumerate}
+\item[(I)] \emph{$\|2\alpha_1\| \ge \frac{1}{2g_0}$:} Here $g_0 > 1$. For fixed $(a_1',a_2',b_1,b_2)$, the points $2\alpha_1 \pmod 1$ as $a_0$ varies are spaced by $1/g_0$, so Lemma~\ref{lem:mertens}(2) gives $\sum_{\|2\alpha_1\|\ge 1/(2g_0)}\min(h,u^{-1}) \ll g_0\log h$, while the $(a_1',a_2',b_1,b_2)$-sum of $\min(h,w^{-1})$ is $\ll g_1^2 q_1' q_2' \log h$, giving $\ll (\log y)^{19}(\log h)^2$.
+\item[(II-a)] \emph{$\|2\alpha_1\| < \frac{1}{2g_0}$ and $\|2(\alpha_1+\alpha_2)\| \ge \frac{1}{2q_2' g_1}$:} Here $q_1' g_1 > 1$ and $q_2' g_1 > 1$. Each $(a_1',b_1)$ determines at most one $a_0$, with $\|2\alpha_1\| = \|2g_0\alpha_1\|/g_0 = c_1/(g_0 q_1' g_1)$ ($c_1 \in [1, q_1' g_1/2]$ occurring at most twice). For fixed $(a_1',b_1)$, the points $2(\alpha_1+\alpha_2) \pmod 1$ as $(a_2',b_2)$ varies are spaced by $(q_2' g_1)^{-1}$, giving $\ll q_2' g_1 \log h$ for the $w$-sum, while Lemma~\ref{lem:mertens}(2) bounds the $u$-sum by $\ll \min(q_1' g_1 h,\, g_0 q_1' g_1 \log h)$. Multiplying by \eqref{eq:W4_bound} and summing over $g_0 \le h$ and $g_0 > h$ gives a bound $\ll (\log y)^{18}(\log h)^3$.
+\item[(II-b)] \emph{$\|2\alpha_1\| < \frac{1}{2g_0}$ and $\|2(\alpha_1+\alpha_2)\| < \frac{1}{2q_2' g_1}$:} Here $q_1' > 1$ is forced (else $\|2(\alpha_1+\alpha_2)\| \ge (q_2' g_1)^{-1}$). Each $(a_1',b_1)$ determines at most one $a_0$ and at most one $(a_2',b_2)$, with $\|2\alpha_1\| = c_1/(g_0 q_1' g_1)$ (each $c_1 \in [1, q_1' g_1/2]$ at most twice over $(a_1',b_1)$) and $\|2(\alpha_1+\alpha_2)\| = c_2/(q_1' q_2' g_1)$ (for each of $\le g_1$ values of $b_1$, each $c_2 \in [1, q_1'/2]$ at most twice over $a_1'$). Because $2\alpha_2 = 2(\alpha_1+\alpha_2) - 2\alpha_1$ has exact denominator $g_0 q_2' g_1$, the triangle inequality forces $\|2\alpha_1\| + \|2(\alpha_1+\alpha_2)\| \ge \|2\alpha_2\| \ge (g_0 q_2' g_1)^{-1}$. Using the two elementary inequalities (valid for all $A, B, h > 0$)
+\begin{equation}\label{eq:two_elem}
+\sum_{c=1}^{\infty} \min\!\left(h, \frac{A}{c}\right)^2 \le 3 A h,
+\qquad
+\sum_{\substack{c \in \Z \\ c \ge \max(1, B)}} \frac{1}{c^2} \le \frac{2}{B}
+\end{equation}
+(the first by $\frac{\pi^2}{6}A^2 < 3Ah$ for $A < h$ and splitting at $c_0 := \lfloor A/h \rfloor \ge A/(2h)$ for $A \ge h$; the second by $m := \lceil \max(1,B) \rceil$ giving $\sum_{c \ge m} c^{-2} \le m^{-2} + m^{-1} \le 2/m \le 2/B$), every tuple satisfies either $c_2 \ge q_1'/(2g_0)$ (Half 1) or $c_1 \ge q_1'/(2q_2')$ (Half 2). Applying Cauchy--Schwarz over $(a_1',b_1)$ yields:
+\begin{align*}
+S_1 &\le 2\sum_{c_1=1}^{\infty}\min\!\left(h, \frac{g_0 q_1' g_1}{c_1}\right)^2 \le 6 g_0 q_1' g_1 h, \\
+S_2 &\le 2 g_1 \sum_{c_2 \ge \max(1, q_1'/(2g_0))} \left(\frac{q_1' q_2' g_1}{c_2}\right)^2 \le 8 g_0 q_1' (q_2')^2 g_1^3, \\
+T_1 &\le 2\sum_{c_1 \ge \max(1, q_1'/(2q_2'))} \left(\frac{g_0 q_1' g_1}{c_1}\right)^2 \le 8 q_2' q_1' (g_0 g_1)^2, \\
+T_2 &\le 2 g_1 \sum_{c_2=1}^{\infty}\min\!\left(h, \frac{q_1' q_2' g_1}{c_2}\right)^2 \le 6 q_1' q_2' g_1^2 h.
+\end{align*}
+Hence both halves satisfy $\sqrt{S_1 S_2},\, \sqrt{T_1 T_2} \le \sqrt{48}\, g_0 q_1' q_2' g_1^2 h^{1/2}$ uniformly for all $(g_0, q_1', q_2', g_1)$. Multiplying by \eqref{eq:W4_bound} and summing over $g_0, q_1', q_2', g_1 \mid P_{\mathrm{odd}}$ via Lemma~\ref{lem:mertens}(1) gives $\ll (\log y)^{19} h^{1/2}$.
+\end{enumerate}
+Combining (I), (II-a), and (II-b) shows $C_2^*(h) = R_2(h) + 2h + O_m(h^{1/2}(\log h)^{21})$.
+\end{itemize}
+Multiplying $C_2^*(h)$ by $\binom{m}{2}\prod_{l=3}^{m}(h-2l) = \binom{m}{2}h^{m-2} + O_m(h^{m-3})$ and adding the $r = 0, 1, 2$ contributions yields
+\begin{equation}\label{eq:r012_sum}
+\text{Terms } (r = 0,1,2) = m\,h^{m-1}\,\Sigma_3(h) - (m - 1)h^m + \binom{m}{2} h^{m-2} R_2(h) + O_m\!\left(h^{m - 3/2}(\log h)^{21}\right),
+\end{equation}
+since the extra $h^{m-1}$ linear coefficients cancel identically: $-m(m+1) + 2m + m(m-1) = 0$.
+\end{itemize}
+
+\medskip\noindent\textbf{Step D: Universal bound $C_r^*(h) \ll_{r,\varepsilon} h^{r/2+\varepsilon}$ for all $r \ge 3$.} Fix $r \in \{3,\dots,m\}$. By M\"obius inversion on the partition lattice $\Pi_r$ of $\{1,\dots,r\}$,
+\[
+S_r(\alpha_1,\dots,\alpha_r) = \sum_{\pi \in \Pi_r} \mu(\hat{0}, \pi) \prod_{B \in \pi} E\!\left(\sum_{i \in B} \alpha_i\right),
+\]
+where $\mu(\hat{0}, \pi) = \prod_{B \in \pi} (-1)^{|B|-1}(|B|-1)!$. Fix a partition $\pi = \{B_1,\dots,B_s\} \in \Pi_r$ ($1 \le s \le r$), put $\beta_j := \sum_{i \in B_j} \alpha_i$ ($1 \le j \le s$), and introduce the auxiliary coordinate $\beta_{s+1} := -(\beta_1 + \dots + \beta_s) = -(\alpha_1 + \dots + \alpha_r)$. For each mode $\boldsymbol{\alpha}$ with $2\alpha_i \notin \Z$ for all $1 \le i \le r$, let $c_{j,p} \equiv \sum_{i \in B_j} a_{i,p} \pmod p$ ($1 \le j \le s$) and $c_{s+1,p} \equiv -\sum_{j=1}^s c_{j,p} \pmod p$, and define the exact odd denominators
+\[
+Q_j := \prod_{\substack{3 \le p \le y \\ c_{j,p} \not\equiv 0 \pmod p}} p \quad (1 \le j \le s+1),
+\qquad
+D := \lcm(Q_1,\dots,Q_{s+1}).
+\]
+Observe two key structural properties:
+\begin{enumerate}
+\item Every singleton block $B_j = \{i\}$ has $\beta_j = \alpha_i$, so $2\alpha_i \notin \Z$ forces $Q_j > 1$. Thus the set $J_0 := \{j \in \{1,\dots,s\} : Q_j = 1\}$ (of cardinality $z := |J_0|$) contains only blocks of size $|B_j| \ge 2$, whence $r = \sum_{j=1}^s |B_j| \ge 2z + (s - z) = s + z$, i.e.,
+\begin{equation}\label{eq:sz_half}
+z + \frac{s - z}{2} = \frac{s + z}{2} \le \frac{r}{2}.
+\end{equation}
+\item For every prime $3 \le p \le y$, let $w_p := \#\{1 \le j \le s : p \mid Q_j\}$ and $u_p := \1_{p \mid Q_{s+1}}$. Since $\sum_{j=1}^{s+1} c_{j,p} \equiv 0 \pmod p$, every prime $p \mid D$ satisfies $w_p + u_p \ge 2$ (every $p \mid D$ divides at least two of $\{Q_j : j \in J_+\} \cup \{Q_{s+1}\}$, where $J_+ := \{1,\dots,s\} \setminus J_0$).
+\end{enumerate}
+
+For fixed $(Q_1,\dots,Q_{s+1})$ and fixed block-sum residues $(c_{j,p})_{1 \le j \le s}$ at a prime $3 \le p \le y$, let $\Phi_p(c_{1,p},\dots,c_{s,p})$ denote the sum of $|\widehat{f_{r+2,p}}(\mathbf{a};h)|$ over all $\mathbf{a} \in (\Z/p\Z)^r$ satisfying $\sum_{i \in B_j} a_i \equiv c_{j,p} \pmod p$ for all $1 \le j \le s$. Partitioning by the active support $T_p := \{i : a_i \not\equiv 0 \pmod p\}$ (of size $t_p := |T_p|$), let $t_{p,j} := |B_j \cap T_p|$ and $v_p := \#\{j : t_{p,j} \ge 1\}$. For each block with $t_{p,j} \ge 1$, fixing any $t_{p,j} - 1$ coordinates determines the remaining coordinate modulo $p$, so at most $\prod_{j : t_{p,j} \ge 1} p^{t_{p,j}-1} = p^{t_p - v_p}$ tuples match the support $T_p$, while \eqref{eq:f4_dft} bounds $|\widehat{f_{r+2,p}}| \le 2^{u_p}/((p-1)^{t_p}(p-2)^{u_p})$.
+\begin{itemize}
+\item If $p \nmid D$ ($w_p = u_p = 0$): $T_p = \varnothing$ contributes $1$, while every nonempty valid support has $v_p \ge 1$ and contributes $\le (p/(p-1))^{t_p} p^{-v_p} \le (3/2)^r p^{-1}$. Summing over $\le 2^r$ supports gives $\Phi_p(0,\dots,0) \le 1 + 3^r/p$, and hence $\prod_{3 \le p \le y,\, p \nmid D} \Phi_p \le \prod_{3 \le p \le y}(1 + 3^r/p) \ll_r (\log y)^{3^r}$.
+\item If $p \mid D$ ($w_p + u_p \ge 2$): every valid support satisfies $v_p \ge w_p$, so summing over $\le 2^r$ supports yields $\Phi_p \le 2^r (p/(p-1))^r (2p/(p-2))^{u_p} p^{-(w_p + u_p)}$. Taking the product over $p \mid D$ (using $\prod_{p \mid D} p^{w_p + u_p} = Q_1 \cdots Q_{s+1}$ and Lemma~\ref{lem:mertens}(1)) gives
+\[
+\prod_{p \mid D} \Phi_p(c_{1,p},\dots,c_{s,p}) \ll_r (\log y)^{r+2} \frac{2^{(r+1)\omega(D)}}{Q_1 Q_2 \cdots Q_{s+1}}.
+\]
+\end{itemize}
+
+For each $j \in J_0$, $|E(\beta_j)| = K < h$, contributing $< h^z$. If $J_+ = \varnothing$, then $D = 1$ and the total contribution is $\ll_r h^z (\log y)^{3^r} \le h^{r/2}(\log y)^{3^r}$. Otherwise ($D > 1$), representing $\beta_j \equiv \tilde{c}_j/Q_j \pmod 1$ via CRT gives $\sum_{j \in J_+} \tilde{c}_j/Q_j + \tilde{c}_{s+1}/Q_{s+1} \in \Z$ with $(\tilde{c}_j, Q_j) = 1$. Defining $G_j(b/Q_j) := |E(b/Q_j)|\1_{(b,Q_j)=1}$ for $j \in J_+$ and $G_{s+1}(b/Q_{s+1}) := \1_{(b,Q_{s+1})=1}$, the first inequality of \eqref{eq:two_elem} gives $\sum_{b \bmod Q_j} |G_j(b/Q_j)|^2 \le 2\sum_{c=1}^\infty \min(h, Q_j/(2c))^2 \le 6 Q_j h$ ($j \in J_+$) while $\sum_{b \bmod Q_{s+1}} |G_{s+1}|^2 = \varphi(Q_{s+1}) \le Q_{s+1}$ (valid also when $Q_{s+1} = 1$). Applying Lemma~\ref{lem:MV} to $\{Q_j : j \in J_+\} \cup \{Q_{s+1}\}$ yields
+\[
+\sum_{\substack{\tilde{c}_j \in (\Z/Q_j\Z)^* \\ \sum \tilde{c}_j/Q_j \in \Z}} \prod_{j \in J_+} \left|E\!\left(\frac{\tilde{c}_j}{Q_j}\right)\right|
+\le \frac{6^{(s-z)/2}}{D} \left(\prod_{j=1}^{s+1} Q_j\right) h^{(s-z)/2}.
+\]
+Multiplying by $h^z \prod_{p \le y} \Phi_p$ cancels $\prod_{j=1}^{s+1} Q_j$ identically. For each $D \mid P_{\mathrm{odd}}$, at most $2^{(s+1)\omega(D)} \le 2^{(r+1)\omega(D)}$ tuples $(Q_1,\dots,Q_{s+1})$ satisfy $\lcm(Q_1,\dots,Q_{s+1}) = D$. Summing over all $D \mid P_{\mathrm{odd}}$ and using \eqref{eq:sz_half} yields
+\[
+\sum_{\substack{Q_1,\dots,Q_{s+1} \mid P_{\mathrm{odd}} \\ Q_j > 1 \text{ if } |B_j|=1}} (\cdots)
+\ll_r (\log y)^{3^r + r + 2}\, h^{r/2} \sum_{D \mid P_{\mathrm{odd}}} \frac{4^{(r+1)\omega(D)}}{D}
+\ll_r h^{r/2}\, (\log y)^{4^{r+1} + 3^r + r + 2}.
+\]
+Summing over all $\pi \in \Pi_r$ proves $|C_r^*(h)| \ll_{r,\varepsilon} h^{r/2+\varepsilon}$ for every $3 \le r \le m$.
+
+\medskip\noindent\textbf{Step E: Final assembly for Part (2).} Substituting the $r \ge 3$ bounds $h^{m-r} C_r^*(h) \ll_{m,\varepsilon} h^{m - r/2 + \varepsilon} \le h^{m - 3/2 + \varepsilon}$ together with \eqref{eq:r012_sum} into \eqref{eq:all_m_decomp} proves \eqref{eq:pointwise_sigma4}. Finally, by \eqref{eq:pointwise_sigma3} and the binomial theorem,
+\begin{align*}
+\Sigma_3(h)^m &= \bigl(h + (\Sigma_3(h) - h)\bigr)^m
+= h^m + m h^{m-1}(\Sigma_3(h) - h) + O_m\bigl(h^{m-2}(\log h)^4\bigr) \\
+&= m h^{m-1}\Sigma_3(h) - (m-1)h^m + O_m\bigl(h^{m-2}(\log h)^4\bigr).
+\end{align*}
+Subtracting this from \eqref{eq:pointwise_sigma4} and substituting Goldston's estimate $R_2(h) = -h\log h + (1+\CMS)h + O_\varepsilon(h^{1/2+\varepsilon})$ (\cite{Goldston1990}, \cite[eq.~(47)]{MontgomerySoundararajan2004}) proves \eqref{eq:pointwise_D2}.
+
+\subsection{Part (3): Unconditional residue-class asymptotic for all \texorpdfstring{$k = m + 2 \ge 3$}{k = m + 2 >= 3}}
+
+For $m = 1$, \eqref{eq:sigma4_asymp} coincides with Theorem~\ref{thm:main}. For any fixed $m \ge 2$, dividing \eqref{eq:pointwise_sigma4} by $h^{m-1}$, substituting $R_2(h)/h = -\log h + 1 + \CMS + O_\varepsilon(h^{-1/2+\varepsilon})$, and using $\binom{m+1}{2} - \binom{m}{2} = m$ gives, for every even $h \ge 2$,
+\[
+\frac{m!\,\Sigma_{m+2}(h) - h^m + \binom{m+1}{2} h^{m-1}\log h}{h^{m-1}}
+= m\bigl(\Sigma_3(h) - h + \log h\bigr) + \binom{m}{2}(1 + \CMS) + O_{m,\varepsilon}\!\left(h^{-1/2+\varepsilon}\right).
+\]
+Averaging over $2 \le h \le X$ with $h \equiv r \pmod M$, using $\frac{1}{N(X;M,r)}\sum_{h \le X,\, h \equiv r (M)} h^{-1/2+\varepsilon} \ll_{M,\varepsilon} X^{-1/2+\varepsilon}$, and applying Theorem~\ref{thm:main} (which contributes $m(\CMS + \Delta_M^*(r)) + O_{m,M,\varepsilon}(X^{-1/2+\varepsilon})$) yields \eqref{eq:sigma4_asymp}, since $\binom{m}{2} + m = \binom{m+1}{2}$. This completes the proof of Theorem~\ref{thm:sigma4}. \hfill\qedsymbol
+
+\section{Numerical Verification and Open Problems}\label{sec:numerics}
+
+\subsection{Verification of Theorem~\ref{thm:main} up to \texorpdfstring{$h \le 200{,}000$}{h <= 200,000}}
+
+We evaluated $\Sigma_3(h)$ across all $100{,}000$ even integers $h \in [2, 200{,}000]$ in $0.27\,\mathrm{s}$ via the multi-threaded C code \texttt{verify\_sigma3\_theorem.c} (compiled with \texttt{-O3} \texttt{-Wall} \texttt{-Wextra} \texttt{-Wconversion} \texttt{-Werror} \texttt{-pthread}, zero warnings; primes sieved to $P = 2 \times 10^7$, $1{,}270{,}607$ primes). For $K_5 := \prod_{p \ge 5} \frac{p(p-3)}{(p-1)(p-2)}$, the finite truncation $K_{5,2\times 10^7} \approx 0.721603033075$ yields the outward-rounded elementary interval $K_5 \in [0.72160299, 0.72160304]$, while the numerical evaluation uses the $3$-term asymptotic tail-corrected estimate $K_5^{\mathrm{est}}(2\times 10^7) = 0.721603029007$ (stability check against $P = 10^7$: $5.26 \times 10^{-12}$). An independent brute-force routine computing
+\[
+\sum_{j=1}^{h-1} \prod_{p \le 10^6} \frac{p\bigl(p-\nu_p(\{0,j,h\})\bigr)}{(p-1)\bigl(p-\nu_p(\{0,h\})\bigr)}
+\]
+directly from residue counts $\nu_p$ (sharing no $K_5$, $g_5$, or subset code) agreed with the fast evaluator on $h \in \{6,10,14,30,42,210\}$ to within the expected $p > 10^6$ tail ($2.94 \times 10^{-7}$ at $h=6$ to $2.74 \times 10^{-5}$ at $h=210$). Table~\ref{tab:main_verif} summarizes the residue-class comparisons across $M \in \{2,4,6,8,10,12,14,18,22,26,30,210\}$.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Empirical residue-class averages of $R(h) := \Sigma_3(h) - (h - \log h + \CMS)$ on $h \in [2, 200{,}000]$ versus Theorem~\ref{thm:main} ($\Delta_{M,P}^*$ evaluated in double precision at $P = 2\times 10^7$ for $M \le 30$ and $P = 5\times 10^6$ for $M = 210$).}
+\label{tab:main_verif}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Modulus $M$ & \# Classes & $\max_r |\mathrm{emp} - \Delta_{M,P}^*|$ & $\mathrm{RMS}$ & Verified positive-half ordering \\
+\midrule
+$2$ & $1$ & $0.000151$ & $0.000151$ & Global const: $-2.414942$ vs.\ $-2.415093$ \\
+$4,\, 8$ & $2,\, 4$ & $0.000213,\, 0.000257$ & --- & Prime-power invariance ($\Delta \equiv 0$) \\
+$12,\, 18$ & $6,\, 9$ & $0.000416,\, 0.000428$ & --- & Prime-power invariance ($\equiv \Delta_6^*$) \\
+$6$ & $3$ & $0.000242$ & $0.000181$ & $2 > 0 > 4$ \\
+$10$ & $5$ & $0.000413$ & $0.000241$ & $2 > 6 > 0 > 4 > 8$ \\
+$14$ & $7$ & $0.000393$ & $0.000239$ & $6 > 2 > 4 > 0 > 10 > 12 > 8$ \\
+$22$ & $11$ & $0.000598$ & $0.000339$ & $6 > 2 > 8 > 12 > 4 > 0$ ($12 > 0 > 10$ flip) \\
+$26$ & $13$ & $0.000677$ & $0.000386$ & $4 > 6 > 12 > 2 > 10 > 18 > 0$ ($8 < 0 < 18$ flip) \\
+$30$ & $15$ & $0.001031$ & $0.000528$ & All $15$ match ($r=14$: $+0.0299$ vs.\ $+0.0296$) \\
+$210$ & $105$ & $0.004832$ & $0.001837$ & Pearson $r = 0.999997543$ across $105$ classes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across dyadic scales $X \in \{2\times 10^3, 5\times 10^3, 10^4, 2\times 10^4, 5\times 10^4, 10^5, 2\times 10^5\}$, $\max_r |\mathrm{err}_M(X;r)|\sqrt{X}$ decreases monotonically for $M = 210$ ($10.67 \to 7.37 \to 6.72 \to 4.43 \to 3.36 \to 2.33 \to 2.16$) and overall for $M = 30$ ($1.58 \to 1.45 \to 1.52 \to 0.68 \to 0.65 \to 0.51 \to 0.46$), consistent with empirical decay near $O_M((\log X)/X)$ and well inside Theorem~\ref{thm:main}'s unconditional $O_{M,\varepsilon}(X^{-1/2+\varepsilon})$ bound.
+
+\subsection{Parseval variance budget and \texorpdfstring{$d = 3p$}{d = 3p} amplification}
+
+Evaluating Proposition~\ref{prop:parseval} numerically (Euler products truncated at the first $4{,}000$ primes) and comparing against the finite-window empirical variance of $R(h)$ on $h \in [6{,}000, 12{,}000]$ ($\mathrm{std} \approx 0.8701$, $\Var \approx 0.7571$) gives:
+$M = 6$: $0.2613$ ($34.5\%$); $M = 30$: $0.4835$ ($63.9\%$, with $d = 15$ alone contributing $0.0904$); $M = 210$: $0.6368$ ($84.1\%$); $M = 2310$: $0.6812$ ($90.0\%$); $M = 2310$ plus single primes $p \in \{13,17,19,23,29\}$: $0.7091$ ($93.7\%$). In the computed cases $p \in \{7, 11\}$, the composite $d = 3p$ divisor carries more than double the variance of prime $d = p$ alone ($d = 21$: $0.0916$ vs.\ $d = 7$: $0.0424$; $d = 33$: $0.0248$ vs.\ $d = 11$: $0.0115$), illustrating a structural mechanism: multiplying $\chi_3 \pmod 3$ by the \emph{even} non-principal characters modulo $p$ (which vanish at $d = p$ since $L(0,\chi_{\mathrm{even}}) = 0$) activates them into surviving primitive odd characters modulo $3p$.
+
+\subsection{Primorial extremal growth}
+
+Evaluating the Riesz representation of Proposition~\ref{prop:riesz_diff} at $Y = 4 \times 10^6$ for primorials $P_k = \prod_{p \le p_k} p$ ($p_k = 3,5,7,11,13,17$, where $P_k < Y$) yields $\Delta_{P_k}^*(2) \approx 0.6261, 1.5812, 2.2436, 2.6941, 3.0996, 3.4228$, closely tracking $W_{P_k}(2) = P_k/\varphi(P_k) - 2 \sim e^\gamma \log p_k$ with a nearly constant offset $\Delta_{P_k}^*(2) - W_{P_k}(2) \approx -0.114 \text{ to } -0.118$ for $p_k \in \{11,13,17\}$. By Theorem~\ref{thm:main}, proving $\lim_{k\to\infty}\Delta_{P_k}^*(2) = +\infty$ would unconditionally imply pointwise unboundedness $\limsup_{h\to\infty} R(h) = +\infty$ (and $\liminf_{h\to\infty} R(h) = -\infty$), while determining the exact extremal rate relative to $\log\log h$ requires control uniform in $k$ and remains open.
+
+\subsection{Verification of Theorem~\ref{thm:sigma4} for \texorpdfstring{$m = 2, 3$}{m = 2, 3} (\texorpdfstring{$k = 4, 5$}{k = 4, 5}) and open problems}
+
+For $m = 2$ ($k = 4$), Theorem~\ref{thm:sigma4}(3) gives the unconditional residue-class limit $1 + 3\CMS + 2\Delta_M^*(r)$ ($1 + 3\CMS \approx -6.24528$). Direct numerical evaluation of $2\Sigma_4(h)$ across all even $h \in [6, 1200]$ (\texttt{explore\_\allowbreak sigma4\_\allowbreak and\_\allowbreak extremal.c}) agrees closely: the global ratio $(2\Sigma_4(h) - h^2 + 3h\log h)/h$ progresses toward $-6.245$ ($-5.822 \to -5.912 \to -6.023 \to -5.998 \to -6.113$), and the $O(h)$ residue-class shifts track $2\Delta_M^*(r)$ across $M = 6, 10, 14$ with the same modulo-$10$ and modulo-$14$ rank inversions. Moreover, subtracting the exact finite unconditioned sum $R_2(h)$ from $D_2(h) = 2\Sigma_4(h) - \Sigma_3(h)^2$ on $h \in [300, 1200]$ resolves the secondary fluctuation well inside Theorem~\ref{thm:sigma4}(2)'s $O_\varepsilon(h^{1/2+\varepsilon})$ bound: it exhibits a positive $(\log h)^2$-scale trend (OLS fit $\approx +1.58(\log h)^2 - 2.94\log h + 29.8$), a sign-reversed odd modular shift scaling roughly opposite to $\Delta_M^*(r)\log h$, and an even shift separating $p \mid h$ from $p \nmid h$.
+
+For $m = 3$ ($k = 5$), Theorem~\ref{thm:sigma4}(3) proves the unconditional residue-class limit $3 + 6\CMS + 3\Delta_M^*(r)$ ($3 + 6\CMS \approx -11.49056$). Direct multi-threaded evaluation of $6\Sigma_5(h)$ across all even $h \in [10, 360]$ (\texttt{verify\_\allowbreak sigma5\_\allowbreak theorem.c}, compiled with \texttt{-O3} \texttt{-Wall} \texttt{-Wextra} \texttt{-Wconversion} \texttt{-Werror} \texttt{-pthread}, zero warnings, cross-checked against a direct prime-product evaluation over $p \le 10^4$ at $h \in \{12, 30\}$) confirms:
+\begin{itemize}
+\item the windowed global mean of $(6\Sigma_5(h) - h^3 + 6h^2\log h)/h^2$ progresses monotonically toward $-11.4906$ across $[60,140]$, $[142,220]$, $[222,300]$, and $[302,360]$ ($-6.420 \to -8.274 \to -8.954 \to -9.522$), while $|6\Sigma_5(h) - (3h^2\Sigma_3(h) - 2h^3 + 3h R_2(h))|/h^{3/2}$ and $|6\Sigma_5(h) - \Sigma_3(h)^3 - 3h R_2(h)|/h^{3/2}$ remain bounded and drop overall from $[60,140]$ to $[302,360]$ ($62.3 \to 60.0 \to 46.7 \to 48.0$ and $39.7 \to 38.3 \to 31.0 \to 31.4$);
+\item on $h \in [150, 360]$, the centered residue-class shifts track $3\Delta_M^*(r)$ across $M = 6$ ($+1.663$, $+0.025$, $-1.688$ vs.\ $+1.878$, $0$, $-1.878$), $M = 10$ ($+1.410 > +0.471 > -0.055 > -0.473 > -1.350$ vs.\ $+1.630$, $+0.554$, $0$, $-0.554$, $-1.630$, reproducing the exact $2 > 6 > 0 > 4 > 8$ inversion), and $M = 14$ ($6 > 2 > 4 > 0$ with $+0.867 > +0.379 > +0.313 > +0.114$ vs.\ $+0.940$, $+0.542$, $+0.398$, $0$).
+\end{itemize}
+
+With the residue-class asymptotics of $\Sigma_{m+2}(h)$ now settled unconditionally for every fixed $m \ge 1$, two natural open problems remain:
+\begin{enumerate}
+\item \emph{(Pointwise behavior of $\Sigma_3(h)$ and primorial unboundedness)} Sharpen \eqref{eq:pointwise_sigma3} to extract $-\log h$ pointwise (which, unlike the $1\mathrm{D}$ sum $\sum_{d < h}\Ssig_2(d)$ treated in \cite{FriedlanderGoldston1995}, requires pointwise cancellation in the $2\mathrm{D}$ shifted divisor sawtooth sum over coprime $d_1, d_2 < h$), and prove unconditionally that $\lim_{k\to\infty}\Delta_{P_k}^*(2) = +\infty$, which would imply $\limsup_{h\to\infty} R(h) = +\infty$ and $\liminf_{h\to\infty} R(h) = -\infty$ (Corollary~\ref{cor:certified}(4) and Theorem~\ref{thm:main} already yield the unconditional bound $\limsup_{h\to\infty} R(h) \ge \Delta_{30}^*(2) > 1.581$). For any fixed even squarefree $M \ge 2$, combining Proposition~\ref{prop:riesz_diff}(2) with the local identity $(1-(q-1)^{-2})(1 + \chi(q)/(q-2)) = q(q-2+\chi(q))/(q-1)^2 = (1-\chi(q)/q)^{-1}(1-(1-\chi(q))^2/(q-1)^2)$ for odd $q \ge 3$ (factoring each non-principal Euler product as $L(s,\chi)$ times a factor converging absolutely at $s = 1$, and taking $s \to 1^+$) yields the exact primorial dilation formula
+\[
+\Delta_M^*(r) = \prod_{q \nmid M}\left(1 - \frac{1}{(q-1)^2}\right) \cdot \lim_{s \to 1^+} \sum_{\substack{e \ge 1 \\ (e,M)=1}} \frac{\mu^2(e)}{e^{s-1}\prod_{q \mid e}(q-2)}\, W_M(e^{-1}r \bmod M).
+\]
+This exposes the $e = 1$ peak $\sim W_{P_k}(2) \sim e^\gamma \log p_k$ alongside the $e > 1$ dilation tail; controlling that tail uniformly in $k$ faces a structural barrier beyond standard $L^2$ Parseval or character-wise $L(1,\chi)$ bounds, since $\Var(\Delta_{P_k}^*)$ is uniformly bounded in $k$ (by Proposition~\ref{prop:parseval}, as $\omega(d)^2 \ll_\varepsilon d^{-4+\varepsilon}$ while $|L(0,\chi)| = \frac{\sqrt{d}}{\pi}|L(1,\overline{\chi})|$, $|L(1,\chi)| \ll \log d$, and $|A_{d,\chi}| \ll 1$ make the $d$-th term $O_\varepsilon(d^{-2+\varepsilon})$) whereas conductors $d \mid P_k$ reach $e^{p_k}$ against an Euler tail starting at $q > p_k \approx \log P_k$.
+\item \emph{(Secondary asymptotics for $m \ge 2$)} Determine the exact order and leading asymptotics of the secondary fluctuation $D_2(h) - R_2(h)$ (empirically near $(\log h)^2$ scale) and higher centered moments $C_r^*(h)$ ($r \ge 3$) beyond Theorem~\ref{thm:sigma4}(2)'s $O_{m,\varepsilon}(h^{m-3/2+\varepsilon})$ bound, paralleling the unconditioned odd-moment work of \cite{BloomKuperberg2025,Kuperberg2025b,delaBreteche2026}.
+\end{enumerate}
+
+\section{Heuristic Bridge to Empirical Lag-\texorpdfstring{$k$}{k} Prime Gap Counts up to \texorpdfstring{$1.003 \times 10^{12}$}{1.003e12}}\label{sec:empirical}
+
+We briefly record the empirical motivation from segmented-sieve prime gap counts across five strictly disjoint starting-prime windows spanning from $10^8$ to $1.003 \times 10^{12}$---specifically $[1.00002\times 10^8, 10^9]$, $[1.0001\times 10^9, 3\times 10^9]$, $[1.00001\times 10^{10}, 1.5\times 10^{10}]$, $[1.000001\times 10^{11}, 1.05\times 10^{11}]$, and $[1.0000001\times 10^{12}, 1.003\times 10^{12}]$ (totaling $659{,}584{,}855$ primes, not a contiguous scan; zero dropped counts for $k \le 60$ and $h < 8192$). For any finite starting-prime window $I \subset [2,\infty)$ and even $h \ge 2$, let $H_k(I; h) := \#\{p_n \in I : p_{n+k} - p_n = h\}$, let $\pi_2(I; h) := \#\{p \in I : p + h \text{ is prime}\}$ with the same starting-prime boundary convention (extending the sieve past $\sup I$ by a verified lookahead buffer so all $p_{n+k}$ and $p+h$ are captured), and let $N_{\mathrm{in}}(p,h) := \pi(p+h-1) - \pi(p)$. Whenever $\pi_2(I;h) > 0$, drawing $p$ uniformly from the finite set $\{p \in I : p \text{ and } p+h \text{ are prime}\}$ gives the exact finite-population conditional probability identity
+\[
+\frac{H_k(I;h)}{\pi_2(I;h)} = \mathbb{P}\bigl(N_{\mathrm{in}}(p,h) = k - 1 \mid p \in I,\; p \text{ and } p+h \text{ prime}\bigr).
+\]
+Under the Hardy--Littlewood $k$-tuple heuristic on a short window $I$ near $x$, $\pi_2(I;h)$ is proportional to $\Ssig_2(\{0,h\})$ and $\mu(h;I) := \E[N_{\mathrm{in}}(p,h) \mid p \in I,\, p \text{ and } p+h \text{ prime}] \approx \Sigma_3(h)/\log x$. To compare pointwise oscillations on finite gap ranges against empirical means without imposing asymptotic parameters, define the finite-range detrended residual $\Delta\Sigma_3(h) := (\Sigma_3(h) - h) - (\hat{b}_0 + \hat{b}_1\log h + \hat{b}_2/h)$, where $(\hat{b}_0,\hat{b}_1,\hat{b}_2)$ is fitted by least squares to $\Sigma_3(h) - h$ over even $h \in [120, 1470]$ (and detrend $\hat{\mu}(h)\bar{g} - h$ by the same smooth basis over $h \in [210, 1048]$). Direct measurements in the $10^{10}$ ($2.15 \times 10^8$ primes) and $10^{11}$ ($1.97 \times 10^8$ primes) windows across $420$ even gaps $h \in [210, 1048]$ confirm:
+\begin{itemize}
+\item the detrended empirical conditional mean matches $\Delta\Sigma_3(h)$ with pointwise Pearson $r = +0.99970$ ($10^{10}$, slope $1.0053$) and $r = +0.99956$ ($10^{11}$, slope $1.0026$);
+\item the empirical conditional Fano factor $\hat{\phi}(h) = \Var(N_{\mathrm{in}})/\E[N_{\mathrm{in}}]$ agrees with Montgomery--Soundararajan's unconditioned $\phi_{\mathrm{MS}}(h,x) = 1 - (\log h + \gamma + \log(2\pi) - 1)/\bar{g}$ to within mean absolute relative difference $0.244\%$ ($10^{10}$) and $0.108\%$ ($10^{11}$), with negligible modulo-$30$ residual ($\mathrm{RMS} \approx 10^{-4}$), now rigorously accounted for at the singular-series level by Theorem~\ref{thm:sigma4}(2).
+\end{itemize}
+
+Within explicit interior-count distribution models (not as a model-free property of the mean alone), a pointwise shift $\Delta\Sigma_3(h)/\log x$ in $\mu(h;I)$ produces an odd modular sawtooth in the log-ratio $\log\bigl(H_k(I;h)/\Ssig_2(h)\bigr)$ whose sign reverses across the peak: for a discrete Poisson model $\mathbb{P}(N_{\mathrm{in}}=k-1) = e^{-\mu}\mu^{k-1}/(k-1)!$ the derivative with respect to $\mu$ flips sign at $\mu = k - 1$, whereas for the continuous frozen-Fano Gamma-MS envelope its log-slope $(k - \phi_{\mathrm{MS}} - \mu)/(\phi_{\mathrm{MS}}\mu)$ flips sign at $\mu = k - \phi_{\mathrm{MS}}$. Replacing the fixed-window OLS baseline by the exact asymptotic baseline $h - \log h + \CMS$ replaces $\Delta\Sigma_3(h)$ with $R(h) = \Sigma_3(h) - h + \log h - \CMS$; under a further small-perturbation linearization averaging $R(h)/\log x$ over each residue class $h \equiv r \pmod M$, the asymptotic class-mean shift is governed by $\Delta_M^*(r)/\log x$ from Theorem~\ref{thm:main}. Empirically, under degree-$6$ polynomial detrending and paired multi-block jackknife tests ($B \in \{30, 90, 180\}$):
+\begin{itemize}
+\item across all $12$ left and right tails tested for $M \in \{10, 30\}$ ($k \in \{12, 20, 30\}$ in the $10^{10}$ and $10^{11}$ windows), the modulo-$10$ inversion ($2 > 6 > 0 > 4 > 8$ on left tails, reversed on right tails) is observed in $11/12$ tails (with the sole raw point-estimate tie non-significant at $0.7\sigma$), and joint primorial predictions outperform additive models modulo $30$ by $+8.8\sigma$ to $+57.1\sigma$ in all $12$ tails;
+\item across the $8$ balanced width-$210$ left and right tails tested for $M \in \{14, 210\}$ ($k \in \{20, 30\}$ in the $10^{10}$ and $10^{11}$ windows), paired model comparisons confirm that joint primorial predictions outperform single-prime ($q = 7$) predictions by $+2.2\sigma$ to $+9.8\sigma$ modulo $14$ and by $+11.9\sigma$ to $+19.2\sigma$ across all $105$ even classes modulo $210$. In raw unweighted averages on the $10^{10}, k = 20$ left tail, placing $h = 212 \equiv 2 \pmod{14}$ at the steepest left-tail boundary produces a non-significant raw reversal $2 > 6$ ($-1.0\sigma$ to $-1.4\sigma$); normalizing pointwise residuals by the local baseline slope $g_k'(h)$ removes this boundary-leverage effect and yields correlation $r \in [0.931, 0.995]$ with $\Delta\Sigma_3$ across all $8$ tails (including $6 > 2 > \dots > 8$, $r = +0.9750$, on the $10^{10}, k = 20$ left tail).
+\end{itemize}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:certified} thus provide the rigorous arithmetic foundation underlying the mean-level mechanism behind these empirical cross-prime modular inversions.
+
+\appendix
+\section{AI Assistance, Provenance, and Verification}\label{app:ai}
+
+In accordance with emerging mathematical-publishing standards (compare \cite[Appendix]{Freiberg2026}), we record the use of generative AI tools in preparing this work. Large-language-model coding and mathematical-reasoning agents (Google Antigravity / Gemini, with independent read-only audits by OpenAI Codex CLI) were used interactively under the author's direction to design and execute the segmented-sieve prime-gap experiments, develop and organize the proofs of Theorems~\ref{thm:local}--\ref{thm:sigma4} and Propositions~\ref{prop:parseval}--\ref{prop:sigma4_local}, write the C verification programs (\texttt{verify\_\allowbreak sigma3\_\allowbreak theorem.c}, \texttt{explore\_\allowbreak sigma4\_\allowbreak and\_\allowbreak extremal.c}, and \texttt{verify\_\allowbreak sigma5\_\allowbreak theorem.c}) and the $60$-digit directed-rounding interval certifier (\texttt{certify\_\allowbreak corollary23.py}), conduct literature cross-checks against local arXiv source files, and draft the \LaTeX{} exposition.
+
+Multiple independent read-only automated audits were performed on the proofs, the interval certifier, numerical logs, and bibliographic entries, catching and resolving subtle defects (including uniform divisor bounds in Regime~A, exact zero handling at $q=3$ for $(\frac{\cdot}{7})$, exact sign-bit negation via \texttt{Decimal.\allowbreak copy\_negate()} in Python's \texttt{decimal} module, and exact separation of unconditional theorems from conjectural and empirical statements). In addition, the companion Lean~4 (\texttt{v4.20.0}, Mathlib) package \texttt{lean/SingularSeries/} provides a partial machine-checked, \texttt{sorry}-free formalization (43 exported \texttt{theorem} declarations across five modules, verified by \texttt{lake build} and \texttt{\#print axioms} to depend only on standard Lean axioms). Specifically, it proves unconditionally: Theorem~\ref{thm:local}(1)--(2) (covering $p = 2$ with even $h$ and all odd primes $p \ge 3$, including the exact 2D joint DFT \eqref{eq:fhat_p}), the concrete $E_{\mathrm{joint}}(h;P)$ and $W_{\mathrm{joint}}(h;P)$ mirror identities of Theorem~\ref{thm:local}(3) under the nonemptiness hypothesis on admissible starting residues, Proposition~\ref{prop:sigma4_local}(1)--(3) (including $p=2$ in part~(1)), Lemma~\ref{lem:mertens}(2), eq.~\eqref{eq:two_elem}, the full prime-factor induction proof of Montgomery--Vaughan's Lemma~\ref{lem:MV}, the local Euler and Bernoulli identities used in Proposition~\ref{prop:riesz_diff}(2) and Theorem~\ref{thm:sigma4}, and the analytic tail inequalities and $q=3$ vanishing used in Corollary~\ref{cor:certified}; it also provides abstract finite-sum templates for Corollary~\ref{cor:symmetry}(1),~(3) and Proposition~\ref{prop:parseval}, conditional strict-ordering checks from the externally certified interval enclosures of Corollary~\ref{cor:certified}, and conditional algebraic/finite-average assembly and binomial-remainder lemmas for Theorem~\ref{thm:sigma4}(2)--(3) ($m \ge 2$). The remaining parts of the paper---including the CRT nonemptiness of admissible starts and the link $\Sigma_{3,P} = \frac{P}{\varphi(P)} E_{\mathrm{joint}}$, the concrete definition and analytic properties of $\Delta_M^*(r)$, infinite Euler-product and Mellin--Perron contour arguments in Theorem~\ref{thm:main}, the external 60-digit interval certification of Corollary~\ref{cor:certified}, and the analytic pointwise and active-mode bounds of Theorem~\ref{thm:sigma4}---remain proved by classical analytic and computational arguments in the present manuscript. Nevertheless, automated audits and partial formalization are not a substitute for human mathematical refereeing; the human author assumes sole responsibility for all mathematical claims, citations, and code in this manuscript and welcomes independent line-by-line scrutiny. All manuscript sources, C/Python verification and interval-certification scripts, and the Lean~4 formalization are publicly archived at \url{https://github.com/wmyung/singular-series-modular-asymptotics}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BloomKuperberg2025}
+T.~F.~Bloom and V.~Kuperberg,
+\emph{Odd moments and adding fractions},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{131} (2025), no.~1, e70068, \texttt{arXiv:2312.09021}.
+
+\bibitem{delaBreteche2026}
+R.~de la Bret\`eche,
+\emph{R\'epartition conjointe de trois nombres premiers et applications},
+\texttt{arXiv:2410.02480v2} (2026).
+
+\bibitem{FengWu2012}
+S.~Feng and X.~Wu,
+\emph{The $k$-tuple jumping champions among consecutive primes},
+Acta Arith.\ \textbf{156} (2012), no.~4, 325--339, \texttt{arXiv:1108.3680}.
+
+\bibitem{Freiberg2026}
+T.~Freiberg,
+\emph{Biases in the distribution of primes in short intervals},
+preprint, \texttt{arXiv:2609.33692} (2026).
+
+\bibitem{FriedlanderGoldston1995}
+J.~B.~Friedlander and D.~A.~Goldston,
+\emph{Some singular series averages and the distribution of Goldbach numbers in short intervals},
+Illinois J.\ Math.\ \textbf{39} (1995), no.~1, 158--180.
+
+\bibitem{FunkhouserGoldstonLedoan2018}
+S.~Funkhouser, D.~A.~Goldston, and A.~H.~Ledoan,
+\emph{Distribution of large gaps between primes},
+in \emph{Irregularities in the Distribution of Prime Numbers} (J.~Pintz and M.~Th.~Rassias, eds.),
+Springer, Cham, 2018, pp.~45--67, \texttt{arXiv:1802.07609}.
+
+\bibitem{Gallagher1976}
+P.~X.~Gallagher,
+\emph{On the distribution of primes in short intervals},
+Mathematika \textbf{23} (1976), no.~1, 4--9;
+Corrigendum, Mathematika \textbf{28} (1981), no.~1, 86.
+
+\bibitem{Goldston1990}
+D.~A.~Goldston,
+\emph{Linnik's theorem on Goldbach numbers in short intervals},
+Glasgow Math.\ J.\ \textbf{32} (1990), 285--297.
+
+\bibitem{GoldstonLedoan2013}
+D.~A.~Goldston and A.~H.~Ledoan,
+\emph{On the differences between consecutive prime numbers, I},
+Integers \textbf{12B} (2012/2013), Paper No.~A3, 8~pp., \texttt{arXiv:1111.3380}.
+
+\bibitem{GoldstonLedoan2015}
+D.~A.~Goldston and A.~H.~Ledoan,
+\emph{The jumping champion conjecture},
+Mathematika \textbf{61} (2015), no.~3, 719--740, \texttt{arXiv:1102.4879}.
+
+\bibitem{Holt2016}
+F.~B.~Holt,
+\emph{On the last digits of consecutive primes},
+preprint, \texttt{arXiv:1604.02443} (2016).
+
+\bibitem{IwaniecKowalski2004}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+Amer.\ Math.\ Soc.\ Colloq.\ Publ., vol.~53,
+American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{Kuperberg2025a}
+V.~Kuperberg,
+\emph{Sums of singular series along arithmetic progressions and with smooth weights},
+Int.\ J.\ Number Theory \textbf{21} (2025), 53--74, \texttt{arXiv:2301.06095}.
+
+\bibitem{Kuperberg2025b}
+V.~Kuperberg,
+\emph{Odd moments in the distribution of primes},
+Algebra Number Theory \textbf{19} (2025), no.~4, 617--666, \texttt{arXiv:2109.03767}.
+
+\bibitem{LOS2016}
+R.~J.~Lemke Oliver and K.~Soundararajan,
+\emph{Unexpected biases in the distribution of consecutive primes},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{113} (2016), no.~31, E4446--E4454, \texttt{arXiv:1603.03720}.
+
+\bibitem{LOS2020}
+R.~J.~Lemke Oliver and K.~Soundararajan,
+\emph{The distribution of consecutive prime biases and sums of sawtooth random variables},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{168} (2020), no.~1, 149--169, \texttt{arXiv:1709.06168}.
+
+\bibitem{Leung2024a}
+S.-K.~Leung,
+\emph{Moments of primes in progressions to a large modulus},
+Forum Math.\ \textbf{38} (2026), 555--574, \texttt{arXiv:2402.07941v2}.
+
+\bibitem{Leung2024b}
+S.-K.~Leung,
+\emph{Pseudorandomness of primes at large scales},
+Quart.\ J.\ Math.\ \textbf{76} (2025), no.~1, 251--263, \texttt{arXiv:2407.05380}.
+
+\bibitem{MontgomerySoundararajan2004}
+H.~L.~Montgomery and K.~Soundararajan,
+\emph{Primes in short intervals},
+Comm.\ Math.\ Phys.\ \textbf{252} (2004), no.~1--3, 589--617, \texttt{arXiv:math/0409258}.
+
+\bibitem{MontgomeryVaughan2007}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge Stud.\ Adv.\ Math., vol.~97,
+Cambridge University Press, Cambridge, 2007.
+
+\bibitem{OdlyzkoRubinsteinWolf1999}
+A.~Odlyzko, M.~Rubinstein, and M.~Wolf,
+\emph{Jumping champions},
+Experiment.\ Math.\ \textbf{8} (1999), no.~2, 107--118.
+
+\end{thebibliography}
+
+\end{document}

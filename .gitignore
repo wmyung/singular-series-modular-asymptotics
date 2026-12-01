@@ -1,0 +1,22 @@
+# Lean / Lake build cache
+lean/.lake/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Compiled C binaries & output folders
+code/verify_sigma3_theorem
+code/explore_sigma4_and_extremal
+code/verify_sigma5_theorem
+code/verify_scale_extension
+code/results_scale/
+
+# Python & OS
+__pycache__/
+*.pyc
+.DS_Store

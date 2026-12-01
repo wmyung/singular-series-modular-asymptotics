@@ -1,0 +1,62 @@
+import SingularSeries
+
+/-!
+# Axiom Audit for `SingularSeries`
+
+Run via `lake env lean AxiomCheck.lean`.
+Every theorem below must depend ONLY on standard Lean 4 axioms
+(`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx` or custom axioms.
+-/
+
+-- HigherDFT.lean (Proposition 2.9(1)–(3) for ALL m ≥ 1 and ALL odd primes p ≥ 3, plus p = 2)
+#print axioms SingularSeries.fLocal_marginal_projection
+#print axioms SingularSeries.fLocal_marginal_projection_two
+#print axioms SingularSeries.fLocal_endpoint_average
+#print axioms SingularSeries.fLocal_mD_dft
+
+-- LocalFactors.lean (Theorem 2.1(1)–(2) including p = 2, and Theorem 2.1(3) E_joint / W_joint mirror antisymmetry)
+#print axioms SingularSeries.f3Local_at_two
+#print axioms SingularSeries.f3Local_eq_S2Local_of_zero
+#print axioms SingularSeries.f3Local_eq_ramanujan_of_ne_zero
+#print axioms SingularSeries.f3Local_eq_dirichlet_chars
+#print axioms SingularSeries.f3Local_2d_ramanujan
+#print axioms SingularSeries.f3Local_2d_dft
+#print axioms SingularSeries.interiorCoprimeCount_mirror_add
+#print axioms SingularSeries.W_primorial_mirror_antisymmetry
+#print axioms SingularSeries.EJoint_mirror_add
+#print axioms SingularSeries.WJoint_mirror_antisymmetry
+
+-- AnalyticLemmas.lean (Lemma 4.2(2), eq. (6.4), Lemma 6.1, Euler/Bernoulli/combinatorial identities)
+#print axioms SingularSeries.truncated_harmonic_bound
+#print axioms SingularSeries.sum_inv_sq_tail_le
+#print axioms SingularSeries.sum_min_sq_le
+#print axioms SingularSeries.mv_freq_inequality
+#print axioms SingularSeries.montgomery_vaughan_inequality
+#print axioms SingularSeries.linear_cancellation_all_m
+#print axioms SingularSeries.choose_two_add_eq
+#print axioms SingularSeries.partition_block_half_bound
+#print axioms SingularSeries.bernoulli_local_dvd
+#print axioms SingularSeries.bernoulli_local_ndvd
+#print axioms SingularSeries.prop28_euler_factor_two
+#print axioms SingularSeries.prop28_euler_factor_odd
+#print axioms SingularSeries.prop28_dilation_euler_factor
+#print axioms SingularSeries.divisor_euler_factor_dvd
+#print axioms SingularSeries.divisor_euler_factor_ndvd
+
+-- SymmetryAndCert.lean (Corollary 2.5(1),(3), Corollary 2.6, Proposition 2.7)
+#print axioms SingularSeries.oddSum_neg
+#print axioms SingularSeries.oddSum_zero
+#print axioms SingularSeries.martingale_consistency
+#print axioms SingularSeries.A7_legendre_factor_at_3_eq_zero
+#print axioms SingularSeries.complex_exp_sub_one_norm_le
+#print axioms SingularSeries.real_exp_neg_lower_taylor
+#print axioms SingularSeries.parseval_orthogonality_abstract
+#print axioms SingularSeries.certified_mod10_rank_inversion
+#print axioms SingularSeries.certified_mod14_rank_inversion
+#print axioms SingularSeries.certified_mod30_positive_half_ranking
+
+-- Theorem23Assembly.lean (Theorem 2.3(2)–(3) conditional assembly for m ≥ 2)
+#print axioms SingularSeries.theorem23_part3_pointwise_identity
+#print axioms SingularSeries.theorem23_part3_limit_coeff
+#print axioms SingularSeries.theorem23_part3_average_assembly
+#print axioms SingularSeries.cumulant_binomial_remainder

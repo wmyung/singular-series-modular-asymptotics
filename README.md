@@ -1,0 +1,102 @@
+# Dirichlet $L$-Function Asymptotics for Conditional Higher-Order Singular Series, Pointwise Cumulant Cancellation, and Certified Cross-Prime Modular Inversions
+
+**Author:** Woojae Myung, MD, PhD
+**Affiliation:** Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea
+**Contact:** `wmyung@snu.ac.kr` · Tel: +82-31-787-7430
+
+---
+
+## Overview
+
+This archive contains the preprint manuscript, reproducible C/Python verification and interval-certification programs, and a partial **Lean 4 (`v4.20.0`, Mathlib)** machine-checked formalization for:
+
+> **Dirichlet $L$-Function Asymptotics for Conditional Higher-Order Singular Series, Pointwise Cumulant Cancellation, and Certified Cross-Prime Modular Inversions**
+
+### Main Results
+
+1. **Unconditional Residue-Class Asymptotic for $\Sigma_3(h)$ (Theorem 2.2):**
+   For every even modulus $M \ge 2$, every even residue $r \pmod M$, every $\varepsilon > 0$, and all $X \ge r_0$,
+   $$\frac{1}{N(X;M,r)} \sum_{\substack{2 \le h \le X \\ h \equiv r \pmod M}} \bigl(\Sigma_3(h) - h + \log h + \gamma + \log(2\pi)\bigr) = \Delta_M^*(r) + O_{M,\varepsilon}\!\left(X^{-1/2+\varepsilon}\right),$$
+   with explicit odd primitive Dirichlet-character expansion $\Delta_M^*(r)$ linking directly to the Lemke Oliver–Soundararajan prime-modulus bias function via $\Delta_{2p}^*(r) = \frac{2p}{(p-1)(p-2)} C(r; p)$ and generalizing unconditionally to arbitrary composite even moduli $M$.
+2. **All Higher Orders $k = m + 2 \ge 3$ and Pointwise Cumulant Cancellation (Theorem 2.3):**
+   Via an elementary divisor-sum bound $|\Sigma_3(h) - h| \ll (\log h)^2$, a closed-form $m$-dimensional discrete Fourier transform of $f_{m+2,p}(j_1,\dots,j_m; h)$ (Proposition 2.9), and the Montgomery–Vaughan orthogonality inequality (Lemma 6.1), we prove unconditionally for every fixed $m \ge 2$:
+   $$m!\,\Sigma_{m+2}(h) = m\,h^{m-1}\Sigma_3(h) - (m-1)h^m + \binom{m}{2}h^{m-2}R_2(h) + O_{m,\varepsilon}\!\left(h^{m-3/2+\varepsilon}\right),$$
+   exact cancellation of the $O(h^{m-1})$ modular bias in the conditional cumulant $m!\,\Sigma_{m+2}(h) - \Sigma_3(h)^m$, and the unconditional residue-class asymptotic $\binom{m}{2} - \binom{m+1}{2}(\gamma + \log(2\pi)) + m\,\Delta_M^*(r) + O_{m,M,\varepsilon}(X^{-1/2+\varepsilon})$ for all $m \ge 1$.
+3. **Certified Cross-Prime Rank Inversions (Corollary 2.6):**
+   Using 60-digit directed-rounding interval arithmetic (`code/certify_corollary23.py`), we certify the strict rank inversions modulo $10$ ($2 > 6 > 0 > 4 > 8$), modulo $14$ ($6 > 2 > 4 > 0 > 10 > 12 > 8$, driven by exact $q=3$ vanishing for $(\cdot/7)$), and all $15$ even classes modulo $30$ (governed by the $\mathbb{Q}(\sqrt{-15})$ Kronecker symbol, $h(-15) = 2$, $c_{15} \in [0.411748, 0.411765]$).
+4. **Partial Lean 4 Formalization (`lean/SingularSeries/`):**
+   43 exported `theorem` declarations (plus 16 `lemma` declarations) across 5 modules, verified via `lake build` and `#print axioms` with zero `sorry`, zero `admit`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). See [`lean/README.md`](lean/README.md) for the exact scope boundary distinguishing unconditionally formalized theorems, conditional/abstract templates, and analytic proofs remaining in the LaTeX manuscript.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── paper/
+│   ├── sigma3_dirichlet_asymptotics.tex   # Full LaTeX source (29 pages)
+│   └── sigma3_dirichlet_asymptotics.pdf   # Compiled PDF preprint
+├── lean/
+│   ├── README.md                          # Exact module/theorem map & scope boundary
+│   ├── lean-toolchain                     # leanprover/lean4:v4.20.0
+│   ├── lakefile.toml / lake-manifest.json # Pinned Mathlib v4.20.0
+│   ├── SingularSeries.lean                # Root library module
+│   ├── AxiomCheck.lean                    # #print axioms audit for all 43 theorems
+│   └── SingularSeries/
+│       ├── HigherDFT.lean                 # Proposition 2.9(1)–(3) (incl. p = 2)
+│       ├── LocalFactors.lean              # Theorem 2.1(1)–(2) (incl. p = 2 & 2D DFT) + Thm 2.1(3) E_joint/W_joint mirror
+│       ├── AnalyticLemmas.lean            # Lemma 4.2(2), eq. (6.4), full Lemma 6.1 (Montgomery–Vaughan), Euler/Bernoulli
+│       ├── SymmetryAndCert.lean           # Abstract Cor 2.5 / Prop 2.7 templates, analytic tail bounds, conditional Cor 2.6 rankings
+│       └── Theorem23Assembly.lean         # Conditional algebraic/finite-average assembly & binomial remainder (m >= 2)
+├── code/
+│   ├── Makefile                           # Builds all C verifiers
+│   ├── certify_corollary23.py             # 60-digit directed-rounding interval certifier (Corollary 2.6)
+│   ├── verify_sigma3_theorem.c            # Theorem 2.2 verification up to h <= 200,000
+│   ├── explore_sigma4_and_extremal.c      # Theorem 2.3 (m = 2, k = 4) & primorial extremal checks
+│   ├── verify_sigma5_theorem.c            # Theorem 2.3 (m = 3, k = 5) verification
+│   └── verify_scale_extension.c           # Segmented-sieve prime-gap experiments up to 1.003e12 (Section 8)
+├── CITATION.cff
+├── .zenodo.json
+└── LICENSE
+```
+
+---
+
+## Quick Verification
+
+### 1. 60-Digit Directed-Rounding Interval Certifier (Corollary 2.6)
+```bash
+cd code
+python3 certify_corollary23.py
+```
+
+### 2. C Numerical Verifiers
+```bash
+cd code
+make all
+./verify_sigma5_theorem
+```
+
+### 3. Lean 4 Formalization (43 Theorems, Zero `sorry`)
+Requires [`elan`](https://github.com/leanprover/elan) (which automatically fetches Lean `v4.20.0` from `lean-toolchain`):
+```bash
+cd lean
+lake exe cache get
+lake build
+lake env lean AxiomCheck.lean
+```
+
+### 4. Recompile Manuscript PDF
+```bash
+cd paper
+pdflatex sigma3_dirichlet_asymptotics.tex
+pdflatex sigma3_dirichlet_asymptotics.tex
+pdflatex sigma3_dirichlet_asymptotics.tex
+```
+
+---
+
+## License
+
+- **Code & Lean 4 formalization (`code/`, `lean/`):** MIT License (see `LICENSE`).
+- **Preprint manuscript (`paper/`):** Creative Commons Attribution 4.0 International (CC BY 4.0).
