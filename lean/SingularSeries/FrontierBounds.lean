@@ -371,4 +371,247 @@ theorem shifted_divisor_reciprocity_identity
   field_simp [hd₁R, hd₂R]
   ring
 
+/-! ## Section 4: Short-Interval & Sieve Transfer Identities (Theorems 2.12–2.13) -/
+
+/-- Centered periodic sawtooth `ψ̃₁(a / d) = {a / d} - 1/2` for `d ∤ a` and `0` for `d ∣ a`. -/
+noncomputable def psiTilde (a : ℤ) (d : ℕ) : ℝ :=
+  if a % (d : ℤ) = 0 then 0 else ((a % (d : ℤ) : ℤ) : ℝ) / (d : ℝ) - 1 / 2
+
+/-- Raabe's exact distribution identity for the centered sawtooth `ψ̃₁` (used in Theorem 2.12
+to eliminate non-zero frequencies across the entire Region II Corner and Small-`d₂` boxes without
+Vaaler approximation): for all `q ≥ 1`, `d ≥ 1`, and `a ∈ ℤ`,
+`∑_{u=0}^{q-1} ψ̃₁((a + u d)/(q d)) = ψ̃₁(a / d)`. -/
+theorem raabe_psi_tilde_sum (q d : ℕ) (hq : 1 ≤ q) (hd : 1 ≤ d) (a : ℤ) :
+    ∑ u ∈ Finset.range q, psiTilde (a + (u : ℤ) * (d : ℤ)) (q * d) = psiTilde a d := by
+  have hd_posZ : (0 : ℤ) < (d : ℤ) := by exact_mod_cast (by omega : 0 < d)
+  have hq_posZ : (0 : ℤ) < (q : ℤ) := by exact_mod_cast (by omega : 0 < q)
+  have hqd_posZ : (0 : ℤ) < ((q * d : ℕ) : ℤ) := by
+    rw [Nat.cast_mul]; exact mul_pos hq_posZ hd_posZ
+  have hdR : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have hqR : (q : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  set r : ℤ := a % (d : ℤ)
+  set k : ℤ := a / (d : ℤ)
+  have hr_nonneg : 0 ≤ r := Int.emod_nonneg a (ne_of_gt hd_posZ)
+  have hr_lt : r < (d : ℤ) := Int.emod_lt_of_pos a hd_posZ
+  have ha_eq : a = (d : ℤ) * k + r := (Int.ediv_add_emod a (d : ℤ)).symm
+  -- Reindex `u ↦ ((k + u) % q).toNat` (bijection on `Finset.range q`)
+  have hsum_reindex :
+      ∑ u ∈ Finset.range q, psiTilde (a + (u : ℤ) * (d : ℤ)) (q * d) =
+      ∑ v ∈ Finset.range q, psiTilde ((v : ℤ) * (d : ℤ) + r) (q * d) := by
+    refine Finset.sum_bij (fun u _ => ((k + (u : ℤ)) % (q : ℤ)).toNat) ?_ ?_ ?_ ?_
+    · intro u _
+      dsimp only
+      rw [Finset.mem_range]
+      have h0 : 0 ≤ (k + (u : ℤ)) % (q : ℤ) := Int.emod_nonneg _ (ne_of_gt hq_posZ)
+      have h1 : (k + (u : ℤ)) % (q : ℤ) < (q : ℤ) := Int.emod_lt_of_pos _ hq_posZ
+      omega
+    · intro u₁ hu₁ u₂ hu₂ heq
+      dsimp only at heq
+      rw [Finset.mem_range] at hu₁ hu₂
+      have h0₁ : 0 ≤ (k + (u₁ : ℤ)) % (q : ℤ) := Int.emod_nonneg _ (ne_of_gt hq_posZ)
+      have h0₂ : 0 ≤ (k + (u₂ : ℤ)) % (q : ℤ) := Int.emod_nonneg _ (ne_of_gt hq_posZ)
+      have hmod : (k + (u₁ : ℤ)) % (q : ℤ) = (k + (u₂ : ℤ)) % (q : ℤ) := by omega
+      have hsub : ((u₁ : ℤ) - (u₂ : ℤ)) % (q : ℤ) = 0 := by
+        have hrew : (u₁ : ℤ) - (u₂ : ℤ) = (k + (u₁ : ℤ)) - (k + (u₂ : ℤ)) := by ring
+        rw [hrew, Int.sub_emod, hmod, sub_self, Int.zero_emod]
+      have hdvd : (q : ℤ) ∣ (u₁ : ℤ) - (u₂ : ℤ) := Int.dvd_iff_emod_eq_zero.mpr hsub
+      obtain ⟨t, ht⟩ := hdvd
+      have ht0 : t = 0 := by nlinarith
+      rw [ht0, mul_zero] at ht
+      omega
+    · intro v hv
+      rw [Finset.mem_range] at hv
+      set u0 : ℕ := (((v : ℤ) - k) % (q : ℤ)).toNat
+      have h0 : 0 ≤ ((v : ℤ) - k) % (q : ℤ) := Int.emod_nonneg _ (ne_of_gt hq_posZ)
+      have h1 : ((v : ℤ) - k) % (q : ℤ) < (q : ℤ) := Int.emod_lt_of_pos _ hq_posZ
+      refine ⟨u0, Finset.mem_range.mpr (by omega), ?_⟩
+      dsimp only
+      have hu0Z : (u0 : ℤ) = ((v : ℤ) - k) % (q : ℤ) := Int.toNat_of_nonneg h0
+      have hmod : (k + (u0 : ℤ)) % (q : ℤ) = (v : ℤ) := by
+        rw [hu0Z, Int.add_emod, Int.emod_emod, ← Int.add_emod]
+        have hrew : k + ((v : ℤ) - k) = (v : ℤ) := by ring
+        rw [hrew, Int.emod_eq_of_lt (by omega) (by omega)]
+      rw [hmod]
+      exact Int.toNat_natCast v
+    · intro u _
+      set vZ : ℤ := (k + (u : ℤ)) % (q : ℤ)
+      have hv0 : 0 ≤ vZ := Int.emod_nonneg _ (ne_of_gt hq_posZ)
+      have hv_cast : ((vZ.toNat : ℕ) : ℤ) = vZ := Int.toNat_of_nonneg hv0
+      rw [hv_cast]
+      -- Show `(a + u * d) % (q * d) = (vZ * d + r) % (q * d)`
+      have hmod_eq : (a + (u : ℤ) * (d : ℤ)) % ((q * d : ℕ) : ℤ) =
+          (vZ * (d : ℤ) + r) % ((q * d : ℕ) : ℤ) := by
+        have hku : k + (u : ℤ) = (q : ℤ) * ((k + (u : ℤ)) / (q : ℤ)) + vZ :=
+          (Int.ediv_add_emod (k + (u : ℤ)) (q : ℤ)).symm
+        have hstep : a + (u : ℤ) * (d : ℤ) =
+            (vZ * (d : ℤ) + r) + ((q * d : ℕ) : ℤ) * ((k + (u : ℤ)) / (q : ℤ)) := by
+          rw [Nat.cast_mul]; nlinarith [ha_eq, hku]
+        rw [hstep, Int.add_mul_emod_self_left]
+      simp only [psiTilde, hmod_eq]
+  rw [hsum_reindex]
+  -- Evaluate `((v * d + r) % (q * d)) = v * d + r` for every `v < q`
+  have hmod_small : ∀ v ∈ Finset.range q,
+      ((v : ℤ) * (d : ℤ) + r) % ((q * d : ℕ) : ℤ) = (v : ℤ) * (d : ℤ) + r := by
+    intro v hv
+    rw [Finset.mem_range] at hv
+    apply Int.emod_eq_of_lt
+    · nlinarith
+    · rw [Nat.cast_mul]; nlinarith
+  have hsum_nat : (∑ v ∈ Finset.range q, (v : ℝ)) = (q : ℝ) * ((q : ℝ) - 1) / 2 := by
+    clear hq hq_posZ hqd_posZ hqR hsum_reindex hmod_small
+    induction q with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, ih]
+      push_cast
+      ring
+  by_cases hr0 : r = 0
+  · -- Case `d ∣ a` (`r = 0`): `psiTilde a d = 0`
+    have hrhs : psiTilde a d = 0 := by simp [psiTilde, r, hr0]
+    rw [hrhs]
+    have hterm : ∀ v ∈ Finset.range q,
+        psiTilde ((v : ℤ) * (d : ℤ) + r) (q * d) =
+          if v = 0 then 0 else (v : ℝ) / (q : ℝ) - 1 / 2 := by
+      intro v hv
+      have hm := hmod_small v hv
+      rw [psiTilde, hm, hr0, add_zero]
+      by_cases hv0 : v = 0
+      · simp [hv0]
+      · have hne : (v : ℤ) * (d : ℤ) ≠ 0 := mul_ne_zero (by omega) (ne_of_gt hd_posZ)
+        rw [if_neg hne, if_neg hv0]
+        push_cast
+        field_simp [hqR, hdR]
+        ring
+    rw [Finset.sum_congr rfl hterm]
+    have hsplit :
+        ∑ v ∈ Finset.range q, (if v = 0 then (0 : ℝ) else (v : ℝ) / (q : ℝ) - 1 / 2) =
+        (∑ v ∈ Finset.range q, ((v : ℝ) / (q : ℝ) - 1 / 2)) - ((0 : ℝ) / (q : ℝ) - 1 / 2) := by
+      have h0mem : (0 : ℕ) ∈ Finset.range q := Finset.mem_range.mpr (by omega)
+      rw [← Finset.add_sum_erase _ _ h0mem, ← Finset.add_sum_erase _ _ h0mem]
+      simp only [↓reduceIte]
+      have hcongr :
+          ∑ v ∈ (Finset.range q).erase 0, (if v = 0 then (0 : ℝ) else (v : ℝ) / (q : ℝ) - 1 / 2) =
+          ∑ v ∈ (Finset.range q).erase 0, ((v : ℝ) / (q : ℝ) - 1 / 2) := by
+        refine Finset.sum_congr rfl (fun v hv => ?_)
+        simp [Finset.ne_of_mem_erase hv]
+      rw [hcongr]
+      ring
+    rw [hsplit, Finset.sum_sub_distrib, ← Finset.sum_div, hsum_nat, Finset.sum_const,
+      Finset.card_range, nsmul_eq_mul]
+    field_simp [hqR]
+    ring
+  · -- Case `d ∤ a` (`0 < r < d`): every term has `0 < v * d + r < q * d`
+    have hrhs : psiTilde a d = (r : ℝ) / (d : ℝ) - 1 / 2 := by
+      simp [psiTilde, r, hr0]
+    rw [hrhs]
+    have hr_pos : 0 < r := lt_of_le_of_ne hr_nonneg (Ne.symm hr0)
+    have hterm : ∀ v ∈ Finset.range q,
+        psiTilde ((v : ℤ) * (d : ℤ) + r) (q * d) =
+          ((v : ℝ) * (d : ℝ) + (r : ℝ)) / ((q : ℝ) * (d : ℝ)) - 1 / 2 := by
+      intro v hv
+      have hm := hmod_small v hv
+      have hvd : (0 : ℤ) ≤ (v : ℤ) * (d : ℤ) := mul_nonneg (Nat.cast_nonneg v) (le_of_lt hd_posZ)
+      have hpos : (v : ℤ) * (d : ℤ) + r ≠ 0 := by omega
+      rw [psiTilde, hm, if_neg hpos]
+      push_cast
+      rfl
+    rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, ← Finset.sum_div,
+      Finset.sum_add_distrib, ← Finset.sum_mul, hsum_nat, Finset.sum_const, Finset.sum_const,
+      Finset.card_range, nsmul_eq_mul, nsmul_eq_mul]
+    field_simp [hqR, hdR]
+    ring
+
+/-- Exact `d₁ ∣ m` collapse identity (Theorem 2.12): when `m = d₁ m'` and `u d₁ ≡ 1 (mod d₂)`,
+`ψ̃₁(m u / d₂) = ψ̃₁(m' / d₂)` identically, eliminating any `d₁ ∣ m` extension error in `T̂₁(m)`. -/
+theorem div_reciprocity_dvd_collapse (d₁ d₂ m' u : ℕ) (hu : (u * d₁) % d₂ = 1) :
+    psiTilde (((d₁ * m' * u : ℕ) : ℤ)) d₂ = psiTilde (m' : ℤ) d₂ := by
+  have hmod : (((d₁ * m' * u : ℕ) : ℤ)) % (d₂ : ℤ) = (m' : ℤ) % (d₂ : ℤ) := by
+    have hnat : (d₁ * m' * u) % d₂ = m' % d₂ := by
+      calc
+        (d₁ * m' * u) % d₂ = ((u * d₁) * m') % d₂ := by ring_nf
+        _ = (((u * d₁) % d₂) * (m' % d₂)) % d₂ := Nat.mul_mod _ _ _
+        _ = (1 * (m' % d₂)) % d₂ := by rw [hu]
+        _ = m' % d₂ := by rw [one_mul, Nat.mod_mod]
+    exact_mod_cast hnat
+  simp only [psiTilde, hmod]
+
+/-- Exact local Euler-product collapse at `p ≥ 5` for the 1D boundary sums `L₁(m)` and `L̃₂(m)`
+in Theorem 2.12, proving that both boundary residues equal `1` identically (yielding `-log m`). -/
+theorem boundary_euler_collapse_p (p : ℝ) (hp0 : p ≠ 0) (hp1 : p ≠ 1) (hp2 : p ≠ 2) (hp3 : p ≠ 3) :
+    (p * (p - 2) / (p - 1) ^ 2) * (1 + 1 / (p - 2)) * (1 - 1 / p) = 1 ∧
+    (p * (p - 3) / ((p - 1) * (p - 2))) * (1 + 1 / (p - 3)) * (1 - 1 / p) = 1 := by
+  have h1 : p - 1 ≠ 0 := sub_ne_zero.mpr hp1
+  have h2 : p - 2 ≠ 0 := sub_ne_zero.mpr hp2
+  have h3 : p - 3 ≠ 0 := sub_ne_zero.mpr hp3
+  constructor <;> (field_simp [hp0, h1, h2, h3]; ring)
+
+/-- Exact quadratic-decay local ratio in `C_{m,5}` (Theorem 2.12):
+`(p - 2)² / ((p - 1)(p - 3)) = 1 + 1 / ((p - 1)(p - 3))`. -/
+theorem cm5_quadratic_ratio (p : ℝ) (hp1 : p ≠ 1) (hp3 : p ≠ 3) :
+    (p - 2) ^ 2 / ((p - 1) * (p - 3)) = 1 + 1 / ((p - 1) * (p - 3)) := by
+  have h1 : p - 1 ≠ 0 := sub_ne_zero.mpr hp1
+  have h3 : p - 3 ≠ 0 := sub_ne_zero.mpr hp3
+  field_simp [h1, h3]
+  ring
+
+/-- Finite alternating binomial telescoping identity: for all `k, M ∈ ℕ`,
+`∑_{j=0}^{M} (-1)^j C(k + 1, j) = (-1)^M C(k, M)`. -/
+private lemma alternating_choose_sum_succ (k M : ℕ) :
+    (∑ j ∈ Finset.range (M + 1), (-1 : ℤ) ^ j * (Nat.choose (k + 1) j : ℤ)) =
+      (-1 : ℤ) ^ M * (Nat.choose k M : ℤ) := by
+  induction M with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ih, Nat.choose_succ_succ]
+    push_cast
+    ring
+
+/-- Exact finite Bonferroni upper and lower sieve inequalities (Brun's pure sieve core for
+Theorem 2.13(1)): for every `n, R ∈ ℕ`,
+`∑_{j < 2R} (-1)^j C(n, j) ≤ 1_{n = 0} ≤ ∑_{j ≤ 2R} (-1)^j C(n, j)`. -/
+theorem bonferroni_even_odd_bounds (n R : ℕ) :
+    (∑ j ∈ Finset.range (2 * R), (-1 : ℤ) ^ j * (Nat.choose n j : ℤ)) ≤
+      (if n = 0 then (1 : ℤ) else 0) ∧
+    (if n = 0 then (1 : ℤ) else 0) ≤
+      (∑ j ∈ Finset.range (2 * R + 1), (-1 : ℤ) ^ j * (Nat.choose n j : ℤ)) := by
+  cases n with
+  | zero =>
+    simp only [↓reduceIte]
+    have hsum_zero : ∀ M : ℕ, 1 ≤ M →
+        (∑ j ∈ Finset.range M, (-1 : ℤ) ^ j * (Nat.choose 0 j : ℤ)) = 1 := by
+      intro M hM
+      have h0mem : (0 : ℕ) ∈ Finset.range M := Finset.mem_range.mpr (by omega)
+      rw [← Finset.add_sum_erase _ _ h0mem]
+      have hrest :
+          ∑ j ∈ (Finset.range M).erase 0, (-1 : ℤ) ^ j * (Nat.choose 0 j : ℤ) = 0 := by
+        refine Finset.sum_eq_zero (fun j hj => ?_)
+        have hj0 : j ≠ 0 := Finset.ne_of_mem_erase hj
+        simp [Nat.choose_zero_succ, Nat.exists_eq_succ_of_ne_zero hj0]
+        cases j with
+        | zero => contradiction
+        | succ m => simp
+      rw [hrest]; simp
+    constructor
+    · cases R with
+      | zero => simp
+      | succ r => rw [hsum_zero (2 * (r + 1)) (by omega)]
+    · rw [hsum_zero (2 * R + 1) (by omega)]
+  | succ k =>
+    simp only [Nat.succ_ne_zero, ↓reduceIte]
+    constructor
+    · cases R with
+      | zero => simp
+      | succ r =>
+        have h2r : 2 * (r + 1) = (2 * r + 1) + 1 := by omega
+        rw [h2r, alternating_choose_sum_succ]
+        have hodd : (-1 : ℤ) ^ (2 * r + 1) = -1 := by
+          rw [pow_succ, pow_mul]; norm_num
+        rw [hodd]
+        have hnonneg : (0 : ℤ) ≤ (Nat.choose k (2 * r + 1) : ℤ) := Nat.cast_nonneg _
+        linarith
+    · rw [alternating_choose_sum_succ]
+      have heven : (-1 : ℤ) ^ (2 * R) = 1 := by rw [pow_mul]; norm_num
+      rw [heven, one_mul]
+      exact Nat.cast_nonneg _
+
 end SingularSeries

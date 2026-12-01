@@ -22,6 +22,12 @@ Reproducible verifier for:
    exact 2D Kloosterman reciprocity across all coprime pairs 2 <= d1, d2 <= 20 with d1, d2 not| h
    (43,576 exact Fraction checks), and finite p*E_{nu_p}[Delta_{2p}^*] growth with Q in {1, 3, 15}
    at p = 307 (shared q <= 3000 Euler truncation and independent log-series L(1,chi)).
+1e. Numerical consistency checks for v1.5.0 short-interval & sieve-bridge theorems (Theorems 2.12
+   and 2.13): Raabe's exact distribution identity for tilde{psi}_1 (3,850 exact Fraction checks),
+   exact 6-term decomposition of Sigma_3^{(S)}(2m) - 2m (S = {3,5,7,11}, all 2 <= m <= 25 in exact
+   Fraction arithmetic), exact finite Bonferroni alternating binomial inequalities (0 <= n <= 20,
+   0 <= R <= 10), and non-periodic actual z-rough integer check (z = 29, X = 300,000, P(29) ~ 6.47e9 >> X)
+   matching Sigma_3^{(29)}(h) across all even h in [2, 28].
 2. Exact 3D inclusion-exclusion kernel identity for E_2(2m) (truncated odd-prime product p <= 500)
    and truncated-Euler (p <= 10,000) m=3 factorial cumulant check (h <= 84).
 3. Empirical real-prime verification at 10^10 and 10^11 (W2_1e10_cond_interior.csv,
@@ -671,6 +677,148 @@ def verify_frontier_bounds():
     )
 
 
+def verify_short_interval_and_sieve_bridge():
+    print("\n=== [1e] v1.5.0 Short-Interval & Sieve-Bridge Checks (Theorems 2.12 & 2.13) ===")
+
+    def psi_tilde(num, den):
+        r = num % den
+        if r == 0:
+            return Fraction(0)
+        return Fraction(r, den) - Fraction(1, 2)
+
+    # (a) Exact Raabe distribution identity: sum_{u=0}^{q-1} psi_tilde((a + u d)/(q d)) == psi_tilde(a/d)
+    raabe_cnt = 0
+    for q in range(1, 15):
+        for d in range(1, 12):
+            for a in range(-2 * d, 2 * d + 1):
+                lhs = sum(psi_tilde(a + u * d, q * d) for u in range(q))
+                rhs = psi_tilde(a, d)
+                assert lhs == rhs, f"Raabe mismatch at q={q}, d={d}, a={a}"
+                raabe_cnt += 1
+    print(f"  Raabe exact distribution identity ({raabe_cnt} exact Fraction checks): EXACT")
+
+    # (b) Exact 6-term decomposition of Sigma_3^{(S)}(2m) - 2m for S = {3, 5, 7, 11}, all 2 <= m <= 25
+    small_S = [3, 5, 7, 11]
+    for m in range(2, 26):
+        s3 = Fraction(0)
+        for y in range(1, m):
+            w = Fraction(2)
+            for p in small_S:
+                if p == 3:
+                    if m % 3 == 0:
+                        w *= Fraction(3, 4) * (1 + (1 if y % 3 == 0 else 0))
+                    else:
+                        w *= Fraction(3, 2) * ((1 if y % 3 == 0 else 0) + (1 if (m - y) % 3 == 0 else 0))
+                else:
+                    if m % p == 0:
+                        w *= Fraction(p * (p - 2), (p - 1) ** 2) * (1 + (Fraction(1, p - 2) if y % p == 0 else 0))
+                    else:
+                        w *= Fraction(p * (p - 3), (p - 1) * (p - 2)) * (
+                            1
+                            + (Fraction(1, p - 3) if y % p == 0 else 0)
+                            + (Fraction(1, p - 3) if (m - y) % p == 0 else 0)
+                        )
+            s3 += w
+        C5 = Fraction(2)
+        for p in small_S:
+            if p == 3:
+                continue
+            C5 *= Fraction(p * (p - 2), (p - 1) ** 2) if m % p == 0 else Fraction(p * (p - 3), (p - 1) * (p - 2))
+        cur = (
+            {(1, 1): Fraction(3, 4) * C5, (3, 1): Fraction(3, 4) * C5}
+            if m % 3 == 0
+            else {(3, 1): Fraction(3, 2) * C5, (1, 3): Fraction(3, 2) * C5}
+        )
+        for p in small_S:
+            if p == 3:
+                continue
+            nxt = {}
+            if m % p == 0:
+                g1 = Fraction(1, p - 2)
+                for (d1, d2), w in cur.items():
+                    nxt[(d1, d2)] = nxt.get((d1, d2), Fraction(0)) + w
+                    nxt[(d1 * p, d2)] = nxt.get((d1 * p, d2), Fraction(0)) + w * g1
+            else:
+                g = Fraction(1, p - 3)
+                for (d1, d2), w in cur.items():
+                    nxt[(d1, d2)] = nxt.get((d1, d2), Fraction(0)) + w
+                    nxt[(d1 * p, d2)] = nxt.get((d1 * p, d2), Fraction(0)) + w * g
+                    nxt[(d1, d2 * p)] = nxt.get((d1, d2 * p), Fraction(0)) + w * g
+            cur = nxt
+        assert sum(w * Fraction(m, d1 * d2) for (d1, d2), w in cur.items()) == 2 * m
+        E_tail = sum(w * Fraction(m, d1 * d2) for (d1, d2), w in cur.items() if d1 >= m or d2 >= m)
+        L1 = sum(w for (d1, d2), w in cur.items() if 1 <= d1 < m and d2 == 1)
+        L2_tilde = sum(w for (d1, d2), w in cur.items() if 1 <= d1 < m and m % d1 == 0 and 1 <= d2 < m)
+        U1 = sum(w * psi_tilde(m, d1) for (d1, d2), w in cur.items() if 1 < d1 < m and d2 == 1)
+        T1_hat = sum(
+            w * psi_tilde(m * pow(d1, -1, d2), d2)
+            for (d1, d2), w in cur.items()
+            if 1 <= d1 < m and 1 < d2 < m
+        )
+        T2 = sum(
+            w * psi_tilde(m * pow(d2, -1, d1), d1)
+            for (d1, d2), w in cur.items()
+            if 1 < d1 < m and m % d1 != 0 and 1 < d2 < m
+        )
+        assert s3 - 2 * m == -E_tail - Fraction(1, 2) * L1 - Fraction(1, 2) * L2_tilde - U1 - T1_hat - T2
+    print("  Exact 6-term decomposition of Sigma_3^{(S)}(2m) - 2m (S={3,5,7,11}, 2<=m<=25): EXACT")
+
+    # (c) Exact finite Bonferroni alternating binomial sieve bounds
+    for n in range(21):
+        ind = 1 if n == 0 else 0
+        for R in range(11):
+            lb = sum(((-1) ** j) * math.comb(n, j) for j in range(2 * R))
+            ub = sum(((-1) ** j) * math.comb(n, j) for j in range(2 * R + 1))
+            assert lb <= ind <= ub
+    print("  Exact Bonferroni sieve inequalities (0 <= n <= 20, 0 <= R <= 10): EXACT")
+
+    # (d) Non-periodic actual z-rough integer check (z = 29, X = 300,000, P(29) = 6,469,693,230 >> X)
+    z_primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+    X_rough = 300000
+    r_arr = bytearray(b"\x01") * (X_rough + 40)
+    r_arr[0] = 0
+    for p in z_primes:
+        r_arr[0::p] = bytearray(len(r_arr[0::p]))
+    Wz = 1.0
+    for p in z_primes:
+        Wz *= 1.0 - 1.0 / p
+    pref = [0] * (len(r_arr) + 1)
+    acc = 0
+    for i, val in enumerate(r_arr):
+        acc += val
+        pref[i + 1] = acc
+    rough_idx = [n for n in range(1, X_rough + 1) if r_arr[n]]
+    max_rel_err = 0.0
+    for h in range(2, 29, 2):
+        n_pairs = 0
+        interior = 0
+        for n in rough_idx:
+            if r_arr[n + h]:
+                n_pairs += 1
+                interior += pref[n + h] - pref[n + 1]
+        M1_emp = (interior / n_pairs) / Wz
+        # Exact Sigma_3^{(29)}(h)
+        s3_29 = 0.0
+        for j in range(2, h, 2):
+            w = 2.0
+            for p in z_primes[1:]:
+                if h % p == 0:
+                    w *= (p * (p - 2.0) / ((p - 1.0) ** 2)) * (1.0 + (1.0 / (p - 2.0) if j % p == 0 else 0.0))
+                elif p == 3:
+                    w *= 1.5 * ((1.0 if j % 3 == 0 else 0.0) + (1.0 if (h - j) % 3 == 0 else 0.0))
+                else:
+                    w *= (p * (p - 3.0) / ((p - 1.0) * (p - 2.0))) * (
+                        1.0
+                        + (1.0 / (p - 3.0) if j % p == 0 else 0.0)
+                        + (1.0 / (p - 3.0) if (h - j) % p == 0 else 0.0)
+                    )
+            s3_29 += w
+        rel = abs(M1_emp - s3_29) / max(1.0, s3_29)
+        max_rel_err = max(max_rel_err, rel)
+    assert max_rel_err < 0.015, f"z-rough mismatch: {max_rel_err}"
+    print(f"  Actual 29-rough integers (X=300,000, P(29)=6.47e9 >> X, 2<=h<=28): max_rel_err={max_rel_err:.5f} PASS")
+
+
 def verify_kernel_and_third_cumulant():
     print("\n=== [2] Exact 3D Inclusion-Exclusion Kernel Identity & m=3 Cumulant Check ===")
     # Use truncated odd-prime Euler product (p <= 500) to verify the exact finite algebraic
@@ -966,6 +1114,7 @@ def main():
     verify_channel2_sign_reversal()
     verify_unboundedness_theorem()
     verify_frontier_bounds()
+    verify_short_interval_and_sieve_bridge()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")

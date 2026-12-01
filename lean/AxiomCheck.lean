@@ -94,10 +94,15 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.martingale_max_mono
 #print axioms SingularSeries.am_gm_reciprocal_shifted_bound
 
--- FrontierBounds.lean (Theorem 2.10(2b) band-limited dilated Fejer measure & Euler factors; Theorem 2.11 exact 2D Kloosterman reciprocity)
+-- FrontierBounds.lean (Theorem 2.10(2b) band-limited dilated Fejer measure & Euler factors; Theorem 2.11 exact 2D Kloosterman reciprocity; Theorems 2.12-2.13 Raabe, boundary collapse, & Bonferroni sieve)
 #print axioms SingularSeries.fejer_weight_sum
 #print axioms SingularSeries.unboundedness_Q_euler_factor
 #print axioms SingularSeries.fejer_local_totient_factor
 #print axioms SingularSeries.fejer_dilated_measure_nonneg
 #print axioms SingularSeries.fejer_dilated_measure_sum_eq_one
 #print axioms SingularSeries.shifted_divisor_reciprocity_identity
+#print axioms SingularSeries.raabe_psi_tilde_sum
+#print axioms SingularSeries.div_reciprocity_dvd_collapse
+#print axioms SingularSeries.boundary_euler_collapse_p
+#print axioms SingularSeries.cm5_quadratic_ratio
+#print axioms SingularSeries.bonferroni_even_odd_bounds
