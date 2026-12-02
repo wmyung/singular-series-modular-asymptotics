@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 590" width="920" height="468">
+<rect x="1" y="1" width="1158" height="588" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="40" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Architecture &amp; Honest Verification Map (Preprint v2.3.1)</text>
+<text x="40" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#475569">Exact scope boundary separating unconditional results, machine-checked Lean 4 / numerical certificates, human peer-review status, and conditional clauses</text>
+<line x1="40" y1="80" x2="1120" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="40" y="96" width="1080" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="580" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">Core Mathematical Object: Conditional Hardy&#x2013;Littlewood Singular Series &#x03A3;&#x2096;(h)  (k = m + 2 &#x2265; 3)</text>
+<text x="580" y="141" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#1e40af">Proved directly on the arithmetic singular-series model itself &#x2014; transfer to actual prime gaps requires Uniform Hardy&#x2013;Littlewood (kept explicitly conditional)</text>
+<line x1="167.5" y1="154" x2="167.5" y2="178" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="162.5,174 172.5,174 167.5,182" fill="#94a3b8"/>
+<line x1="442.5" y1="154" x2="442.5" y2="178" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="437.5,174 447.5,174 442.5,182" fill="#94a3b8"/>
+<line x1="717.5" y1="154" x2="717.5" y2="178" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="712.5,174 722.5,174 717.5,182" fill="#94a3b8"/>
+<line x1="992.5" y1="154" x2="992.5" y2="178" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="987.5,174 997.5,174 992.5,182" fill="#94a3b8"/>
+<rect x="40" y="184" width="255" height="178" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="40" y="184" width="255" height="46" rx="9" fill="#dbeafe"/>
+<rect x="40" y="218" width="255" height="12" fill="#dbeafe"/>
+<text x="52" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e40af">1. Modular Bias &amp; Higher Orders</text>
+<text x="52" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e40af" fill-opacity="0.85">Thms 2.2&#x2013;2.3, Cor. 2.6</text>
+<text x="52" y="250.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Exact &#x0394;_M*(r) for all even M &#x2265; 2</text>
+<text x="52" y="267.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Certified rank inversions:</text>
+<text x="52" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">   mod 10, mod 14, and mod 30</text>
+<text x="52" y="302.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; All-order m!&#x03A3;_{m+2} expansion</text>
+<text x="52" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Pointwise cumulant cancellation</text>
+<text x="52" y="337.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">   (modular bias vanishes in m &#x2265; 2)</text>
+<rect x="315" y="184" width="255" height="178" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="315" y="184" width="255" height="46" rx="9" fill="#e0e7ff"/>
+<rect x="315" y="218" width="255" height="12" fill="#e0e7ff"/>
+<text x="327" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#3730a3">2. Primorial Extremal Growth</text>
+<text x="327" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#3730a3" fill-opacity="0.85">Thm 2.10, Section 8</text>
+<text x="327" y="250.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Effective fixed-r asymptotic:</text>
+<text x="327" y="267.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">   &#x0394;_{P_x}*(2j&#x2080;) = e^&#x03B3; log x + O(...)</text>
+<text x="327" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Two-sided effective bounds:</text>
+<text x="327" y="302.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">   e^&#x03B3; log x &#x2264; max &#x0394; &#x226A; (log 2x)^(3/2)</text>
+<text x="327" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Transfer cotangent transport</text>
+<text x="327" y="337.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Exact rational CRT idempotents</text>
+<rect x="590" y="184" width="255" height="178" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="590" y="184" width="255" height="46" rx="9" fill="#dcfce7"/>
+<rect x="590" y="218" width="255" height="12" fill="#dcfce7"/>
+<text x="602" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#166534">3. Pointwise 8/9 &amp; Smoothing</text>
+<text x="602" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#166534" fill-opacity="0.85">Thms 2.11&#x2013;2.13, Sections 9&#x2013;10</text>
+<text x="602" y="250.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Self-contained all-even 8/9 bound</text>
+<text x="602" y="267.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">   isolating &#x2212;log h (published refs)</text>
+<text x="602" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Endpoint Smoothing Law:</text>
+<text x="602" y="302.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">   O(h^(-1/8+&#x03B5;)) for vanishing C^3 w</text>
+<text x="602" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Stretched-exp tail &amp; moments</text>
+<text x="602" y="337.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; z-rough Brun-sieve transfer</text>
+<rect x="865" y="184" width="255" height="178" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="865" y="184" width="255" height="46" rx="9" fill="#f3e8ff"/>
+<rect x="865" y="218" width="255" height="12" fill="#f3e8ff"/>
+<text x="877" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6b21a8">4. 4-Point 3D &amp; Cutoffs</text>
+<text x="877" y="221" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#6b21a8" fill-opacity="0.85">Thms 7.1&#x2013;7.11, Section 11</text>
+<text x="877" y="250.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; 6-case 3D DFT &amp; 15-term &#x03A0;&#x2084;</text>
+<text x="877" y="267.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Channel-2 modular sign reversal</text>
+<text x="877" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Power saving for R&#x2080;(1/H)</text>
+<text x="877" y="302.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Unconditional &#x03A9;_&#xB1;(H^(1/4)) osc.</text>
+<text x="877" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; Thm 7.11 cutoffs &amp; pure-arith b&#x2080;</text>
+<text x="877" y="337.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1e293b">&#x2022; 106-bit split-FFT up to H = 2^20</text>
+<rect x="40" y="382" width="354" height="168" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+<text x="54" y="404" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#065f46">MACHINE-CHECKED CORE</text>
+<text x="54" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Lean 4 + Interval + Numerical Audits</text>
+<line x1="54" y1="430" x2="380" y2="430" stroke="#10b981" stroke-opacity="0.35" stroke-width="1"/>
+<text x="54" y="447.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x2713; Lean 4 v4.20.0: 194 theorems / 18 modules</text>
+<text x="54" y="462.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   (0 sorry, 0 admit, standard axioms only)</text>
+<text x="54" y="478.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x2713; m-D/2D/3D DFT, Montgomery&#x2013;Vaughan, Abel,</text>
+<text x="54" y="493.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   Weyl&#x2013;vdC A-process, Kuzmin&#x2013;Landau, vdC q=2</text>
+<text x="54" y="509.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x2713; 60-digit directed rounding (Cor. 2.6) &amp;</text>
+<text x="54" y="524.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   40-digit pure-arithmetic b&#x2080; enclosure</text>
+<text x="54" y="540.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x2713; 5 C + 4 Python checks (incl. H=2^20 diag.)</text>
+<rect x="408" y="382" width="354" height="168" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+<text x="422" y="404" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#92400e">HUMAN PEER REVIEW: PENDING</text>
+<text x="422" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">151-Page Analytic Proof Body</text>
+<line x1="422" y1="430" x2="748" y2="430" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1"/>
+<text x="422" y="447.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x25CB; Written by a psychiatry researcher with</text>
+<text x="422" y="462.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   interactive multi-agent AI collaboration</text>
+<text x="422" y="478.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x25CB; Read-only adversarial checks by Codex &amp;</text>
+<text x="422" y="493.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   Claude + primary-source scan check (IK 2004)</text>
+<text x="422" y="509.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x25CB; Infinite Euler products, contour shifts, and</text>
+<text x="422" y="524.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   higher vdC/sieve steps remain in LaTeX only</text>
+<text x="422" y="540.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">&#x25CB; NOT yet peer-reviewed by human specialists</text>
+<rect x="776" y="382" width="344" height="168" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.6"/>
+<text x="790" y="404" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#581c87">EXPLICITLY CONDITIONAL</text>
+<text x="790" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Only 5 Isolated Clauses (Remark 1.1)</text>
+<line x1="790" y1="430" x2="1106" y2="430" stroke="#9333ea" stroke-opacity="0.35" stroke-width="1"/>
+<text x="790" y="447.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">1. de la Bret&#x00E8;che (arXiv:2410.02480v2,</text>
+<text x="790" y="462.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   Th&#x00E9;or&#x00E8;me 1.1) &#x2014; ONLY leading (log H)^2</text>
+<text x="790" y="478.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">   in Thms 7.2(2), 7.8(2)&#x2013;(3), 7.9(1)</text>
+<text x="790" y="493.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">2. Uniform Hardy&#x2013;Littlewood (actual primes)</text>
+<text x="790" y="509.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">3. Riemann Hypothesis (O(H^(1/4+&#x03B5;)) bound)</text>
+<text x="790" y="524.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">4. Short Kloosterman &amp; 5. Uniform H(q)</text>
+<text x="790" y="540.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" fill="#1e293b">All other theorems use published refs only.</text>
+<text x="40" y="574" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748b">Open-research invitation: all LaTeX source, Lean 4 proofs, and C/Python code are public. Independent verification, critiques, and GitHub Issues are warmly welcomed.</text>
+</svg>
