@@ -198,3 +198,23 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.V200Bounds.higher_order_log_coeff_identity
 #print axioms SingularSeries.V200Bounds.wallC_mellin_residue_shift
 #print axioms SingularSeries.V200Bounds.wallC_no_prime_zero_in_G
+
+-- V210Bounds.lean (v2.1.0 K_q structural suite & H(q) lower bound, Wall C cutoffs/tail/diagonal cancellation, Wall A Endpoint Smoothing Law, Wall B r=2 / fixed even r K4 resolution & transfer-adapted cotangent transport)
+#print axioms SingularSeries.V210Bounds.wallA_corner_synergy_arith
+#print axioms SingularSeries.V210Bounds.wallA_Hq_lower_local_euler
+#print axioms SingularSeries.V210Bounds.wallA_primorial_two_factor
+#print axioms SingularSeries.V210Bounds.wallC_single_prime_increment_identity
+#print axioms SingularSeries.V210Bounds.wallC_local_prime_params
+#print axioms SingularSeries.V210Bounds.wallC_row_inversion_local
+#print axioms SingularSeries.V210Bounds.wallC_phi_inv_convolution_local
+#print axioms SingularSeries.V210Bounds.wallC_odd_cotangent_euler_match
+#print axioms SingularSeries.V210Bounds.wallC_leading_cutoff_coeffs
+#print axioms SingularSeries.V210Bounds.wallC_diagonal_smooth_cancel_local
+#print axioms SingularSeries.V210Bounds.wallA_smooth_euler_collapse_p
+#print axioms SingularSeries.V210Bounds.wallA_smooth_exponent_balance
+#print axioms SingularSeries.V210Bounds.wallB_k4_main_term_local_collapse
+#print axioms SingularSeries.V210Bounds.wallB_k4_j0_restoration_factor
+#print axioms SingularSeries.V210Bounds.wallB_k4_g1_totient_bound
+#print axioms SingularSeries.V210Bounds.wallB_k4_p7_inverse_bound
+#print axioms SingularSeries.V210Bounds.wallB_k4_exponent_balance
+#print axioms SingularSeries.V210Bounds.wallB_transfer_cotangent_collapse

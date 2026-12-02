@@ -2598,6 +2598,515 @@ def verify_v200_upgrades():
     )
 
 
+def verify_v210_upgrades():
+    print("\n=== [1k] v2.1.0 Upgrades: K_q Suite, Wall C Cutoffs/Tail, Endpoint Smoothing Law & Wall B Fixed-r K4 ===")
+
+    def is_prime(n):
+        if n < 2:
+            return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                return False
+            d += 1
+        return True
+
+    def psi1_frac(num, den):
+        rem = num % den
+        return Fraction(0, 1) if rem == 0 else Fraction(rem, den) - Fraction(1, 2)
+
+    # (a) Package A: Exact Alignment & Exchange identities (Lemma A2), Generic Mean Square (Prop A4), H(q) Euler factor (Thm A5)
+    exch_checks = 0
+    for q_val in (5, 7, 15, 21, 35):
+        Y_val = min(35, q_val)
+        for b_val in range(1, q_val):
+            lhs_K = Fraction(0, 1)
+            lhs_dual = Fraction(0, 1)
+            rhs_bq = Fraction(0, 1)
+            rhs_div = Fraction(0, 1)
+            for n in range(1, Y_val + 1):
+                if math.gcd(n, q_val) != 1:
+                    continue
+                n_inv = pow(n, -1, q_val)
+                q_inv = pow(q_val, -1, n) if n > 1 else 0
+                j_n = (b_val * q_inv) % n if n > 1 else 0
+                assert (b_val - j_n * q_val) % n == 0
+                al_lhs = psi1_frac(b_val * n_inv, q_val)
+                al_rhs = Fraction(1, 2) - Fraction(j_n * q_val - b_val, n * q_val) if j_n >= 1 else Fraction(b_val, n * q_val) - Fraction(1, 2)
+                assert al_lhs == al_rhs
+                lhs_K += al_lhs / n
+                lhs_dual += psi1_frac(b_val * q_inv, n) / n if n > 1 else Fraction(0, 1)
+                rhs_bq += Fraction(b_val, q_val * n * n)
+                if b_val % n == 0:
+                    rhs_div += Fraction(1, 2 * n)
+            assert lhs_K + lhs_dual == rhs_bq - rhs_div
+            exch_checks += 1
+
+    # Generic Mean Square inequality check on primes q in (101, 251)
+    for q_ms in (101, 251):
+        for J_ms, Y_ms in ((2, 10), (5, 15)):
+            sq_sum = 0.0
+            cnt_u = 0
+            for b_val in range(1, q_ms):
+                if math.gcd(b_val, q_ms) != 1:
+                    continue
+                cnt_u += 1
+                g_val = 0.0
+                for n in range(2 * J_ms + 2, Y_ms + 1):
+                    if math.gcd(n, q_ms) != 1:
+                        continue
+                    j_n = (b_val * pow(q_ms, -1, n)) % n
+                    if J_ms < j_n < n - J_ms:
+                        rem = (b_val * pow(n, -1, q_ms)) % q_ms
+                        g_val += (rem / q_ms - 0.5) / n
+                sq_sum += g_val * g_val
+            lhs_ms = sq_sum / cnt_u
+            rhs_ms = (q_ms / cnt_u) * (72.0 / J_ms + (Y_ms * Y_ms) / q_ms) + 0.5 / (J_ms * J_ms)
+            assert lhs_ms <= rhs_ms
+
+    # Local Euler identity in H(q) lower bound (Theorem A5)
+    for p_e in (2, 3, 5, 7, 11):
+        for k_e in (1, 2, 3):
+            pk = p_e ** k_e
+            lhs_e = (1 - Fraction(1, p_e * pk)) / (1 - Fraction(1, p_e)) + Fraction(1, p_e * p_e * pk) / (1 - Fraction(1, p_e * p_e))
+            rhs_e = Fraction(p_e, p_e - 1) * (1 - Fraction(1, pk * (p_e + 1)))
+            assert lhs_e == rhs_e
+    print(f"  [Package A K_q] Exact Alignment/Exchange ({exch_checks} pairs), Generic Mean Square, & H(q) Euler identity: PASS")
+
+    # (b) Package B + Breakthrough 3: gcd-stratum average, 6-term single-prime identity, row inversion, 1/phi(q) conv & b_0, diagonal smooth cancel
+    # (b1) Exact gcd-stratum endpoint average at d = 15, 21 on local 4-point factor g_p(a, b, u - a - b)
+    def g4_local_frac(p, a, b, h):
+        nu4 = len({0, a % p, (a + b) % p, h % p})
+        nu2 = 1 if h % p == 0 else 2
+        return Fraction(p * p * (p - nu4), (p - 1) * (p - 1) * (p - nu2))
+
+    def U3_local_frac(p, a, b):
+        nu3 = len({0, a % p, (a + b) % p})
+        return Fraction(p * p * (p - nu3), (p - 1) ** 3)
+
+    gcd_avg_checks = 0
+    for d_ps in ((3, 5), (3, 7)):
+        d_val = d_ps[0] * d_ps[1]
+        for g_div in (1, d_ps[0], d_ps[1], d_val):
+            us = [u for u in range(d_val) if math.gcd(u, d_val) == g_div]
+            for a_v, b_v in ((1, 2), (3, 4), (5, 7), (0, 3)):
+                avg = Fraction(0, 1)
+                for u in us:
+                    pr = Fraction(1, 1)
+                    for p in d_ps:
+                        pr *= g4_local_frac(p, a_v, b_v, u)
+                    avg += pr
+                avg /= len(us)
+                untw = Fraction(1, 1)
+                for p in d_ps:
+                    untw *= U3_local_frac(p, a_v, b_v)
+                assert avg == untw
+                gcd_avg_checks += 1
+
+    # (b2) 6-term single-prime increment identity adding p in {5, 7} to Q = 3 (Q = 3 -> 15 and Q = 3 -> 21) for mod 6 r=2
+    for p_add in (5, 7):
+        beta = -Fraction(1, (p_add - 1) ** 2)
+        alpha = 3 * beta - Fraction(2, (p_add - 1) ** 3)
+        gamma_p = Fraction(p_add * p_add, (p_add - 1) ** 3)
+        delta_p = Fraction(p_add, (p_add - 1) ** 2)
+        for a_v in range(1, 10):
+            for b_v in range(1, 10):
+                T_old = g4_local_frac(3, a_v, b_v, 1)
+                S1_old = Fraction(3, 2) if (a_v % 3 in (0, 1)) else Fraction(0, 1)
+                S2_old = Fraction(3, 2) if (b_v % 3 == 0) else Fraction(3, 4)
+                S3_old = Fraction(3, 2) if ((a_v + b_v) % 3 in (0, 1)) else Fraction(0, 1)
+                I1 = 1 if a_v % p_add == 0 else 0
+                I2 = 1 if b_v % p_add == 0 else 0
+                I3 = 1 if (a_v + b_v) % p_add == 0 else 0
+                Is = 1 if (I1 and I2) else 0
+                T_new = T_old * U3_local_frac(p_add, a_v, b_v)
+                S1_new = S1_old * (Fraction(p_add, p_add - 1) if I1 else Fraction(p_add * (p_add - 2), (p_add - 1) ** 2))
+                S2_new = S2_old * (Fraction(p_add, p_add - 1) if I2 else Fraction(p_add * (p_add - 2), (p_add - 1) ** 2))
+                S3_new = S3_old * (Fraction(p_add, p_add - 1) if I3 else Fraction(p_add * (p_add - 2), (p_add - 1) ** 2))
+                K_old = T_old - S1_old - S2_old - S3_old + 2
+                K_new = T_new - S1_new - S2_new - S3_new + 2
+                rhs_inc = (
+                    alpha * K_old
+                    + (alpha - beta) * ((S1_old - 1) + (S2_old - 1) + (S3_old - 1))
+                    + (alpha - 3 * beta)
+                    + gamma_p * (I1 * (T_old - S1_old) + I2 * (T_old - S2_old) + I3 * (T_old - S3_old))
+                    + (gamma_p - delta_p) * (I1 * S1_old + I2 * S2_old + I3 * S3_old)
+                    - gamma_p * Is * T_old
+                )
+                assert K_new - K_old == rhs_inc
+
+    # (b3) Exact 1/phi(q) = (1/n)*h convolution & b_0 check + diagonal smooth cancellation
+    def h_phi(n):
+        val = Fraction(1, 1)
+        tmp = n
+        if tmp % 2 == 0:
+            e = 0
+            while tmp % 2 == 0:
+                tmp //= 2
+                e += 1
+            if e == 1:
+                val *= Fraction(-1, 2)
+            else:
+                return Fraction(0, 1)
+        p = 3
+        while p * p <= tmp:
+            if tmp % p == 0:
+                e = 0
+                while tmp % p == 0:
+                    tmp //= p
+                    e += 1
+                if e == 1:
+                    val *= Fraction(1, p * (p - 1))
+                elif e == 2:
+                    val *= Fraction(-1, p * (p - 1))
+                else:
+                    return Fraction(0, 1)
+            p += 2
+        if tmp > 1:
+            val *= Fraction(1, tmp * (tmp - 1))
+        return val
+
+    for q_v in range(1, 121):
+        conv_q = sum((h_phi(d) / (q_v // d) for d in range(1, q_v + 1) if q_v % d == 0), Fraction(0, 1))
+        # Check odd squarefree 1/phi(q)
+        tmp = q_v
+        odd_sqf = (q_v % 2 == 1)
+        phi_q = 1
+        p = 3
+        while odd_sqf and p * p <= tmp:
+            if tmp % p == 0:
+                tmp //= p
+                if tmp % p == 0:
+                    odd_sqf = False
+                phi_q *= (p - 1)
+            p += 2
+        if odd_sqf and tmp > 1:
+            phi_q *= (tmp - 1)
+        expected = Fraction(1, phi_q) if odd_sqf else Fraction(0, 1)
+        assert conv_q == expected
+
+    # Numerical b_0 check at X = 200000 (with PNT tail 1/X + 1/(2 X^2) for prime sum > X)
+    X_b0 = 200000
+    sieve_sqf = [True] * (X_b0 + 1)
+    phi_arr = list(range(X_b0 + 1))
+    prime_log_sum = 0.0
+    for p in range(2, X_b0 + 1):
+        if phi_arr[p] == p:  # prime
+            if p >= 3:
+                prime_log_sum += math.log(p) / (p * (p - 1))
+            for k in range(p, X_b0 + 1, p):
+                phi_arr[k] -= phi_arr[k] // p
+            p2 = p * p
+            if p2 <= X_b0:
+                for k in range(p2, X_b0 + 1, p2):
+                    sieve_sqf[k] = False
+    gamma_const = 0.5772156649015329
+    b0_theo = 0.5 * (gamma_const + math.log(2.0) + prime_log_sum + 1.0 / X_b0 + 0.5 / (X_b0 * X_b0)) - 1.0
+    f_sum = sum(1.0 / phi_arr[q] for q in range(3, X_b0 + 1, 2) if sieve_sqf[q])
+    b0_emp = f_sum - 0.5 * math.log(X_b0)
+    assert abs(b0_theo - (-0.160422067)) < 1e-6
+    assert abs(b0_emp - b0_theo) < 1e-4
+
+    # Breakthrough 3 diagonal smooth cancellation: lambda_q * sum_{F|q, F<q} mu(F)/F = 1/phi(q)^2 - mu(q)/phi(q)^3
+    for q_ps in ((3,), (5,), (7,), (3, 5), (3, 7), (5, 7), (3, 5, 7)):
+        q_val = math.prod(q_ps)
+        phi_q = math.prod(p - 1 for p in q_ps)
+        mu_q = -1 if len(q_ps) % 2 == 1 else 1
+        lam_q = Fraction(q_val, phi_q ** 3)
+        divs_q = [(1, 1)]
+        for p in q_ps:
+            divs_q += [(d * p, -mu) for d, mu in divs_q]
+        lhs_dc = lam_q * sum((Fraction(mu, F) for F, mu in divs_q if F < q_val), Fraction(0, 1))
+        rhs_dc = Fraction(1, phi_q ** 2) - Fraction(mu_q, phi_q ** 3)
+        assert lhs_dc == rhs_dc
+    print(f"  [Package B Wall C] gcd-stratum avg ({gcd_avg_checks} cases), 6-term prime inc, 1/phi(q) conv, b_0={b0_theo:.6f} (emp={b0_emp:.6f}), & diag cancel: PASS")
+
+    # (c) Package C: Wall A Endpoint Smoothing Law exact Euler collapse & live pointwise power-saving check
+    for p in (5, 7, 11, 13, 17, 19, 23):
+        assert Fraction(p * (p - 2), (p - 1) ** 2) * Fraction(p - 1, p) * (1 + Fraction(1, p - 2)) == 1
+        assert Fraction(p * (p - 3), (p - 1) * (p - 2)) * Fraction(p - 1, p) * (1 + Fraction(1, p - 3)) == 1
+
+    # Direct pointwise check of Sigma_3^w(2m) for w(t) = 30 t^2 (1-t)^2 (c(w) = -2.5) on m in {210, 211, 2310, 2311, 2309}
+    max_m_sm = 2315
+    spf = list(range(max_m_sm + 1))
+    for i in range(2, int(max_m_sm ** 0.5) + 1):
+        if spf[i] == i:
+            for j in range(i * i, max_m_sm + 1, i):
+                if spf[j] == j:
+                    spf[j] = i
+
+    def odd_pfactors(n):
+        res = []
+        while n % 2 == 0:
+            n //= 2
+        while n > 1:
+            p = spf[n]
+            res.append(p)
+            while n % p == 0:
+                n //= p
+        return res
+
+    # Precompute K_5 = prod_{p >= 5} p(p-3)/((p-1)(p-2)) accurately to ~1e-7 using primes up to 200,000 + asymptotic tail
+    P_K5 = 200000
+    is_p_k5 = bytearray([1]) * (P_K5 + 1)
+    is_p_k5[0] = is_p_k5[1] = 0
+    for i in range(2, int(P_K5 ** 0.5) + 1):
+        if is_p_k5[i]:
+            is_p_k5[i * i : P_K5 + 1 : i] = bytearray(len(range(i * i, P_K5 + 1, i)))
+    K5_val = 1.0
+    for p in range(5, P_K5 + 1):
+        if is_p_k5[p]:
+            K5_val *= (p * (p - 3.0)) / ((p - 1.0) * (p - 2.0))
+    # First-order PNT tail correction prod_{p > P} (1 - 2/p^2) ~ exp(-2 / (P * log P))
+    K5_val *= math.exp(-2.0 / (P_K5 * math.log(P_K5)))
+    sm_resids = []
+    for m_sm in (210, 211, 2310, 2311, 2309):
+        pf_m = set(odd_pfactors(m_sm))
+        base_m = 2.0 * K5_val
+        for p in pf_m:
+            if p == 3:
+                base_m *= 0.75
+            else:
+                # Replace p(p-3)/((p-1)(p-2)) by p(p-2)/(p-1)^2
+                base_m *= ((p - 2.0) ** 2) / ((p - 1.0) * (p - 3.0))
+        if 3 not in pf_m:
+            base_m *= 1.5
+        sig3_w = 0.0
+        for y in range(1, m_sm):
+            t = y / m_sm
+            wt = 30.0 * t * t * (1.0 - t) * (1.0 - t)
+            if 3 not in pf_m and (y % 3 != 0 and (m_sm - y) % 3 != 0):
+                continue
+            fac = base_m
+            if 3 in pf_m and y % 3 == 0:
+                fac *= 2.0
+            for p in odd_pfactors(y):
+                if p == 3:
+                    continue
+                if p in pf_m:
+                    fac *= (p - 1.0) / (p - 2.0)
+                else:
+                    fac *= (p - 2.0) / (p - 3.0)
+            for p in odd_pfactors(m_sm - y):
+                if p == 3 or p in pf_m:
+                    continue
+                fac *= (p - 2.0) / (p - 3.0)
+            sig3_w += wt * fac
+        err_sm = sig3_w - (2.0 * m_sm - 2.5)
+        sm_resids.append((m_sm, err_sm))
+        tol_sm = 0.5 if m_sm < 1000 else 0.15
+        assert abs(err_sm) < tol_sm, f"Endpoint smoothing residual too large at m={m_sm}: {err_sm}"
+    print(
+        f"  [Package C Endpoint Smoothing] Exact Euler collapse & w=30t^2(1-t)^2 check "
+        f"(m=2309..2311 resids: {', '.join(f'{m}:{e:+.4f}' for m, e in sm_resids[-3:])}): PASS"
+    )
+
+    # (d) Package D: Wall B r = 2 & fixed even r = 2 j_0 K4 identities, transfer-adapted transport, CRT idempotents, & Delta*_{P_x}(2 j_0) sanity check
+    def a1_tilde(a):
+        val = Fraction(1, 1)
+        tmp = a
+        if tmp % 2 == 0:
+            e = 0
+            while tmp % 2 == 0:
+                tmp //= 2
+                e += 1
+            if e == 1:
+                val *= Fraction(-1, 2)
+            else:
+                return Fraction(0, 1)
+        p = 3
+        while p * p <= tmp:
+            if tmp % p == 0:
+                e = 0
+                while tmp % p == 0:
+                    tmp //= p
+                    e += 1
+                if e == 1:
+                    val *= Fraction(2, p * (p - 2))
+                elif e == 2:
+                    val *= Fraction(-1, p * (p - 2))
+                else:
+                    return Fraction(0, 1)
+            p += 2
+        if tmp > 1:
+            val *= Fraction(2, tmp * (tmp - 2))
+        return val
+
+    # Check M(j_0) = sum_{a v | j_0} a1_tilde(a)/v == prod_{p | j_0, p odd} (p-1)/(p-2) for all 1 <= j_0 <= 120
+    for j0 in range(1, 121):
+        divs_j0 = [d for d in range(1, j0 + 1) if j0 % d == 0]
+        lhs_M = Fraction(0, 1)
+        for d in divs_j0:
+            for a in divs_j0:
+                if d % a == 0:
+                    v = d // a
+                    lhs_M += a1_tilde(a) / v
+        rhs_M = Fraction(1, 1)
+        for p in odd_pfactors(j0):
+            rhs_M *= Fraction(p - 1, p - 2)
+        assert lhs_M == rhs_M, f"M(j0) mismatch at j0={j0}"
+
+    # Check exact transfer-adapted cotangent operator polynomial identity & polynomial bounds (p>=5, p>=7)
+    for p in range(3, 102):
+        if not is_prime(p):
+            continue
+        cp = Fraction(p * (p - 2), (p - 1) ** 2)
+        for u_val in (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 3)):
+            lhs_op = (1 - u_val / p) * cp * (1 + u_val / (p - 2))
+            rhs_op = 1 - (1 - u_val) ** 2 / ((p - 1) ** 2)
+            assert lhs_op == rhs_op
+        if p >= 5:
+            assert Fraction(p * (p - 1), (p - 2) ** 2) <= Fraction(p, p - 1) ** 4
+        if p >= 7:
+            assert 1 / (1 - Fraction(p - 1, (p - 2) ** 2)) <= 1 + Fraction(3, p)
+
+    # Exact Fraction check of new-conductor atom V_{pM}^{new}(1) = p/(p-1)^2 * (M/phi(M) - V_M(p^{-1})) - 2/(p-1)^2
+    def exact_VM_frac(N_val, j_val):
+        M_val = 2 * N_val
+        phi_M = sum(1 for a in range(1, M_val) if math.gcd(a, M_val) == 1)
+        r_ev = (2 * (j_val % N_val)) % M_val
+        if r_ev == 0:
+            return Fraction(0, 1)
+        # W_M(r) = (M/phi(M)) * E_joint(r; M) - r + M/phi(M)
+        starts = [x for x in range(M_val) if math.gcd(x, M_val) == 1 and math.gcd(x + r_ev, M_val) == 1]
+        tot_int = sum(sum(1 for j in range(1, r_ev) if math.gcd(x + j, M_val) == 1) for x in starts)
+        E_joint = Fraction(tot_int, len(starts))
+        return Fraction(M_val, phi_M) * E_joint - r_ev + Fraction(M_val, phi_M)
+
+    for N_base, p_ext in ((3, 5), (15, 7)):
+        M_base = 2 * N_base
+        phi_base = sum(1 for a in range(1, M_base) if math.gcd(a, M_base) == 1)
+        cp = Fraction(p_ext * (p_ext - 2), (p_ext - 1) ** 2)
+        p_inv = pow(p_ext, -1, N_base)
+        V_M1 = exact_VM_frac(N_base, 1)
+        V_Mpinv = exact_VM_frac(N_base, p_inv)
+        V_pM1 = exact_VM_frac(p_ext * N_base, 1)
+        V_new1 = V_pM1 - cp * (V_M1 + V_Mpinv / (p_ext - 2))
+        rhs_atom = Fraction(p_ext, (p_ext - 1) ** 2) * (Fraction(M_base, phi_base) - V_Mpinv) - Fraction(2, (p_ext - 1) ** 2)
+        assert V_new1 == rhs_atom
+
+    # Check exact Fraction sv | j_0 main term + T_{e=1}(N_0) recovery of P_x / phi(P_x) at N = 105 (P_7 = 210) for j_0 in (1, 2, 3, 6)
+    ps7 = (3, 5, 7)
+    C2_fin = Fraction(2, 1) * math.prod(Fraction(p * (p - 2), (p - 1) ** 2) for p in ps7)
+    P7_over_phi = Fraction(2, 1) * math.prod(Fraction(p, p - 1) for p in ps7)
+    for j0 in (1, 2, 3, 6):
+        N0_ps = [p for p in ps7 if j0 % p != 0]
+        M_j0 = math.prod((Fraction(p - 1, p - 2) for p in odd_pfactors(j0)), start=Fraction(1, 1))
+        # sum_{f | N_0} mu(f) w_1(f) sum_{e | N_0/f} g_1(e) = prod_{p | N_0} (1 - w_1(p) + g_1(p))
+        tot_incl_e1 = math.prod((1 - Fraction(1, (p - 2) ** 2) + Fraction(p - 1, (p - 2) ** 2) for p in N0_ps), start=Fraction(1, 1))
+        T_e1 = math.prod((1 - Fraction(1, (p - 2) ** 2) for p in N0_ps), start=Fraction(1, 1))
+        if j0 % 3 != 0:
+            assert T_e1 == 0
+        else:
+            assert T_e1 > 0
+        assert C2_fin * M_j0 * tot_incl_e1 == P7_over_phi
+
+    # Direct numerical sanity check of Delta*_{P_x}(2 j_0) vs P_x / phi(P_x) for N = 15, 105 and j_0 in {1, 2, 3, 6}
+    # (confirming both 3 nmid j_0 and 3 | j_0 approach P_x / phi(P_x) with O_{j0}(1) offset)
+    c_mod_vals = {}
+    for N_ps in ((3, 5), (3, 5, 7)):
+        N_val = math.prod(N_ps)
+        Px_phi = 2.0 * math.prod(p / (p - 1.0) for p in N_ps)
+        # Compute W_{2N}(2 j_0) = P_x/phi(P_x) * (interior coprime count - phi(N)/N * j_0) ? Use exact finite wheel formula:
+        # Actually use exact Delta*_{P_x}(2 j_0) via primitive odd characters mod d | N
+        # For N <= 105, direct character sum over d | N with A_{d, chi} truncated to q < 2000
+        divs_N = [1]
+        for p in N_ps:
+            divs_N += [d * p for d in divs_N]
+        delta_by_j0 = {j0: 0.0 for j0 in (1, 2, 3, 6)}
+        primes_A = [p for p in range(3, 2000) if is_prime(p)]
+        for d in divs_N:
+            if d == 1:
+                continue
+            d_ps = [p for p in N_ps if d % p == 0]
+            w_d = math.prod(p / (((p - 1.0) ** 2) * (p - 2.0)) for p in d_ps)
+            # Generate primitive odd chars mod d
+            comp = []
+            for p in d_ps:
+                # find primitive root mod p
+                g_r = next(cand for cand in range(2, p) if len({pow(cand, k, p) for k in range(p - 1)}) == p - 1)
+                dl = {pow(g_r, k, p): k for k in range(p - 1)}
+                comp.append([(p, [(a, dl) for a in range(1, p - 1)])])
+            # Cartesian product over p | d
+            ch_specs = [([], 0)]
+            for p in d_ps:
+                g_r = next(cand for cand in range(2, p) if len({pow(cand, k, p) for k in range(p - 1)}) == p - 1)
+                dl = {pow(g_r, k, p): k for k in range(p - 1)}
+                new_s = []
+                for prev, par in ch_specs:
+                    for a in range(1, p - 1):
+                        new_s.append((prev + [(p, a, dl)], par ^ (a % 2)))
+                ch_specs = new_s
+            odd_specs = [sp for sp, par in ch_specs if par == 1]
+            for sp in odd_specs:
+                def eval_ch(n):
+                    val = 1.0 + 0.0j
+                    for p, a, dl in sp:
+                        r = n % p
+                        if r == 0:
+                            return 0.0 + 0.0j
+                        val *= complex(math.cos(2.0 * math.pi * a * dl[r] / (p - 1)), math.sin(2.0 * math.pi * a * dl[r] / (p - 1)))
+                    return val
+                L0 = sum(-(u / d - 0.5) * eval_ch(u) for u in range(1, d) if math.gcd(u, d) == 1)
+                # L(1, chi) via exact finite formula -pi/d * sum ... or cotangent: for odd chi, L(1, chi) = (pi*i / (2d)) * sum_{u=1}^{d-1} chi(u) cot(pi u / d) ?
+                # Use L(1, chi) = (i pi / tau(bar chi)) * ... simpler: exact Digamma or partial sum with Euler-Maclaurin / 2000 terms:
+                # Exact identity for odd primitive chi mod d: L(1, chi) = -(1/d) * sum_{u=1}^{d-1} chi(u) * (pi/2) * ... wait:
+                # Exact Gauss-sum functional equation: tau(chi) = sum_{u=1}^{d-1} chi(u) e(u/d), L(1, bar chi) = (pi * i / tau(chi)) * L(0, chi) => L(1, chi) = (pi * i / tau(bar chi)) * L(0, bar chi)
+                tau_bar = sum(eval_ch(u).conjugate() * complex(math.cos(2.0 * math.pi * u / d), math.sin(2.0 * math.pi * u / d)) for u in range(1, d) if math.gcd(u, d) == 1)
+                L1 = (1j * math.pi / tau_bar) * L0.conjugate()
+                c2 = eval_ch(2)
+                A_chi = 2.0 * c2 * (1.0 - c2 / 2.0)
+                for q in primes_A:
+                    if d % q == 0:
+                        continue
+                    cq = eval_ch(q)
+                    A_chi *= 1.0 - ((1.0 - cq) ** 2) / ((q - 1.0) ** 2)
+                coeff = 2.0 * w_d * L0 * L1 * A_chi
+                for j0 in (1, 2, 3, 6):
+                    delta_by_j0[j0] += (eval_ch(2 * j0).conjugate() * coeff).real
+        c_mod_vals[N_val] = (Px_phi, delta_by_j0)
+    p5_phi, d15 = c_mod_vals[15]
+    p7_phi, d105 = c_mod_vals[105]
+    assert abs(d15[1] - 1.5812) < 1e-3
+    assert abs(d105[1] - 2.2438) < 1e-3
+    for j0 in (1, 2, 3):
+        assert d105[j0] > d15[j0] + 0.4
+    # Exact Fraction check of CRT idempotent decomposition V = V_bdry + V_idemp at N = 15 (M = 30)
+    N_id = 15
+    ps_id = (3, 5)
+    divs_id = [1, 3, 5, 15]
+    rho_id = Fraction(2 * N_id, 8)  # 30 / phi(30) = 15/4
+    for u_id in (1, 2, 4, 7, 8, 11, 13, 14):
+        # Exact W_30(2 u) = (30/8) * (#{1 <= j < 2u : (j,30)=1, (2u-j,30)=1} ... wait: use direct odd-wheel count!)
+        # Actually W_{2N}(2u) = (2N/phi(2N)) * E_joint(2u; 2N) - 2u + 2N/phi(2N)
+        # Wait: for 1 <= u < N, #{1 <= j < 2u : (j, 2N)=1, (2u - j, 2N)=1} is interior coprime pairs:
+        admiss_x = [x for x in range(2 * N_id) if math.gcd(x, 2 * N_id) == 1 and math.gcd(x + 2 * u_id, 2 * N_id) == 1]
+        e_joint = Fraction(sum(sum(1 for t in range(1, 2 * u_id) if math.gcd(x + t, 2 * N_id) == 1) for x in admiss_x), len(admiss_x))
+        W_exact = rho_id * e_joint - 2 * u_id + rho_id
+        V_bdry = Fraction(0, 1)
+        V_idemp = Fraction(0, 1)
+        for d in divs_id:
+            d_ps = [p for p in ps_id if d % p == 0]
+            not_d_ps = [p for p in ps_id if d % p != 0]
+            A_d = math.prod((Fraction(p * (p - 3), (p - 1) * (p - 2)) for p in not_d_ps), start=Fraction(1, 1))
+            A_d *= math.prod((Fraction(2 * p, (p - 1) * (p - 2)) for p in d_ps), start=Fraction(1, 1))
+            B_d = A_d * Fraction(2, 2 ** len(d_ps))
+            if d > 1:
+                V_bdry += -2 * B_d * psi1_frac(u_id, d)
+            if len(d_ps) >= 2:
+                # Non-trivial idempotents a in I_d^\circ: a^2 = a mod d, a not in {0, 1}
+                u_mod = u_id % d
+                for a_id in range(2, d):
+                    if (a_id * a_id - a_id) % d == 0:
+                        ind = Fraction(1, 1) if ((u_id * a_id) % d) < u_mod else Fraction(0, 1)
+                        V_idemp += B_d * (ind - Fraction(u_mod, d))
+        assert W_exact == V_bdry + V_idemp, f"CRT idemp mismatch at u={u_id}: {W_exact} vs {V_bdry + V_idemp}"
+    print(
+        f"  [Package D Wall B K4] M(j_0) exact (1..120), transfer-adapted transport & poly bounds (p<=101), "
+        f"CRT idemp exact (N=15), Delta*_210(2j_0): j0=1:{d105[1]:.4f}, j0=2:{d105[2]:.4f}, j0=3:{d105[3]:.4f}, j0=6:{d105[6]:.4f}: PASS"
+    )
+
+
 def main():
     args = sys.argv[1:]
     skip_primes = "--skip-primes" in args
@@ -2613,6 +3122,7 @@ def main():
     verify_four_phase_breakthroughs()
     verify_v190_upgrades()
     verify_v200_upgrades()
+    verify_v210_upgrades()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")

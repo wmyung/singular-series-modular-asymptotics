@@ -14,3 +14,4 @@ import SingularSeries.WallC
 import SingularSeries.ChannelGap
 import SingularSeries.V190Bounds
 import SingularSeries.V200Bounds
+import SingularSeries.V210Bounds
