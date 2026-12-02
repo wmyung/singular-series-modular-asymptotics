@@ -186,3 +186,15 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.V190Bounds.upper_concavity_bracket_neg
 #print axioms SingularSeries.V190Bounds.outer_density_local_cancellation
 #print axioms SingularSeries.V190Bounds.corner_exponent_35_over_9_arith
+
+-- V200Bounds.lean (v2.0.0 Wall B effective 3/2 upper bound, Wall A all-even 8/9 restoration & higher-order log coeff, Wall C ordinary endpoint & G(w_0) nonvanishing)
+#print axioms SingularSeries.V200Bounds.wallB_3over2_f_local_factor
+#print axioms SingularSeries.V200Bounds.wallB_universal_collapse_lambdaB
+#print axioms SingularSeries.V200Bounds.wallB_phi_half_concavity_neg
+#print axioms SingularSeries.V200Bounds.wallB_lemma41_exponent_arith
+#print axioms SingularSeries.V200Bounds.wallA_all_even_8_over_9_arith
+#print axioms SingularSeries.V200Bounds.wallA_local_3_difference_factors
+#print axioms SingularSeries.V200Bounds.wallA_local_restoration_identities
+#print axioms SingularSeries.V200Bounds.higher_order_log_coeff_identity
+#print axioms SingularSeries.V200Bounds.wallC_mellin_residue_shift
+#print axioms SingularSeries.V200Bounds.wallC_no_prime_zero_in_G

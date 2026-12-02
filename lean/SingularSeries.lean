@@ -13,3 +13,4 @@ import SingularSeries.PrimorialNoise
 import SingularSeries.WallC
 import SingularSeries.ChannelGap
 import SingularSeries.V190Bounds
+import SingularSeries.V200Bounds

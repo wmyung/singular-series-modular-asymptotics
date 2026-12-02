@@ -2356,6 +2356,248 @@ def verify_v190_upgrades():
     )
 
 
+def verify_v200_upgrades():
+    print("\n=== [1j] v2.0.0 Upgrades: All-Even 8/9 Restoration, Wall B 3/2, Wall C & Exact Identities ===")
+
+    def is_prime(n):
+        if n < 2:
+            return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                return False
+            d += 1
+        return True
+
+    # (a) Exact Fraction check of all-even Wall A restoration (both 3|m and 3 nmid m) for m in [2, 60]
+    ps23 = [p for p in range(3, 24) if is_prime(p)]
+    rest_checks = 0
+    for m in range(2, 61):
+        # Direct truncated triple sum A_3^{(23)}(2m) = sum_{1 <= n < m} S_3^{(23)}({0, 2n, 2m})
+        lhs_A3 = Fraction(0, 1)
+        for n in range(1, m):
+            prod = Fraction(4, 1)  # p = 2 factor for even (0, 2n, 2m)
+            for p in ps23:
+                nu = len({0, (2 * n) % p, (2 * m) % p})
+                prod *= Fraction(p * p * (p - nu), (p - 1) ** 3)
+            lhs_A3 += prod
+        # Restored expression from Section 9.3
+        r_ps = [p for p in ps23 if m % p == 0]
+        r_div_list = [1]
+        for p in r_ps:
+            r_div_list += [d * p for d in r_div_list]
+
+        def alpha_r(d):
+            val = Fraction(1, 1)
+            for p in r_ps:
+                if d % p == 0:
+                    val *= Fraction(1, p - 2)
+            return val
+
+        def f_base(n_val):
+            val = Fraction(1, 1)
+            for p in ps23:
+                if p >= 5 and m % p != 0 and n_val % p == 0:
+                    val *= Fraction(p - 2, p - 3)  # 1 + 1/(p-3)
+            return val
+
+        def f_prime(n_val):
+            return f_base(n_val) * (2 if n_val % 3 == 0 else 1)
+
+        def conv_val(fn, M_val):
+            return sum((fn(n_val) * fn(M_val - n_val) for n_val in range(1, M_val)), Fraction(0, 1))
+
+        Cm = Fraction(4, 1)
+        for p in ps23:
+            if m % p == 0:
+                Cm *= Fraction(p * p * (p - 2), (p - 1) ** 3)
+            elif p >= 5:
+                Cm *= Fraction(p * p * (p - 3), (p - 1) ** 3)
+        if m % 3 != 0:
+            Cm *= Fraction(9, 8)
+
+        rhs_A3 = Fraction(0, 1)
+        for d in r_div_list:
+            M_val = m // d
+            if m % 3 == 0:
+                rhs_A3 += alpha_r(d) * conv_val(f_base, M_val)
+            else:
+                rhs_A3 += alpha_r(d) * (conv_val(f_prime, M_val) - conv_val(f_base, M_val))
+        rhs_A3 *= Cm
+        assert lhs_A3 == rhs_A3, f"Restoration mismatch at m={m}"
+
+        # Exact main-term identities: Cm * P_* * sum alpha(d)/d = 2*P_2(2m), Cm * V_* * sum alpha(d) = P_2(2m)
+        P2_2m = Fraction(2, 1)
+        for p in ps23:
+            nu2 = 1 if m % p == 0 else 2
+            P2_2m *= Fraction(p * (p - nu2), (p - 1) ** 2)
+        P_base = Fraction(1, 1)
+        V_base = Fraction(1, 2)  # p = 2 factor (1 - 1/2)
+        for p in ps23:
+            if p >= 5 and m % p != 0:
+                lam_p = Fraction(1, p - 3)
+                P_base *= Fraction(1, 1) + 2 * lam_p / p
+                V_base *= Fraction(p - 1, p) * (1 + lam_p)
+            else:
+                V_base *= Fraction(p - 1, p)
+        if m % 3 == 0:
+            P_star = P_base
+            V_star = V_base
+        else:
+            # At p=3, f' has lambda'(3)=1 vs f having lambda(3)=0: diff factors are (1+2/3)-1 = 2/3 and (2/3)*(2-1) = 2/3
+            P_star = P_base * Fraction(2, 3)
+            V_star = V_base / Fraction(2, 3) * Fraction(2, 3)  # V_base already had (1-1/3)=2/3; (1+1)-1 = 1 so V'-V = V_base!
+        sum_a_over_d = sum((alpha_r(d) / d for d in r_div_list), Fraction(0, 1))
+        sum_a = sum((alpha_r(d) for d in r_div_list), Fraction(0, 1))
+        assert Cm * P_star * sum_a_over_d == 2 * P2_2m
+        assert Cm * V_star * sum_a == P2_2m
+        rest_checks += 1
+    print(f"  [Wall A 8/9] All-even exact restoration & (P_*, V_*) identities (3|m & 3 nmid m, m=2..60, {rest_checks} moduli): EXACT PASS")
+
+    # (b) Wall B effective 3/2 upper bound identities, C_f product, threshold u_0 = 10^4, and Phi_{1/2} concavity
+    odd_ps101 = [p for p in range(3, 102) if is_prime(p)]
+    for p in odd_ps101:
+        wp = Fraction(p, ((p - 1) ** 2) * (p - 2))
+        assert wp * 2 * (1 + Fraction(1, p)) == Fraction(2 * (p + 1), ((p - 1) ** 2) * (p - 2))
+        assert wp * (p - 1) == Fraction(p, (p - 1) * (p - 2))
+        if p >= 5:
+            col1 = wp / (1 - Fraction(1, (p - 1) ** 2))
+            assert col1 == Fraction(1, (p - 2) ** 2)
+            assert (col1 * (p - 1)) / (1 - Fraction(1, (p - 2) ** 2)) == Fraction(1, p - 3)
+    C_f_prod = 1.0
+    for p in range(3, 5000):
+        if is_prime(p):
+            C_f_prod *= 1.0 + 2.0 * (p + 1.0) / (((p - 1.0) ** 2) * (p - 2.0))
+    assert 4.44 < C_f_prod < 4.45
+    u0 = 10000.0
+    t0 = 1000.0 * math.log(u0)
+    assert math.log(t0) / t0 < 0.001
+    assert 2.0 * u0 * math.exp(-0.08 * u0) < 1.0
+    for t_val in (1e-3, 0.1, 1.0, 10.0, 100.0, 1e4):
+        ut = math.log(math.e + t_val)
+        rt = t_val / (math.e + t_val)
+        bracket = -0.25 - (rt * rt) / (4.0 * ut * ut) + (rt * (1.0 - rt)) / (2.0 * ut)
+        assert bracket <= -0.125 + 1e-12
+    print(f"  [Wall B 3/2] Exact f-sum/lambda_B collapse (p<=101), C_f={C_f_prod:.4f}, u_0=10^4 threshold & Phi_{{1/2}} concavity: PASS")
+
+    # (c) Wall C rational twist background identity, (p-2)^4 != p^3, and higher-order C(m+1,2)
+    for m_ord in range(1, 25):
+        assert m_ord + m_ord * (m_ord - 1) // 2 == m_ord * (m_ord + 1) // 2
+    for p in range(3, 500):
+        assert (p - 2) ** 4 != p ** 3
+    for D_ps in ((3,), (5,), (3, 5), (5, 7), (3, 5, 7)):
+        D_val = math.prod(D_ps)
+        phi_D = math.prod(p - 1 for p in D_ps)
+        kap_D1 = Fraction(1, 1)
+        for p in D_ps:
+            kap_D1 *= Fraction(p * (p - 2), (p - 1) ** 2)
+        divs_D = [1]
+        for p in D_ps:
+            divs_D += [q * p for q in divs_D]
+        lhs_tw = Fraction(0, 1)
+        for q in divs_D:
+            if q == 1:
+                continue
+            q_ps = [p for p in D_ps if q % p == 0]
+            phi_q = math.prod(p - 1 for p in q_ps)
+            mu_q = -1 if len(q_ps) % 2 == 1 else 1
+            lhs_tw += Fraction(phi_q + 3 * mu_q, phi_q * phi_q)
+        rhs_tw = Fraction(D_val, phi_D) + 3 * kap_D1 - 4
+        assert lhs_tw == rhs_tw
+    print("  [Wall C] Rational twist cotangent background (D<=105), (p-2)^4 != p^3 & C(m+1,2) checks: EXACT PASS")
+
+    # (d) Exact finite rational identities discovered during v2.0.0 structural audit:
+    # (d1) Finite rational Rota-Baxter identity for H_N on zero-mean vectors (N in {3,5,6,15,30})
+    rb_checks = 0
+    for N_rb in (3, 5, 6, 15, 30):
+        V0 = [Fraction((j * j + 3 * j) % 7 - 3, 1) for j in range(N_rb)]
+        mean_v = sum(V0, Fraction(0, 1)) / N_rb
+        V0 = [v - mean_v for v in V0]
+
+        def H_op(vec):
+            out = []
+            for j in range(N_rb):
+                s = Fraction(0, 1)
+                for k in range(1, N_rb):
+                    s += Fraction(2 * k - N_rb, N_rb) * vec[(j - k) % N_rb]
+                out.append(s)
+            return out
+
+        HV = H_op(V0)
+        prod_VHV = [V0[j] * HV[j] for j in range(N_rb)]
+        H_prod = H_op(prod_VHV)
+        const_val = (sum((x * x for x in HV), Fraction(0, 1)) + sum((x * x for x in V0), Fraction(0, 1))) / N_rb
+        for j in range(N_rb):
+            assert HV[j] * HV[j] + V0[j] * V0[j] - 2 * H_prod[j] == const_val
+        rb_checks += 1
+
+    # (d2) Exact dual-axis signed-reciprocity Fraction identity for K_q(b, Y)
+    rec_checks = 0
+    for q_r, b_r, Y_r in ((5, 2, 30), (7, 3, 40), (15, 4, 45), (35, 11, 50), (105, 17, 60)):
+        lhs_K = Fraction(0, 1)
+        for n in range(1, Y_r + 1):
+            if math.gcd(n, q_r) != 1:
+                continue
+            rem = (b_r * pow(n, -1, q_r)) % q_r
+            psi_val = Fraction(0, 1) if rem == 0 else Fraction(rem, q_r) - Fraction(1, 2)
+            lhs_K += psi_val / n
+        term_b = -Fraction(1, 2) * sum(
+            (Fraction(1, n) for n in range(1, Y_r + 1) if b_r % n == 0 and math.gcd(n, q_r) == 1),
+            Fraction(0, 1),
+        )
+        term_k = Fraction(0, 1)
+        for k in range(1, (Y_r + 1) // 2):
+            m_minus = k * q_r - b_r
+            m_plus = k * q_r + b_r
+            for n in range(2 * k + 1, Y_r + 1):
+                if math.gcd(n, q_r) != 1:
+                    continue
+                w_kn = (Fraction(1, 2) - Fraction(k, n)) / n
+                if m_minus % n == 0:
+                    term_k += w_kn
+                if m_plus % n == 0:
+                    term_k -= w_kn
+        term_bq = Fraction(b_r, q_r) * sum(
+            (Fraction(1, n * n) for n in range(1, Y_r + 1) if math.gcd(n, q_r) == 1),
+            Fraction(0, 1),
+        )
+        assert lhs_K == term_b + term_k + term_bq
+        rec_checks += 1
+
+    # (d3) Exact q-renormalization identity for Poisson kernels (e_2(P_z), e_3(P_z))
+    def P_pois(z_val, u_val):
+        return (1.0 - z_val * z_val) / (1.0 - 2.0 * z_val * math.cos(2.0 * math.pi * u_val) + z_val * z_val)
+
+    qren_max_err = 0.0
+    for q_ren in (2, 3, 5):
+        for z_ren in (0.3, 0.5, 0.7):
+            for u1, u2 in ((0.0, 0.0), (0.13, 0.29), (0.37, 0.61)):
+                lhs_avg = 0.0
+                for a in range(q_ren):
+                    for b in range(q_ren):
+                        v1 = u1 + a / q_ren
+                        v2 = u2 + b / q_ren
+                        v3 = -v1 - v2
+                        lhs_avg += P_pois(z_ren, v1) * P_pois(z_ren, v2) * P_pois(z_ren, v3)
+                lhs_avg /= (q_ren * q_ren)
+                zq = z_ren ** q_ren
+                p1 = P_pois(zq, q_ren * u1)
+                p2 = P_pois(zq, q_ren * u2)
+                p3 = P_pois(zq, -q_ren * (u1 + u2))
+                e2_q = p1 * p2 + p2 * p3 + p3 * p1
+                e3_q = p1 * p2 * p3
+                pref = ((1.0 + z_ren) ** 3) / (1.0 - z_ren ** 3)
+                c2_q = zq / ((1.0 + zq) ** 2) - z_ren / ((1.0 + z_ren) ** 2)
+                c3_q = (1.0 - zq ** 3) / ((1.0 + zq) ** 3)
+                rhs_ren = pref * (c2_q * e2_q + c3_q * e3_q)
+                qren_max_err = max(qren_max_err, abs(lhs_avg - rhs_ren))
+    assert qren_max_err < 1e-12
+    print(
+        f"  [Exact identities] Rota-Baxter H_N ({rb_checks} moduli) & Dual-axis K_q reciprocity ({rec_checks} cases) EXACT; "
+        f"q-renormalization (M_2, M_3) max_err={qren_max_err:.2e} PASS"
+    )
+
+
 def main():
     args = sys.argv[1:]
     skip_primes = "--skip-primes" in args
@@ -2370,6 +2612,7 @@ def main():
     verify_three_wall_breakthroughs()
     verify_four_phase_breakthroughs()
     verify_v190_upgrades()
+    verify_v200_upgrades()
     verify_kernel_and_third_cumulant()
     if skip_primes:
         print("\n=== [3] Real-Prime CSV Check skipped (--skip-primes) ===")
