@@ -8,7 +8,7 @@
 
 ## Overview
 
-This repository contains the preprint manuscript (`v2.3.0`, 151 pages), companion C/Python verification and interval-certification programs, and a partial **Lean 4 (`v4.20.0`, Mathlib `v4.20.0`)** formalization for:
+This repository contains the preprint manuscript (`v2.3.1`, 151 pages), companion C/Python verification and interval-certification programs, and a partial **Lean 4 (`v4.20.0`, Mathlib `v4.20.0`)** formalization for:
 
 > **Dirichlet $L$-Function Asymptotics and Modular Biases for Conditional Singular Series**
 
@@ -23,7 +23,7 @@ This repository contains the preprint manuscript (`v2.3.0`, 151 pages), companio
 
 ---
 
-### Summary of Main Results (`v2.3.0`)
+### Summary of Main Results (`v2.3.1`)
 
 1. **Residue-Class Asymptotic for $\Sigma_3(h)$ and Certified Rank Inversions (Theorem 2.2, Corollary 2.6):**
    For every even modulus $M \ge 2$, every even residue $r \pmod M$, every $\varepsilon > 0$, and all $X \ge r_0$,
