@@ -1,9 +1,13 @@
 # Dirichlet $L$-Function Asymptotics and Modular Biases for Conditional Singular Series
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24746542.svg)](https://doi.org/10.5281/zenodo.24746542)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24746541.svg)](https://doi.org/10.5281/zenodo.24746541)
+
 **Author:** Woojae Myung  
 **Affiliation:** Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea  
 **Contact:** `wmyung@snu.ac.kr`  
-**Version:** `v2.3.1` · **Preprint PDF:** [`paper/sigma3_dirichlet_asymptotics.pdf`](paper/sigma3_dirichlet_asymptotics.pdf) (151 pages) · **Plain-Language Guide (EN / 한국어):** [`EXPLAINER.md`](EXPLAINER.md)
+**Version:** `v2.3.1` · **Zenodo DOI:** [`10.5281/zenodo.24746542`](https://doi.org/10.5281/zenodo.24746542) (all versions: [`10.5281/zenodo.24746541`](https://doi.org/10.5281/zenodo.24746541))  
+**Preprint PDF:** [`paper/sigma3_dirichlet_asymptotics.pdf`](paper/sigma3_dirichlet_asymptotics.pdf) (151 pages) · **Plain-Language Guide (EN / 한국어):** [`EXPLAINER.md`](EXPLAINER.md)
 
 ---
 

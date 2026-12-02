@@ -8,6 +8,15 @@ authors:
     email: wmyung@snu.ac.kr
     affiliation: "Department of Neuropsychiatry, Seoul National University Bundang Hospital, 82 Gumi-ro, 173beon-gil, Bundang-gu, Seongnam 13620, Republic of Korea"
 repository-code: "https://github.com/wmyung/singular-series-modular-asymptotics"
+url: "https://zenodo.org/records/24746542"
+doi: "10.5281/zenodo.24746542"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24746542"
+    description: "Zenodo archived version v2.3.1"
+  - type: doi
+    value: "10.5281/zenodo.24746541"
+    description: "Zenodo concept DOI (all versions)"
 license: MIT
 keywords:
   - Hardy-Littlewood singular series
