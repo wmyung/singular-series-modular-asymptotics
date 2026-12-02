@@ -218,3 +218,22 @@ Every theorem below must depend ONLY on standard Lean 4 axioms
 #print axioms SingularSeries.V210Bounds.wallB_k4_p7_inverse_bound
 #print axioms SingularSeries.V210Bounds.wallB_k4_exponent_balance
 #print axioms SingularSeries.V210Bounds.wallB_transfer_cotangent_collapse
+
+-- AnalyticFoundations.lean (v2.3.0 Abel summation, Weyl-van der Corput A-process, Kuzmin-Landau, van der Corput q=2, R3 discrete curvature)
+#print axioms SingularSeries.abel_summation_complex
+#print axioms SingularSeries.abel_summation_backward_diff
+#print axioms SingularSeries.weyl_differencing_shift_sum
+#print axioms SingularSeries.weyl_differencing_sq_sum
+#print axioms SingularSeries.weyl_van_der_corput_ineq
+#print axioms SingularSeries.weyl_van_der_corput_unit_bound
+#print axioms SingularSeries.inv_one_sub_ePhase_eq
+#print axioms SingularSeries.norm_inv_one_sub_ePhase
+#print axioms SingularSeries.one_add_cos_div_sin_le
+#print axioms SingularSeries.kuzmin_landau_bound_monotone
+#print axioms SingularSeries.kuzmin_landau_bound_antitone
+#print axioms SingularSeries.kuzmin_landau_inv_bound_monotone
+#print axioms SingularSeries.kuzmin_landau_inv_bound_antitone
+#print axioms SingularSeries.vdc_second_deriv_bound_monotone
+#print axioms SingularSeries.vdc_second_deriv_bound_antitone
+#print axioms SingularSeries.R3_discrete_second_difference
+#print axioms SingularSeries.triple_shell_B_expansion
